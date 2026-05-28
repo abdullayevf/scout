@@ -36,7 +36,6 @@ class Settings(BaseSettings):
     groq_model: str = "llama-3.3-70b-versatile"
 
     yandex_geocode_api_key: str
-    yandex_routing_api_key: str
 
     image_storage_dir: str = "/data/images"
 

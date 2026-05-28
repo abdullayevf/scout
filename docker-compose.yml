@@ -35,10 +35,29 @@ services:
       redis:
         condition: service_healthy
 
+  # Light worker: time-sensitive delivery (digest, instant alerts, kpi chases,
+  # match fanout, dispatch + maintenance). No Chromium → never blocks on it.
   worker:
     build: .
+    command: celery -A apps.workers.celery_app worker --loglevel=INFO --concurrency=2 -Q priority,celery
+    env_file: .env
+    environment:
+      GOOGLE_APPLICATION_CREDENTIALS: /run/secrets/gcp-sa.json
+    volumes:
+      - imgdata:/data/images
+      - ./secrets/gcp-sa.json:/run/secrets/gcp-sa.json:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # Heavy worker: slow Playwright/Chromium scrape + enrich (phone reveal) +
+  # recheck. Isolated so a backlog here can't delay the 09:00 digest.
+  worker_heavy:
+    build: .
     command: >
-      sh -c "Xvfb :99 -screen 0 1366x768x24 -ac >/dev/null 2>&1 & sleep 1 && DISPLAY=:99 celery -A apps.workers.celery_app worker --loglevel=INFO --concurrency=1 -Q priority,celery"
+      sh -c "Xvfb :99 -screen 0 1366x768x24 -ac >/dev/null 2>&1 & sleep 1 && DISPLAY=:99 celery -A apps.workers.celery_app worker --loglevel=INFO --concurrency=1 -Q heavy"
     env_file: .env
     environment:
       GOOGLE_APPLICATION_CREDENTIALS: /run/secrets/gcp-sa.json

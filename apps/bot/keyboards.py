@@ -10,9 +10,6 @@ CB_AREA_TOGGLE = "area_toggle"
 CB_AREA_CUSTOM = "area_custom"
 CB_AREA_DONE = "area_done"
 CB_MOVE_IN = "move_in"
-CB_COMMUTE_SKIP = "commute_skip"
-CB_COMMUTE_MINUTES = "commute_min"
-CB_COMMUTE_MODE = "commute_mode"
 CB_DB_TOGGLE = "db_toggle"
 CB_DB_DONE = "db_done"
 CB_AGENT_FILTER = "af"
@@ -43,7 +40,6 @@ DEALBREAKERS = [
 AXIS_LABELS = {
     "budget": "💰 Бюджет",
     "area": "📍 Район",
-    "commute": "🚇 Маршрут",
     "rooms": "🛏️ Количество комнат",
     "furnishing": "🛋️ Мебель",
 }
@@ -127,31 +123,6 @@ def move_in_kb() -> InlineKeyboardMarkup:
     ])
 
 
-def commute_skip_kb() -> InlineKeyboardMarkup:
-    return InlineKeyboardMarkup(inline_keyboard=[[
-        InlineKeyboardButton(text="Пропустить", callback_data=CB_COMMUTE_SKIP)
-    ]])
-
-
-def commute_minutes_kb() -> InlineKeyboardMarkup:
-    return InlineKeyboardMarkup(inline_keyboard=[[
-        InlineKeyboardButton(text=f"{m} мин",
-                             callback_data=f"{CB_COMMUTE_MINUTES}:{m}")
-        for m in [15, 20, 30, 45, 60]
-    ]])
-
-
-def commute_mode_kb() -> InlineKeyboardMarkup:
-    return InlineKeyboardMarkup(inline_keyboard=[[
-        InlineKeyboardButton(text="🚶 Пешком",
-                             callback_data=f"{CB_COMMUTE_MODE}:walk"),
-        InlineKeyboardButton(text="🚗 Машина",
-                             callback_data=f"{CB_COMMUTE_MODE}:car"),
-        InlineKeyboardButton(text="🚌 Общественный",
-                             callback_data=f"{CB_COMMUTE_MODE}:public"),
-    ]])
-
-
 def dealbreakers_kb(selected: list[str]) -> InlineKeyboardMarkup:
     builder = InlineKeyboardBuilder()
     for key, label in DEALBREAKERS:
@@ -218,9 +189,7 @@ def settings_menu_kb() -> InlineKeyboardMarkup:
                               callback_data=f"{CB_SETTINGS}:search_type"),
          InlineKeyboardButton(text="👤 Пол",
                               callback_data=f"{CB_SETTINGS}:gender_pref")],
-        [InlineKeyboardButton(text="🚇 Маршрут",
-                              callback_data=f"{CB_SETTINGS}:commute"),
-         InlineKeyboardButton(text="🚫 Стоп-факторы",
+        [InlineKeyboardButton(text="🚫 Стоп-факторы",
                               callback_data=f"{CB_SETTINGS}:dealbreakers")],
         [InlineKeyboardButton(text="🔔 Уведомления",
                               callback_data=f"{CB_SETTINGS}:notifications")],

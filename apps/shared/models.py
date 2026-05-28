@@ -80,6 +80,9 @@ class Listing(Base):
 
     # contact
     contact_phone_raw: Mapped[str | None] = mapped_column(String(32))
+    # all known numbers (normalized 998XXXXXXXXX): reveal result + any found in
+    # the description/title. contact_phone_raw stays as the "primary" number.
+    contact_phones: Mapped[list[str]] = mapped_column(ARRAY(String(16)), default=list)
     phone_hash: Mapped[str | None] = mapped_column(String(64), index=True)
     poster_id: Mapped[str | None] = mapped_column(String(64), index=True)
 
@@ -171,12 +174,6 @@ class User(Base):
     rooms: Mapped[int | None] = mapped_column(Integer)
     areas: Mapped[list[str]] = mapped_column(ARRAY(Text), default=list)
     move_in_window: Mapped[str | None] = mapped_column(String(16))
-
-    commute_origin: Mapped[str | None] = mapped_column(Text)
-    commute_origin_lat: Mapped[float | None] = mapped_column(Float)
-    commute_origin_lng: Mapped[float | None] = mapped_column(Float)
-    commute_max_minutes: Mapped[int | None] = mapped_column(Integer)
-    commute_mode: Mapped[str | None] = mapped_column(String(8))
 
     dealbreakers: Mapped[list[str]] = mapped_column(ARRAY(Text), default=list)
     dealbreaker_keywords: Mapped[list[str]] = mapped_column(ARRAY(Text), default=list)

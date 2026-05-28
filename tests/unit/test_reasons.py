@@ -24,6 +24,7 @@ def _listing(**kw):
         is_furnished: bool | None = None
         risk_flags: dict | None = None
         summary_one_line: str | None = None
+        location_text: str | None = "Юнусабад"
     return L(**kw)
 
 
@@ -96,20 +97,6 @@ def test_reasons_agent_without_fee():
         ScoreComponents(),
     )
     assert any(s == "🏢 агент" for s in r)
-
-
-def test_reasons_includes_commute_when_known():
-    r = build_reasons(
-        _user(),
-        _listing(),
-        ScoreComponents(commute_minutes=18),
-    )
-    assert any("🚇 18 мин до работы" in s for s in r)
-
-
-def test_reasons_omits_commute_when_unknown():
-    r = build_reasons(_user(), _listing(), ScoreComponents(commute_minutes=None))
-    assert not any("🚇" in s for s in r)
 
 
 def test_reasons_risk_warnings():

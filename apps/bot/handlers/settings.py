@@ -58,11 +58,6 @@ async def cb_settings_axis(callback: CallbackQuery, state: FSMContext) -> None:
         await callback.message.answer(msg.ASK_GENDER_PREF,
                                       reply_markup=kb.gender_pref_kb())
 
-    elif axis == "commute":
-        await state.set_state(Settings.edit_commute_origin)
-        await callback.message.answer(msg.ASK_COMMUTE_ORIGIN,
-                                      reply_markup=kb.commute_skip_kb())
-
     elif axis == "dealbreakers":
         loop = asyncio.get_running_loop()
         user = await loop.run_in_executor(None, _get_user, callback.from_user.id)
@@ -85,9 +80,7 @@ async def _finish_settings_edit(
     loop = asyncio.get_running_loop()
     tg_user_id = message.from_user.id
     pref_affecting = {
-        "budget_min", "budget_max", "areas", "search_type",
-        "commute_origin", "commute_origin_lat", "commute_origin_lng",
-        "commute_max_minutes", "commute_mode", "dealbreakers",
+        "budget_min", "budget_max", "areas", "search_type", "dealbreakers",
     }
 
     def _save(fields: dict) -> None:
@@ -138,9 +131,6 @@ async def _rebuild_embedding(tg_user_id: int) -> None:
         budget_max=user.budget_max,
         rooms=user.rooms,
         areas=user.areas or [],
-        commute_origin=user.commute_origin,
-        commute_max_minutes=user.commute_max_minutes,
-        commute_mode=user.commute_mode,
         dealbreakers=user.dealbreakers or [],
         tradeoff_hint_text=user.tradeoff_hint_text,
         unacceptable_text=user.unacceptable_text,
@@ -252,75 +242,6 @@ async def cb_settings_search_type(callback: CallbackQuery, state: FSMContext) ->
 async def cb_settings_gender_pref(callback: CallbackQuery, state: FSMContext) -> None:
     value = callback.data.split(":", 1)[1]
     await _finish_settings_edit(callback.message, state, {"gender_pref": value})
-    await callback.answer()
-
-
-@router.callback_query(
-    Settings.edit_commute_origin,
-    lambda c: c.data == kb.CB_COMMUTE_SKIP
-)
-async def cb_settings_commute_skip(callback: CallbackQuery, state: FSMContext) -> None:
-    await _finish_settings_edit(
-        callback.message, state,
-        {
-            "commute_origin": None,
-            "commute_origin_lat": None,
-            "commute_origin_lng": None,
-            "commute_max_minutes": None,
-            "commute_mode": None,
-        }
-    )
-    await callback.answer()
-
-
-@router.message(Settings.edit_commute_origin)
-async def msg_settings_commute_origin(message: Message, state: FSMContext) -> None:
-    from apps.bot.handlers.onboarding import _geocode_async
-    result = await _geocode_async(message.text.strip())
-    if result.lat is None:
-        await message.answer(msg.GEOCODE_FAILED, reply_markup=kb.commute_skip_kb())
-        return
-    await state.update_data(
-        commute_origin=message.text.strip(),
-        commute_origin_lat=result.lat,
-        commute_origin_lng=result.lng,
-    )
-    await state.set_state(Settings.edit_commute_minutes)
-    await message.answer(msg.ASK_COMMUTE_MINUTES, reply_markup=kb.commute_minutes_kb())
-
-
-@router.callback_query(
-    Settings.edit_commute_minutes,
-    lambda c: c.data and c.data.startswith(f"{kb.CB_COMMUTE_MINUTES}:")
-)
-async def cb_settings_commute_minutes(
-    callback: CallbackQuery, state: FSMContext
-) -> None:
-    val = int(callback.data.split(":")[1])
-    await state.update_data(commute_max_minutes=val)
-    await state.set_state(Settings.edit_commute_mode)
-    await callback.message.answer(msg.ASK_COMMUTE_MODE,
-                                  reply_markup=kb.commute_mode_kb())
-    await callback.answer()
-
-
-@router.callback_query(
-    Settings.edit_commute_mode,
-    lambda c: c.data and c.data.startswith(f"{kb.CB_COMMUTE_MODE}:")
-)
-async def cb_settings_commute_mode(callback: CallbackQuery, state: FSMContext) -> None:
-    mode = callback.data.split(":", 1)[1]
-    data = await state.get_data()
-    await _finish_settings_edit(
-        callback.message, state,
-        {
-            "commute_origin": data.get("commute_origin"),
-            "commute_origin_lat": data.get("commute_origin_lat"),
-            "commute_origin_lng": data.get("commute_origin_lng"),
-            "commute_max_minutes": data.get("commute_max_minutes"),
-            "commute_mode": mode,
-        }
-    )
     await callback.answer()
 
 

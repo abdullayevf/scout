@@ -17,9 +17,11 @@ def _i(name: str, default: int) -> int:
     return int(raw) if raw is not None else default
 
 
-W_COSINE      = _f("W_COSINE",      0.40)
+# Commute scoring was removed; its old 0.15 weight is folded into cosine so the
+# positive weights still sum to ~1.0 and INSERT_THRESHOLD / percentile gates stay
+# calibrated to the same score band.
+W_COSINE      = _f("W_COSINE",      0.55)
 W_BUDGET      = _f("W_BUDGET",      0.20)
-W_COMMUTE     = _f("W_COMMUTE",     0.15)
 W_FRESHNESS   = _f("W_FRESHNESS",   0.10)
 W_SOURCE_REP  = _f("W_SOURCE_REP",  0.05)
 W_AXIS_BONUS  = _f("W_AXIS_BONUS",  0.07)

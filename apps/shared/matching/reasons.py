@@ -4,7 +4,7 @@ Reasons are computed once at fanout time and stored on the Match row so
 the user always sees what the listing looked like *then*, not now.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime, timezone
 
 from apps.shared.enums import PosterRole
@@ -12,13 +12,11 @@ from apps.shared.enums import PosterRole
 
 @dataclass
 class ScoreComponents:
-    """Carrier for facts the reason builder needs but the listing alone
-    doesn't expose (e.g. routing result)."""
+    """Carrier for scored facts the reason builder needs but the listing
+    alone doesn't expose."""
 
     cosine: float | None = None
     budget_score: float | None = None
-    commute_minutes: int | None = None
-    commute: float | None = None
     freshness: float | None = None
     source_rep: float | None = None
     axis_bonus: float | None = None
@@ -81,9 +79,6 @@ def build_reasons(user, listing, components: ScoreComponents) -> list[str]:
         budget_max = getattr(user, "budget_max", None) or 0
         suffix = "в твоём бюджете" if listing.price_uzs <= budget_max else "выше бюджета"
         out.append(f"💰 {format_uzs(listing.price_uzs)} · {suffix}")
-
-    if components.commute_minutes is not None:
-        out.append(f"🚇 {components.commute_minutes} мин до работы")
 
     out.append(f"🆕 {age_human(listing.posted_at)}")
 

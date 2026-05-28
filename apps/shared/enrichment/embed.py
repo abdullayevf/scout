@@ -39,9 +39,6 @@ def build_user_pref_text(
     budget_max: int | None,
     rooms: int | None,
     areas: list[str],
-    commute_origin: str | None,
-    commute_max_minutes: int | None,
-    commute_mode: str | None,
     dealbreakers: list[str],
     tradeoff_hint_text: str | None,
     unacceptable_text: str | None,
@@ -57,12 +54,6 @@ def build_user_pref_text(
         parts.append(f"rooms={rooms}")
     if areas:
         parts.append("areas=" + ",".join(areas))
-    if commute_origin:
-        parts.append(f"commute_from={commute_origin}")
-    if commute_max_minutes is not None:
-        parts.append(f"commute_max={commute_max_minutes}min")
-    if commute_mode:
-        parts.append(f"commute_mode={commute_mode}")
     if dealbreakers:
         parts.append("dealbreakers=" + ",".join(dealbreakers))
     if tradeoff_hint_text:

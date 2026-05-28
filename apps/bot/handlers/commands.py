@@ -118,11 +118,6 @@ def _wipe_user(user: User) -> None:
         row.rooms = None
         row.areas = []
         row.move_in_window = None
-        row.commute_origin = None
-        row.commute_origin_lat = None
-        row.commute_origin_lng = None
-        row.commute_max_minutes = None
-        row.commute_mode = None
         row.dealbreakers = []
         row.dealbreaker_keywords = []
         row.axis_priority = {}
@@ -186,11 +181,6 @@ def _reset_user_prefs(user: User) -> None:
         row.rooms = None
         row.areas = []
         row.move_in_window = None
-        row.commute_origin = None
-        row.commute_origin_lat = None
-        row.commute_origin_lng = None
-        row.commute_max_minutes = None
-        row.commute_mode = None
         row.dealbreakers = []
         row.dealbreaker_keywords = []
         row.axis_priority = {}

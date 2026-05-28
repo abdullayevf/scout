@@ -4,7 +4,6 @@ and a frozen reasons[] array."""
 from datetime import datetime, timezone
 
 from apps.shared.enums import PosterRole
-from apps.shared.geo.yandex import route_minutes
 from apps.shared.matching import config as cfg
 from apps.shared.matching.reasons import ScoreComponents, build_reasons
 
@@ -33,16 +32,6 @@ def budget_score(price: int | None, lo: int | None, hi: int | None) -> float:
     if price >= hi * 1.5:
         return 0.0
     return 1.0 - (price - hi) / (hi * 0.5)
-
-
-def commute_score(minutes: int | None, max_minutes: int | None) -> float:
-    if minutes is None or max_minutes is None or max_minutes == 0:
-        return 0.5
-    if minutes <= max_minutes:
-        return 1.0
-    if minutes >= max_minutes * 1.5:
-        return 0.0
-    return 1.0 - (minutes - max_minutes) / (max_minutes * 0.5)
 
 
 def freshness_score(posted_at: datetime | None) -> float:
@@ -81,7 +70,7 @@ def _axis_bonus(user, listing) -> float:
             if user.rooms is not None and listing.rooms == user.rooms:
                 satisfied += 1
             counted += 1
-        # commute and furnishing skipped: unmeasured or no user-side column
+        # furnishing skipped: no user-side column to compare against
     if counted == 0:
         return 0.5
     return satisfied / counted
@@ -103,22 +92,6 @@ def score_listing_for_user(user, listing) -> tuple[float, list[str], ScoreCompon
     components.axis_bonus = _axis_bonus(user, listing)
     components.risk_penalty = min(3, getattr(listing, "risk_score", 0) or 0)
 
-    commute_used = False
-    if (
-        user.commute_origin_lat is not None
-        and user.commute_origin_lng is not None
-        and listing.lat is not None
-        and listing.lng is not None
-    ):
-        mins = route_minutes(
-            user.commute_origin_lat, user.commute_origin_lng,
-            listing.lat, listing.lng,
-            mode=user.commute_mode or "car",
-        )
-        components.commute_minutes = mins
-        components.commute = commute_score(mins, user.commute_max_minutes)
-        commute_used = True
-
     score = (
         cfg.W_COSINE * components.cosine
         + cfg.W_FRESHNESS * components.freshness
@@ -130,8 +103,6 @@ def score_listing_for_user(user, listing) -> tuple[float, list[str], ScoreCompon
     prio = user.axis_priority or {}
     if prio.get("budget") == "NICE":
         score += cfg.W_BUDGET * components.budget_score
-    if commute_used:
-        score += cfg.W_COMMUTE * (components.commute or 0.5)
 
     reasons = build_reasons(user, listing, components)
     return score, reasons, components

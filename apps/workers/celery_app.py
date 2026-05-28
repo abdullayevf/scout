@@ -30,6 +30,11 @@ app.conf.update(
     task_routes={
         "match.welcome.user": {"queue": "priority"},
         "match.alert.instant": {"queue": "priority"},
+        # Slow Playwright/Chromium + network work runs on a dedicated worker so
+        # it never blocks time-sensitive delivery (digest, alerts, kpi chases).
+        "enrich.listing": {"queue": "heavy"},
+        "scrape.olx.category": {"queue": "heavy"},
+        "recheck.listings.active": {"queue": "heavy"},
     },
 )
 

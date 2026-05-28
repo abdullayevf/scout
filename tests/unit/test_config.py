@@ -10,7 +10,6 @@ def test_settings_loads_from_env(monkeypatch):
     monkeypatch.setenv("REDIS_URL", "redis://r:1/0")
     monkeypatch.setenv("GOOGLE_API_KEY", "g")
     monkeypatch.setenv("YANDEX_GEOCODE_API_KEY", "y1")
-    monkeypatch.setenv("YANDEX_ROUTING_API_KEY", "y2")
 
     s = Settings()
     assert s.postgres_dsn == "postgresql+psycopg://u:p@db.example:6543/x"

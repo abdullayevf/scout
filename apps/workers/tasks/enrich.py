@@ -12,8 +12,9 @@ from apps.shared.enums import ListingState, PosterRole
 from apps.shared.geo.yandex import geocode
 from apps.shared.llm.gemini import GeminiClient
 from apps.shared.models import Listing
-from apps.shared.phone import hash_phone, normalize_phone
-from apps.shared.scraping.playwright_phone import PhoneRevealer
+from apps.shared.phone import extract_phones, hash_phone, normalize_phone
+from apps.shared.scraping.olx_parser import parse_detail_page
+from apps.shared.scraping.playwright_detail import DetailFetcher
 from apps.workers.celery_app import app
 
 log = logging.getLogger(__name__)
@@ -27,6 +28,36 @@ def _enrich_one(listing_id: int) -> dict:
         row = s.get(Listing, listing_id)
         if row is None or row.state != ListingState.PENDING_ENRICH:
             return {"ok": False, "reason": "not pending"}
+
+        # 0. detail page — the list scrape only stores a skeleton (title +
+        # price), so this is where the listing gets its description, images,
+        # parameters and revealed phone. One Playwright load owns all of it;
+        # parse_detail_page is the single parser for the returned HTML.
+        revealed = None
+        try:
+            import asyncio
+
+            detail = asyncio.run(DetailFetcher().fetch(row.source_url))
+        except Exception as e:
+            log.warning("detail fetch failed for %s: %s", row.source_url, e)
+            detail = None
+        if not detail or not detail.html:
+            # Invariant: a listing only becomes ACTIVE once it has real detail
+            # data. A blocked/failed fetch leaves it PENDING_ENRICH so the next
+            # enrich cycle retries it — never enrich an empty skeleton.
+            return {"ok": False, "reason": "detail fetch failed", "listing_id": listing_id}
+        d = parse_detail_page(detail.html)
+        row.title = d.title or row.title
+        row.description_raw = d.description_raw or row.description_raw
+        row.price_raw = d.price_raw or row.price_raw
+        row.currency_raw = d.currency_raw or row.currency_raw
+        row.location_text = d.location_text or row.location_text
+        row.rooms = d.rooms or row.rooms
+        row.floor = d.floor or row.floor
+        row.total_floors = d.total_floors or row.total_floors
+        if d.images:
+            row.image_urls = d.images
+        revealed = detail.revealed_phone
 
         # 1. language
         lang = language.detect_language(f"{row.title}\n{row.description_raw}")
@@ -78,19 +109,24 @@ def _enrich_one(listing_id: int) -> dict:
             g = geocode(row.location_text + ", Ташкент")
             row.lat, row.lng = g.lat, g.lng
 
-        # 7. phone reveal (Playwright) — only if not already known
-        if not row.contact_phone_raw:
-            try:
-                import asyncio
+        # 7. phones — the reveal button (captured in step 0) is the preferred
+        # source, but it fails sometimes (CloudFront). Always also scrape
+        # numbers out of the now-populated description/title so Contact still
+        # works when the reveal fails.
+        phones: list[str] = []
+        revealed_norm = normalize_phone(revealed) if revealed else None
+        if revealed_norm:
+            phones.append(revealed_norm)
+        for p in extract_phones(row.description_raw, row.description_ru, row.title):
+            if p not in phones:
+                phones.append(p)
 
-                phone_raw = asyncio.run(PhoneRevealer().reveal(row.source_url))
-            except Exception as e:
-                log.warning("phone reveal failed for %s: %s", row.source_url, e)
-                phone_raw = None
-            if phone_raw:
-                normalized = normalize_phone(phone_raw)
-                row.contact_phone_raw = phone_raw
-                row.phone_hash = hash_phone(normalized) if normalized else None
+        row.contact_phones = phones
+        if phones:
+            # primary = revealed number if we got one, else first from text
+            primary = revealed_norm or phones[0]
+            row.contact_phone_raw = revealed or row.contact_phone_raw or primary
+            row.phone_hash = hash_phone(primary)
 
         # 8. risk score
         agent_kw = any(

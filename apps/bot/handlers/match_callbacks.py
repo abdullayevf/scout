@@ -11,10 +11,16 @@ from apps.bot.keyboards import dislike_reasons_kb
 from apps.shared.db import session_scope
 from apps.shared.enums import MatchState
 from apps.shared.feedback import (
-    apply_contact, apply_dislike_area, apply_dislike_expensive,
-    apply_dislike_fishy, apply_dislike_generic, apply_dislike_seen, apply_like,
+    apply_contact,
+    apply_dislike_area,
+    apply_dislike_expensive,
+    apply_dislike_fishy,
+    apply_dislike_generic,
+    apply_dislike_seen,
+    apply_like,
 )
 from apps.shared.models import Event, Listing, Match, User
+from apps.shared.phone import format_phone
 
 log = logging.getLogger(__name__)
 router = Router(name="match_callbacks")
@@ -123,15 +129,19 @@ async def on_contact(cb: CallbackQuery) -> None:
             await cb.answer()
             return
         listing = s.get(Listing, m.listing_id)
-        phone = listing.contact_phone_raw if listing else None
+        phones: list[str] = []
         if listing:
+            phones = list(listing.contact_phones or [])
+            if not phones and listing.contact_phone_raw:
+                phones = [listing.contact_phone_raw]
             apply_contact(u, listing)
         m.state = MatchState.CONTACTED
         m.contacted_at = datetime.now(UTC)
         m.chase_48h_due_at = datetime.now(UTC) + timedelta(hours=48)
         s.add(Event(kind="match_btn_contact", user_id=cb.from_user.id, match_id=match_id))
-    if phone:
-        new_text = (cb.message.text or "") + f"\n\n📞 {phone}"
+    if phones:
+        shown = "\n".join(f"📞 {format_phone(p)}" for p in phones)
+        new_text = (cb.message.text or "") + "\n\n" + shown
         await cb.message.edit_text(new_text, reply_markup=None)
     else:
         await cb.message.edit_reply_markup(reply_markup=None)

@@ -36,11 +36,6 @@ def _user(**kw):
         id: int = 1
         rooms: int | None = None
         areas: list = field(default_factory=lambda: ["Yunusabad"])
-        commute_max_minutes: int | None = None
-        commute_origin: str | None = None
-        commute_mode: str | None = None
-        commute_origin_lat: float | None = None
-        commute_origin_lng: float | None = None
         dealbreakers: list = field(default_factory=list)
         dealbreaker_keywords: list = field(default_factory=list)
         negative_area_mask: list = field(default_factory=list)

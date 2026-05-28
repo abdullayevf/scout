@@ -10,6 +10,7 @@ from sqlalchemy.orm import sessionmaker
 import apps.shared.db as db_module
 from apps.shared.enums import ListingState
 from apps.shared.models import Base, Listing
+from apps.shared.scraping.playwright_detail import DetailResult
 from apps.workers.tasks.enrich import _enrich_one
 
 
@@ -55,9 +56,15 @@ def test_enrich_one_full_pipeline(engine, monkeypatch):
         return_value=Response(200, json=[{"Rate": "12500.0"}])
     )
 
+    # Stub the detail fetch (the pipeline's first external boundary). Returning
+    # empty HTML keeps the hand-seeded title/description/price/location above,
+    # which is what this test exercises (currency → geocode → classify → embed).
+    async def _fake_fetch(self, url, timeout_ms=25000):
+        return DetailResult(html="<html></html>", revealed_phone=None)
+
     # mock Gemini at the SDK boundary
     with patch("apps.shared.llm.gemini.genai.Client") as MockClient, \
-         patch("apps.shared.scraping.playwright_phone.async_playwright"):
+         patch("apps.workers.tasks.enrich.DetailFetcher.fetch", _fake_fetch):
         inst = MockClient.return_value
         # generate_content returns either translation, classification JSON, or summary;
         # one-call-per-method: we mock generate_content to return classification JSON,

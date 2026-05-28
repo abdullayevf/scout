@@ -77,34 +77,17 @@ async def test_budget_preset_stored():
 
 
 @pytest.mark.asyncio
-async def test_commute_skip_jumps_to_dealbreakers():
-    from apps.bot.handlers.onboarding import cb_commute_skip
-    cb = make_cb("commute_skip")
+async def test_move_in_jumps_to_dealbreakers():
+    from apps.bot.handlers.onboarding import cb_move_in
+    cb = make_cb("move_in:now")
     ctx = await make_ctx()
-    await ctx.set_state(Onboarding.commute_origin)
-    await cb_commute_skip(cb, ctx)
+    await ctx.set_state(Onboarding.move_in)
+    await cb_move_in(cb, ctx)
     state = await ctx.get_state()
     data = await ctx.get_data()
     assert state == Onboarding.dealbreakers
-    assert data.get("commute_origin") is None
-
-
-@pytest.mark.asyncio
-async def test_commute_origin_text_geocodes_and_advances():
-    from apps.bot.handlers.onboarding import msg_commute_origin
-    from apps.shared.geo.yandex import GeocodeResult
-    m = make_msg("TUIT university")
-    ctx = await make_ctx()
-    await ctx.set_state(Onboarding.commute_origin)
-    fake_result = GeocodeResult(lat=41.3, lng=69.2, matched_text="TUIT")
-    with patch("apps.bot.handlers.onboarding._geocode_async",
-               return_value=fake_result):
-        await msg_commute_origin(m, ctx)
-    state = await ctx.get_state()
-    data = await ctx.get_data()
-    assert state == Onboarding.commute_minutes
-    assert data["commute_origin"] == "TUIT university"
-    assert data["commute_origin_lat"] == 41.3
+    assert data["move_in_window"] == "now"
+    assert data["dealbreakers"] == []
 
 
 @pytest.mark.asyncio
@@ -162,7 +145,6 @@ async def test_free_text_wall_skip_triggers_build():
         rooms=2,
         areas=["Yunusabad"],
         move_in_window="now",
-        commute_origin=None,
         dealbreakers=[],
         agent_filter="owner_only",
         axis_priority={"budget": "MUST"},
@@ -183,7 +165,7 @@ async def test_free_text_3_skip_triggers_done():
     await ctx.update_data(
         search_type="whole_apt_solo", budget_min=0, budget_max=3_000_000,
         rooms=None, areas=["Yunusabad"], move_in_window="flexible",
-        commute_origin=None, dealbreakers=[], agent_filter="agents_ok",
+        dealbreakers=[], agent_filter="agents_ok",
         axis_priority={}, gender_pref=None,
     )
     with patch("apps.bot.handlers.onboarding._build_profile_async"):
@@ -198,7 +180,6 @@ async def test_axis_priority_skips_rooms_when_any():
     await ctx.set_state(Onboarding.agent_filter)
     await ctx.update_data(
         areas=["Yunusabad", "Chilanzar"],
-        commute_origin=None,
         rooms=None,
     )
     await cb_agent_filter(cb, ctx)
@@ -215,7 +196,6 @@ async def test_axis_priority_includes_rooms_when_specified():
     await ctx.set_state(Onboarding.agent_filter)
     await ctx.update_data(
         areas=["Yunusabad", "Chilanzar"],
-        commute_origin=None,
         rooms=2,
     )
     await cb_agent_filter(cb, ctx)
@@ -231,7 +211,6 @@ async def test_axis_priority_auto_must_for_single_area():
     await ctx.set_state(Onboarding.agent_filter)
     await ctx.update_data(
         areas=["Yunusabad"],
-        commute_origin=None,
         rooms=None,
     )
     await cb_agent_filter(cb, ctx)
@@ -248,7 +227,6 @@ async def test_axis_priority_asks_area_when_multiple():
     await ctx.set_state(Onboarding.agent_filter)
     await ctx.update_data(
         areas=["Yunusabad", "Chilanzar"],
-        commute_origin=None,
         rooms=None,
     )
     await cb_agent_filter(cb, ctx)
@@ -265,7 +243,6 @@ async def test_axis_priority_never_includes_furnishing():
     await ctx.set_state(Onboarding.agent_filter)
     await ctx.update_data(
         areas=["Yunusabad", "Chilanzar"],
-        commute_origin="TUIT",
         rooms=2,
     )
     await cb_agent_filter(cb, ctx)
@@ -306,7 +283,6 @@ async def test_build_profile_uses_zero_vector_on_embed_failure():
         "rooms": 2,
         "areas": ["Yunusabad"],
         "move_in_window": "now",
-        "commute_origin": None,
         "dealbreakers": [],
         "agent_filter": "owner_only",
         "axis_priority": {},
@@ -363,11 +339,6 @@ def test_onboarding_triggers_welcome_task(engine, db_session):
         "axis_priority": {},
         "agent_filter": "agents_ok",
         "move_in_window": None,
-        "commute_origin": None,
-        "commute_origin_lat": None,
-        "commute_origin_lng": None,
-        "commute_max_minutes": None,
-        "commute_mode": None,
         "dealbreakers": [],
         "dealbreaker_keywords": [],
         "tradeoff_hint_text": None,

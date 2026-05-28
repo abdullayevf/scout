@@ -36,7 +36,7 @@ DEALBREAKER_MAP: dict[str, callable] = {
 def sql_filter_candidates(session: Session, listing) -> list[User]:
     """SQL-level cheap filters. Returns active User rows that could
     plausibly match this listing — caller must still apply Python-side
-    filters (commute routing, dealbreakers, keywords, etc.)."""
+    filters (dealbreakers, keywords, etc.)."""
 
     listing_st = listing.search_type_listing
     matching_user_types = [

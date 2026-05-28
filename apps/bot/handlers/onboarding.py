@@ -237,72 +237,6 @@ async def cb_move_in(callback: CallbackQuery, state: FSMContext) -> None:
     value = callback.data.split(":", 1)[1]
     await state.update_data(move_in_window=value)
     await callback.message.delete()
-    await state.set_state(Onboarding.commute_origin)
-    sent = await callback.message.answer(msg.ASK_COMMUTE_ORIGIN, reply_markup=kb.commute_skip_kb())
-    await _track(state, sent.message_id)
-    await callback.answer()
-
-
-# ---------------------------------------------------------------------------
-# commute_origin (optional)
-# ---------------------------------------------------------------------------
-
-@router.callback_query(Onboarding.commute_origin, lambda c: c.data == kb.CB_COMMUTE_SKIP)
-async def cb_commute_skip(callback: CallbackQuery, state: FSMContext) -> None:
-    await state.update_data(commute_origin=None)
-    await callback.message.delete()
-    await _flush(callback.message.bot, callback.message.chat.id, state)
-    await state.set_state(Onboarding.dealbreakers)
-    await state.update_data(dealbreakers=[])
-    sent = await callback.message.answer(msg.ASK_DEALBREAKERS, reply_markup=kb.dealbreakers_kb([]))
-    await _track(state, sent.message_id)
-    await callback.answer()
-
-
-@router.message(Onboarding.commute_origin)
-async def msg_commute_origin(message: Message, state: FSMContext) -> None:
-    text = message.text.strip()
-    await message.delete()
-    await _flush(message.bot, message.chat.id, state)
-    result = await _geocode_async(text)
-    if result.lat is None:
-        sent = await message.answer(msg.GEOCODE_FAILED, reply_markup=kb.commute_skip_kb())
-        await _track(state, sent.message_id)
-        return
-    await state.update_data(
-        commute_origin=text,
-        commute_origin_lat=result.lat,
-        commute_origin_lng=result.lng,
-    )
-    await state.set_state(Onboarding.commute_minutes)
-    sent = await message.answer(msg.ASK_COMMUTE_MINUTES, reply_markup=kb.commute_minutes_kb())
-    await _track(state, sent.message_id)
-
-
-# ---------------------------------------------------------------------------
-# commute_minutes
-# ---------------------------------------------------------------------------
-
-@router.callback_query(Onboarding.commute_minutes, lambda c: c.data and c.data.startswith(f"{kb.CB_COMMUTE_MINUTES}:"))
-async def cb_commute_minutes(callback: CallbackQuery, state: FSMContext) -> None:
-    val = int(callback.data.split(":")[1])
-    await state.update_data(commute_max_minutes=val)
-    await callback.message.delete()
-    await state.set_state(Onboarding.commute_mode)
-    sent = await callback.message.answer(msg.ASK_COMMUTE_MODE, reply_markup=kb.commute_mode_kb())
-    await _track(state, sent.message_id)
-    await callback.answer()
-
-
-# ---------------------------------------------------------------------------
-# commute_mode
-# ---------------------------------------------------------------------------
-
-@router.callback_query(Onboarding.commute_mode, lambda c: c.data and c.data.startswith(f"{kb.CB_COMMUTE_MODE}:"))
-async def cb_commute_mode(callback: CallbackQuery, state: FSMContext) -> None:
-    value = callback.data.split(":", 1)[1]
-    await state.update_data(commute_mode=value)
-    await callback.message.delete()
     await _flush(callback.message.bot, callback.message.chat.id, state)
     await state.set_state(Onboarding.dealbreakers)
     await state.update_data(dealbreakers=[])
@@ -359,9 +293,6 @@ async def cb_agent_filter(callback: CallbackQuery, state: FSMContext) -> None:
         axes.append("area")
     else:
         axis_priority["area"] = "MUST"
-
-    if data.get("commute_origin"):
-        axes.append("commute")
 
     if data.get("rooms") is not None:
         axes.append("rooms")
@@ -494,11 +425,6 @@ def _run_upsert(u_data: dict, keywords: list[str], emb: list[float]) -> int:
         row.rooms = u_data.get("rooms")
         row.areas = u_data.get("areas", [])
         row.move_in_window = u_data.get("move_in_window")
-        row.commute_origin = u_data.get("commute_origin")
-        row.commute_origin_lat = u_data.get("commute_origin_lat")
-        row.commute_origin_lng = u_data.get("commute_origin_lng")
-        row.commute_max_minutes = u_data.get("commute_max_minutes")
-        row.commute_mode = u_data.get("commute_mode")
         row.dealbreakers = u_data.get("dealbreakers", [])
         row.dealbreaker_keywords = keywords
         row.axis_priority = u_data.get("axis_priority", {})
@@ -566,9 +492,6 @@ async def _build_profile_async(message: Message, from_user, data: dict) -> None:
         budget_max=data.get("budget_max"),
         rooms=data.get("rooms"),
         areas=data.get("areas", []),
-        commute_origin=data.get("commute_origin"),
-        commute_max_minutes=data.get("commute_max_minutes"),
-        commute_mode=data.get("commute_mode"),
         dealbreakers=data.get("dealbreakers", []),
         tradeoff_hint_text=data.get("tradeoff_hint_text"),
         unacceptable_text=data.get("unacceptable_text"),

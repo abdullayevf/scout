@@ -6,7 +6,7 @@ import pytest
 
 def test_default_weights_sum_reasonable():
     from apps.shared.matching import config as c
-    pos = c.W_COSINE + c.W_BUDGET + c.W_COMMUTE + c.W_FRESHNESS + c.W_SOURCE_REP + c.W_AXIS_BONUS
+    pos = c.W_COSINE + c.W_BUDGET + c.W_FRESHNESS + c.W_SOURCE_REP + c.W_AXIS_BONUS
     assert 0.9 <= pos <= 1.1, f"positive weights should sum near 1.0, got {pos}"
 
 

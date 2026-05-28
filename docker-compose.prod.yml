@@ -3,6 +3,10 @@ services:
     volumes:
       - /data/images:/data/images
 
+  worker_heavy:
+    volumes:
+      - /data/images:/data/images
+
   nginx:
     profiles:
       - disabled              # system nginx handles SSL on this host

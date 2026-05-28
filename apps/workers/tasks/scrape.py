@@ -100,35 +100,3 @@ async def _scrape_category_async(category: str) -> dict:
 def scrape_olx_category(self, category: str) -> dict:
     log.info("scrape:olx:%s starting", category)
     return asyncio.run(_scrape_category_async(category))
-
-
-@app.task(name="scrape.olx.detail", bind=True, max_retries=3, default_retry_delay=60)
-def scrape_olx_detail(self, listing_id: int) -> dict:
-    return asyncio.run(_scrape_detail_async(listing_id))
-
-
-async def _scrape_detail_async(listing_id: int) -> dict:
-    from apps.shared.scraping.olx_parser import parse_detail_page
-    client = OlxClient()
-    try:
-        with session_scope() as s:
-            row = s.get(Listing, listing_id)
-            if row is None:
-                return {"ok": False, "reason": "not found"}
-            html, ok = await client.fetch_detail(row.source_url)
-            if not ok:
-                return {"ok": False, "reason": "fetch failed"}
-            d = parse_detail_page(html)
-            row.title = d.title or row.title
-            row.description_raw = d.description_raw or row.description_raw
-            row.price_raw = d.price_raw or row.price_raw
-            row.currency_raw = d.currency_raw or row.currency_raw
-            row.location_text = d.location_text or row.location_text
-            row.rooms = d.rooms or row.rooms
-            row.floor = d.floor or row.floor
-            row.total_floors = d.total_floors or row.total_floors
-            row.image_urls = d.images or row.image_urls
-            row.last_seen_at = datetime.now(UTC)
-            return {"ok": True, "listing_id": listing_id}
-    finally:
-        await client.aclose()
