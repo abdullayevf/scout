@@ -1,10 +1,11 @@
-import asyncio
 import logging
+from contextlib import suppress
 
 from aiogram import Bot, Dispatcher
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
 from aiogram.fsm.storage.redis import RedisStorage
+from aiogram.types import ErrorEvent
 from aiogram.webhook.aiohttp_server import SimpleRequestHandler, setup_application
 from aiohttp import web
 
@@ -45,6 +46,25 @@ async def on_shutdown(bot: Bot) -> None:
 
 dp.startup.register(on_startup)
 dp.shutdown.register(on_shutdown)
+
+
+@dp.error()
+async def on_error(event: ErrorEvent) -> None:
+    """Last-resort handler so an unhandled exception never leaves the user
+    in silence (the #1 reported cause of '/start does nothing')."""
+    log.exception("Unhandled update error: %s", event.exception)
+    upd = event.update
+    chat_id = None
+    if getattr(upd, "message", None):
+        chat_id = upd.message.chat.id
+    elif getattr(upd, "callback_query", None) and upd.callback_query.message:
+        chat_id = upd.callback_query.message.chat.id
+    if chat_id is not None:
+        with suppress(Exception):
+            await bot.send_message(
+                chat_id,
+                "⚠️ Что-то пошло не так. Попробуй ещё раз или набери /start",
+            )
 
 
 def main() -> None:

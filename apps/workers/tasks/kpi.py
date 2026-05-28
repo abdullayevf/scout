@@ -10,10 +10,30 @@ from sqlalchemy import select, update
 from apps.shared.config import settings
 from apps.shared.db import session_scope
 from apps.shared.enums import MatchState, UserState
-from apps.shared.models import Event, Match, User
+from apps.shared.matching.reasons import format_uzs, rooms_str, tuman_ru
+from apps.shared.models import Event, Listing, Match, User
 from apps.workers.celery_app import app
 
 log = logging.getLogger(__name__)
+
+
+def _listing_label(listing) -> str:
+    """Short, human one-liner so the user knows which ad we're asking about.
+
+    The OLX link gives Telegram a rich preview, so no photo/description resend
+    is needed.
+    """
+    if listing is None:
+        return ""
+    head = f"🏠 {rooms_str(listing.rooms)}"
+    area = tuman_ru(listing.area)
+    if area:
+        head += f", {area}"
+    if listing.price_uzs:
+        head += f" · {format_uzs(listing.price_uzs)}"
+    if listing.source_url:
+        return f"{head}\n🔗 {listing.source_url}"
+    return head
 
 
 def _bot_send(tg_user_id: int, text: str, reply_markup=None) -> None:
@@ -45,9 +65,10 @@ def kpi_chase_48h_run() -> dict:
             m.chase_48h_done_at = now
             if user is None or user.state != UserState.ACTIVE:
                 continue
+            listing = s.get(Listing, m.listing_id)
             _bot_send(
                 user.tg_user_id,
-                f"📋 Вы связались с этим объявлением? (match #{m.id})",
+                f"📋 Вы связались с этим объявлением?\n\n{_listing_label(listing)}",
                 reply_markup=chase_48h_kb(m.id),
             )
             s.add(Event(kind="chase_48h_sent", user_id=user.id, match_id=m.id))
@@ -75,9 +96,10 @@ def kpi_chase_5d_run() -> dict:
             m.chase_5d_done_at = now
             if user is None or user.state != UserState.ACTIVE:
                 continue
+            listing = s.get(Listing, m.listing_id)
             _bot_send(
                 user.tg_user_id,
-                f"🏠 Вы сняли эту квартиру? (match #{m.id})",
+                f"🏠 Вы сняли эту квартиру?\n\n{_listing_label(listing)}",
                 reply_markup=chase_5d_kb(m.id),
             )
             s.add(Event(kind="chase_5d_sent", user_id=user.id, match_id=m.id))

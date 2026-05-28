@@ -1,5 +1,4 @@
 import logging
-import math
 import os
 from dataclasses import dataclass
 
@@ -94,20 +93,38 @@ def geocode(query: str, bbox: str | None = TASHKENT_BBOX) -> GeocodeResult:
     return result
 
 
-def _haversine_minutes(
-    origin_lat: float, origin_lng: float,
-    dest_lat: float, dest_lng: float,
-    mode: str,
-) -> int:
-    R = 6371.0
-    phi1 = math.radians(origin_lat)
-    phi2 = math.radians(dest_lat)
-    dphi = math.radians(dest_lat - origin_lat)
-    dlam = math.radians(dest_lng - origin_lng)
-    a = math.sin(dphi / 2) ** 2 + math.cos(phi1) * math.cos(phi2) * math.sin(dlam / 2) ** 2
-    km = 2 * R * math.asin(math.sqrt(a))
-    avg_speed = {"walk": 5.0, "car": 30.0, "public": 18.0}.get(mode, 20.0)
-    return max(1, int((km / avg_speed) * 60))
+def _coerce_seconds(val) -> float:
+    """Yandex durations come either as a bare number of seconds or as
+    {"value": <seconds>, "text": ...}. Return seconds, 0.0 if unparseable."""
+    if isinstance(val, dict):
+        val = val.get("value", 0)
+    try:
+        return float(val or 0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _total_duration_seconds(data: dict) -> float:
+    """Total trip duration in seconds from a Yandex Router /v2/route response.
+
+    The Router API exposes duration ONLY at route.legs[].steps[].duration
+    (seconds) — there is no leg-level or route-level duration field. Summing
+    every step across every leg is the documented way to get total travel time.
+    Falls back to any leg-level / route-level duration if a future response
+    shape provides one.
+    """
+    route = data.get("route") or {}
+    legs = route.get("legs") or []
+    total = 0.0
+    for leg in legs:
+        steps = leg.get("steps") or []
+        leg_total = sum(_coerce_seconds(st.get("duration")) for st in steps)
+        if leg_total == 0.0:
+            leg_total = _coerce_seconds(leg.get("duration"))
+        total += leg_total
+    if total == 0.0:
+        total = _coerce_seconds(route.get("duration"))
+    return total
 
 
 def route_minutes(
@@ -117,11 +134,18 @@ def route_minutes(
     dest_lng: float,
     mode: str = "car",
 ) -> int | None:
-    """Return travel time in minutes using Yandex Routing API, haversine fallback.
+    """Real travel time in minutes from the Yandex Routing API, else None.
 
-    Returns None if either endpoint sits outside Uzbekistan — that almost always
-    means geocoding produced a garbage hit (e.g. matching a venue name to a
-    same-named place on another continent) and any "route" would be meaningless.
+    Returns None — and the caller renders no commute line — whenever a *real*
+    route cannot be obtained:
+      - either endpoint sits outside Uzbekistan (garbage geocode),
+      - no YANDEX_ROUTING_API_KEY is configured, or
+      - the routing call fails / returns no duration.
+
+    We deliberately do NOT fall back to a straight-line estimate. A commute
+    figure shown to a user must be a genuine routed time, never a guess dressed
+    up as one — that masquerade is exactly what produced the bogus ~41 500-min
+    values seen in old matches.
     """
     if not (_in_uzbekistan(origin_lat, origin_lng) and _in_uzbekistan(dest_lat, dest_lng)):
         log.warning(
@@ -131,34 +155,27 @@ def route_minutes(
         )
         return None
 
+    api_key = os.environ.get("YANDEX_ROUTING_API_KEY", "")
+    if not api_key:
+        return None
+
     _MODE_MAP = {"car": "driving", "public": "transit", "walk": "walking"}
     yandex_mode = _MODE_MAP.get(mode, "driving")
+    try:
+        r = httpx.get(
+            "https://api.routing.yandex.net/v2/route",
+            params={
+                "apikey": api_key,
+                "waypoints": f"{origin_lat},{origin_lng}|{dest_lat},{dest_lng}",
+                "mode": yandex_mode,
+                "lang": "ru_RU",
+            },
+            timeout=10.0,
+        )
+        r.raise_for_status()
+        duration_s = _total_duration_seconds(r.json())
+    except Exception as exc:
+        log.warning("yandex routing API failed (%s); no commute shown", exc)
+        return None
 
-    api_key = os.environ.get("YANDEX_ROUTING_API_KEY", "")
-    if api_key:
-        try:
-            r = httpx.get(
-                "https://api.routing.yandex.net/v2/route",
-                params={
-                    "apikey": api_key,
-                    "waypoints": f"{origin_lat},{origin_lng}|{dest_lat},{dest_lng}",
-                    "mode": yandex_mode,
-                    "lang": "ru_RU",
-                },
-                timeout=10.0,
-            )
-            r.raise_for_status()
-            data = r.json()
-            legs = data.get("route", {}).get("legs", [])
-            if legs:
-                duration = legs[0].get("duration")
-                if isinstance(duration, dict):
-                    duration_s = int(duration.get("value", 0))
-                else:
-                    duration_s = int(duration or 0)
-                if duration_s > 0:
-                    return max(1, duration_s // 60)
-        except Exception as exc:
-            log.warning("yandex routing API failed (%s), using haversine fallback", exc)
-
-    return _haversine_minutes(origin_lat, origin_lng, dest_lat, dest_lng, mode)
+    return max(1, round(duration_s / 60)) if duration_s > 0 else None
