@@ -41,17 +41,17 @@ app.conf.update(
 app.conf.beat_schedule = {
     "scrape-long-term": {
         "task": "scrape.olx.category",
-        "schedule": 300,  # 5 min
+        "schedule": 1800,  # 30 min
         "args": ("long_term_apt",),
     },
     "scrape-rooms": {
         "task": "scrape.olx.category",
-        "schedule": 300,
+        "schedule": 1800,  # 30 min
         "args": ("rooms",),
     },
     "scrape-looking-for": {
         "task": "scrape.olx.category",
-        "schedule": 300,
+        "schedule": 1800,  # 30 min
         "args": ("looking_for",),
     },
     # daily category disabled by default; enable per user demand later
