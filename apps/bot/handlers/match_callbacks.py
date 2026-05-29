@@ -7,7 +7,7 @@ from aiogram import F, Router
 from aiogram.types import CallbackQuery
 from sqlalchemy import select
 
-from apps.bot.keyboards import dislike_reasons_kb
+from apps.bot.keyboards import dislike_reasons_kb, olx_link_kb
 from apps.shared.db import session_scope
 from apps.shared.enums import MatchState
 from apps.shared.feedback import (
@@ -130,21 +130,27 @@ async def on_contact(cb: CallbackQuery) -> None:
             return
         listing = s.get(Listing, m.listing_id)
         phones: list[str] = []
+        source_url: str | None = None
         if listing:
             phones = list(listing.contact_phones or [])
             if not phones and listing.contact_phone_raw:
                 phones = [listing.contact_phone_raw]
+            source_url = listing.source_url
             apply_contact(u, listing)
         m.state = MatchState.CONTACTED
         m.contacted_at = datetime.now(UTC)
         m.chase_48h_due_at = datetime.now(UTC) + timedelta(hours=48)
         s.add(Event(kind="match_btn_contact", user_id=cb.from_user.id, match_id=match_id))
+
+    # The OLX listing is always a valid contact path: when the phone is hidden
+    # (OLX blocks server-side reveal) the user opens the ad and reveals it on
+    # their own device. Keep that one-tap button on the result either way.
+    link_kb = olx_link_kb(source_url) if source_url else None
     if phones:
         shown = "\n".join(f"📞 {format_phone(p)}" for p in phones)
         new_text = (cb.message.text or "") + "\n\n" + shown
-        await cb.message.edit_text(new_text, reply_markup=None)
+        await cb.message.edit_text(new_text, reply_markup=link_kb)
     else:
-        await cb.message.edit_reply_markup(reply_markup=None)
-        await cb.answer("Номер не найден — открой объявление на OLX", show_alert=True)
-        return
+        new_text = (cb.message.text or "") + "\n\n📍 Номер скрыт продавцом — открой объявление на OLX 👇"
+        await cb.message.edit_text(new_text, reply_markup=link_kb)
     await cb.answer()

@@ -8,7 +8,10 @@ from sqlalchemy import func, select, update
 
 from apps.shared.db import session_scope
 from apps.shared.enums import (
-    DeliveredVia, ListingState, MatchState, UserState,
+    DeliveredVia,
+    ListingState,
+    MatchState,
+    UserState,
 )
 from apps.shared.matching import config as cfg
 from apps.shared.matching.coldstart import is_cold_start
@@ -75,8 +78,8 @@ def match_fanout_listing(self, listing_id: int) -> dict:
 
 @app.task(name="match.alert.instant", bind=True, max_retries=2, default_retry_delay=60)
 def match_alert_instant(self, match_id: int) -> dict:
-    from apps.shared.telegram_send import send_match_message
     from apps.bot.keyboards import match_actions_kb
+    from apps.shared.telegram_send import send_match_message
 
     with session_scope() as s:
         m = s.get(Match, match_id)
@@ -104,7 +107,7 @@ def match_alert_instant(self, match_id: int) -> dict:
         send_match_message(
             user, listing, m,
             prefix="🔥 Свежий топ-вариант",
-            reply_markup=match_actions_kb(m.id),
+            reply_markup=match_actions_kb(m.id, listing.source_url),
         )
         m.state = MatchState.SENT
         m.delivered_via = DeliveredVia.INSTANT
@@ -259,7 +262,7 @@ def match_welcome_for_user(self, user_id: int) -> dict:
         for p in picks:
             match = match_by_id[p.id]
             listing = listing_by_id[p.listing_id]
-            send_match_message(user, listing, match, reply_markup=match_actions_kb(match.id))
+            send_match_message(user, listing, match, reply_markup=match_actions_kb(match.id, listing.source_url))
             match.state = MatchState.SENT
             match.delivered_via = DeliveredVia.WELCOME
             s.add(Event(

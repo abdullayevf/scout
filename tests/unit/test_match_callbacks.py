@@ -1,9 +1,17 @@
 from unittest.mock import AsyncMock, MagicMock, patch
+
 import pytest
 from sqlalchemy import select
-from apps.bot.handlers.match_callbacks import on_contact, on_dislike_open, on_dislike_reason, on_like
+
+from apps.bot.handlers.match_callbacks import (
+    on_contact,
+    on_dislike_open,
+    on_dislike_reason,
+    on_like,
+)
 from apps.shared.enums import ListingState, MatchState, SearchType, UserState
 from apps.shared.models import Base, Event, Listing, Match, User
+from apps.shared.phone import format_phone
 
 TG_USER_ID = 123
 
@@ -104,15 +112,50 @@ async def test_on_contact_reveals_phone(engine, db_session):
     db_session.add(match)
     db_session.flush()
     cb = _make_cb(f"contact:{match.id}")
-    cb.message.answer = AsyncMock()
     with patch("apps.bot.handlers.match_callbacks.session_scope") as ss:
         ss.return_value.__enter__.return_value = db_session
         await on_contact(cb)
-    cb.message.answer.assert_called_once()
-    sent = cb.message.answer.call_args[0][0]
-    assert "+998901112233" in sent
-    assert listing.source_url in sent
-    cb.message.edit_reply_markup.assert_called_once()
+    cb.message.edit_text.assert_called_once()
+    args, kwargs = cb.message.edit_text.call_args
+    sent = args[0]
+    assert format_phone("+998901112233") in sent
+    # OLX listing remains one tap away via the result keyboard
+    kb = kwargs["reply_markup"]
+    urls = [b.url for row in kb.inline_keyboard for b in row if b.url]
+    assert listing.source_url in urls
+    cb.answer.assert_called_once()
+
+
+@pytest.mark.asyncio
+async def test_on_contact_no_phone_deeplinks_to_olx(engine, db_session):
+    """No extractable phone → no dead-end. The result must keep a one-tap OLX
+    link so the user reveals the number on their own device."""
+    Base.metadata.create_all(engine)
+    u = _make_user(db_session)
+    listing = Listing(
+        source_url="https://www.olx.uz/no-phone", source_listing_id="np",
+        source_category="long_term_apt",
+        title="t", description_raw="", state=ListingState.ACTIVE,
+        contact_phone_raw=None, contact_phones=[],
+        image_urls=[], image_phashes=[],
+    )
+    db_session.add(listing)
+    db_session.flush()
+    match = Match(user_id=u.id, listing_id=listing.id, score=0.5, reasons=[])
+    db_session.add(match)
+    db_session.flush()
+    cb = _make_cb(f"contact:{match.id}")
+    with patch("apps.bot.handlers.match_callbacks.session_scope") as ss:
+        ss.return_value.__enter__.return_value = db_session
+        await on_contact(cb)
+    cb.message.edit_text.assert_called_once()
+    _, kwargs = cb.message.edit_text.call_args
+    kb = kwargs["reply_markup"]
+    urls = [b.url for row in kb.inline_keyboard for b in row if b.url]
+    assert listing.source_url in urls
+    # contact still recorded for KPI
+    db_session.flush()
+    assert match.state == MatchState.CONTACTED
 
 
 @pytest.mark.asyncio
@@ -167,7 +210,6 @@ async def test_on_contact_rejects_foreign_match(engine, db_session):
 
 # --- Plan 4: state transitions and ML feedback ---
 
-from datetime import UTC, datetime
 
 
 def _make_listing(db_session, source_id="L1", phone_hash="ph1", area="Yunusabad",

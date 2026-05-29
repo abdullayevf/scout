@@ -196,11 +196,28 @@ def settings_menu_kb() -> InlineKeyboardMarkup:
     ])
 
 
-def match_actions_kb(match_id: int) -> InlineKeyboardMarkup:
-    return InlineKeyboardMarkup(inline_keyboard=[[
+def match_actions_kb(match_id: int, source_url: str | None = None) -> InlineKeyboardMarkup:
+    rows = [[
         InlineKeyboardButton(text="👍", callback_data=f"like:{match_id}"),
         InlineKeyboardButton(text="👎", callback_data=f"dislike:{match_id}"),
         InlineKeyboardButton(text="📞 Контакт", callback_data=f"contact:{match_id}"),
+    ]]
+    # Always-on one-tap path to the OLX listing. OLX's anti-bot blocks
+    # server-side phone reveal, so when we have no number the user opens the
+    # ad here and reveals it on their own device — one tap, no dead-end.
+    if source_url:
+        rows.append([
+            InlineKeyboardButton(text="🔗 Открыть на OLX", url=source_url),
+        ])
+    return InlineKeyboardMarkup(inline_keyboard=rows)
+
+
+def olx_link_kb(source_url: str) -> InlineKeyboardMarkup:
+    """Single one-tap button to the OLX listing — used after a contact tap so
+    the user can still open the ad (and reveal the hidden phone on their own
+    device) without the card's action buttons cluttering the result."""
+    return InlineKeyboardMarkup(inline_keyboard=[[
+        InlineKeyboardButton(text="🔗 Открыть на OLX", url=source_url),
     ]])
 
 

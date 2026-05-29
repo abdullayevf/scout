@@ -22,6 +22,19 @@ log = logging.getLogger(__name__)
 AGENT_KEYWORDS = ("посредник", "комисси", "агент", "vositachi", "agent", "broker")
 
 
+def is_deliverable(listing) -> bool:
+    """Listing-completeness invariant.
+
+    True iff the listing carries a price and an area. A phone is NOT required:
+    OLX's anti-bot blocks server-side reveal, so most listings have no
+    extractable number — the bot deep-links to `source_url` (always present)
+    when no phone is known. This is the SOLE gate for the PENDING_ENRICH→ACTIVE
+    flip, keeping the invariant in one pure, testable function instead of
+    scattered downstream null-checks.
+    """
+    return listing.price_uzs is not None and listing.area is not None
+
+
 def _enrich_one(listing_id: int) -> dict:
     llm = GeminiClient()
     with session_scope() as s:
@@ -183,9 +196,17 @@ def _enrich_one(listing_id: int) -> dict:
         )
         row.embedding = embed.embed_listing(emb_text, llm=llm)
 
-        # 10. flip state
-        row.state = ListingState.ACTIVE
+        # 10. flip state — is_deliverable is the sole owner of this transition.
+        # The page already loaded (a blocked fetch returned at the top), so a
+        # listing still missing phone/price/area after a full enrich pass won't
+        # gain them by retrying the same page: mark it DEAD rather than clog the
+        # PENDING queue or surface a dead-end match.
         row.enriched_at = datetime.now(UTC)
+        if not is_deliverable(row):
+            row.state = ListingState.DEAD
+            row.dead_at = datetime.now(UTC)
+            return {"ok": False, "reason": "incomplete", "listing_id": listing_id}
+        row.state = ListingState.ACTIVE
 
     return {"ok": True, "listing_id": listing_id}
 

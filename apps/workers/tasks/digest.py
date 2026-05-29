@@ -77,7 +77,7 @@ def digest_send_for_user(self, user_id: int) -> dict:
             listing = listing_by_id[p.listing_id]
             send_match_message(
                 user, listing, match,
-                reply_markup=match_actions_kb(match.id),
+                reply_markup=match_actions_kb(match.id, listing.source_url),
             )
             match.state = MatchState.SENT
             match.delivered_via = DeliveredVia.DIGEST
