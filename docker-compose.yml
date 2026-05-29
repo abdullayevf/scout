@@ -56,8 +56,17 @@ services:
   # recheck. Isolated so a backlog here can't delay the 09:00 digest.
   worker_heavy:
     build: .
+    # Headed Chromium (defeats CloudFront) needs an X server. Run one shared
+    # Xvfb on :99 so every prefork task talks to the same display. A stale
+    # lock/socket survives a container restart and makes Xvfb refuse to start,
+    # so we clear it first and then block until the server actually answers
+    # before launching celery — no blind sleep, no silent headless fallback.
     command: >
-      sh -c "Xvfb :99 -screen 0 1366x768x24 -ac >/dev/null 2>&1 & sleep 1 && DISPLAY=:99 celery -A apps.workers.celery_app worker --loglevel=INFO --concurrency=1 -Q heavy"
+      sh -c "rm -f /tmp/.X99-lock /tmp/.X11-unix/X99;
+      Xvfb :99 -screen 0 1366x768x24 -ac >/tmp/xvfb.log 2>&1 &
+      for i in $(seq 1 40); do [ -S /tmp/.X11-unix/X99 ] && break; sleep 0.25; done;
+      [ -S /tmp/.X11-unix/X99 ] || { echo 'FATAL: Xvfb :99 socket never appeared'; cat /tmp/xvfb.log; exit 1; };
+      exec env DISPLAY=:99 celery -A apps.workers.celery_app worker --loglevel=INFO --concurrency=1 -Q heavy"
     env_file: .env
     environment:
       GOOGLE_APPLICATION_CREDENTIALS: /run/secrets/gcp-sa.json
