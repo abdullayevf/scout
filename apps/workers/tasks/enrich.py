@@ -62,21 +62,16 @@ def _enrich_one(listing_id: int) -> dict:
         # 1. language
         lang = language.detect_language(f"{row.title}\n{row.description_raw}")
         # 2. translate to ru
-        row.description_ru = translate.ensure_ru(
-            row.description_raw, language=lang, llm=llm
-        )
+        row.description_ru = translate.ensure_ru(row.description_raw, language=lang, llm=llm)
         row.language_detected = lang
 
-        # 3. currency normalization
+        # 3. currency normalization — currency comes from a marker in the price
+        # text when present, else from row.currency_raw (the detail parser sets
+        # it when the price text is bare digits). One resolver owns this logic.
         if row.price_raw and row.price_uzs is None:
-            amt, cur = currency.parse_price_text(row.price_raw)
-            if amt and cur == "USD":
-                rate = currency.fetch_cbu_usd_to_uzs()
-                row.price_uzs = currency.convert_to_uzs(amt, "USD", usd_rate=rate)
-                row.currency_raw = "USD"
-            elif amt and cur == "UZS":
-                row.price_uzs = amt
-                row.currency_raw = "UZS"
+            row.price_uzs = currency.price_to_uzs(
+                row.price_raw, row.currency_raw, usd_rate=currency.fetch_cbu_usd_to_uzs()
+            )
 
         # 4. LLM classify
         classification = classify_listing(
@@ -96,9 +91,7 @@ def _enrich_one(listing_id: int) -> dict:
         phashes: list[str] = []
         for url in row.image_urls or []:
             try:
-                _, h = images.download_and_phash(
-                    url, storage_dir=settings.image_storage_dir
-                )
+                _, h = images.download_and_phash(url, storage_dir=settings.image_storage_dir)
                 phashes.append(h)
             except Exception as e:
                 log.warning("image download failed for %s: %s", url, e)
@@ -129,9 +122,7 @@ def _enrich_one(listing_id: int) -> dict:
             row.phone_hash = hash_phone(primary)
 
         # 8. risk score
-        agent_kw = any(
-            kw in (row.description_ru or "").lower() for kw in AGENT_KEYWORDS
-        )
+        agent_kw = any(kw in (row.description_ru or "").lower() for kw in AGENT_KEYWORDS)
         from sqlalchemy import func
 
         phone_seen_unrelated = 0
@@ -204,6 +195,7 @@ def enrich_listing(self, listing_id: int) -> dict:
     result = _enrich_one(listing_id)
     if result.get("ok"):
         from apps.workers.tasks.match import match_fanout_listing
+
         match_fanout_listing.delay(listing_id)
     return result
 

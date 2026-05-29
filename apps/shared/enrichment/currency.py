@@ -67,3 +67,18 @@ def convert_to_uzs(amount: int, currency: str, *, usd_rate: float) -> int:
     if currency == "USD":
         return round(amount * usd_rate)
     return amount
+
+
+def price_to_uzs(price_raw: str | None, currency_raw: str | None, *, usd_rate: float) -> int | None:
+    """Resolve a listing price to UZS — the single owner of price resolution.
+
+    Currency comes from a marker in the price text when present; otherwise falls
+    back to ``currency_raw`` (the detail parser stores the currency separately
+    when the price text is bare digits like "800"). Returns None when the amount
+    or currency cannot be determined.
+    """
+    amount, cur = parse_price_text(price_raw)
+    cur = cur or currency_raw
+    if amount is None or cur not in ("USD", "UZS"):
+        return None
+    return convert_to_uzs(amount, cur, usd_rate=usd_rate)

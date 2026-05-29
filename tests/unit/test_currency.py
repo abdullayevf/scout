@@ -8,6 +8,7 @@ from apps.shared.enrichment.currency import (
     convert_to_uzs,
     fetch_cbu_usd_to_uzs,
     parse_price_text,
+    price_to_uzs,
 )
 
 
@@ -28,7 +29,10 @@ def test_parse_price_with_thousand_separators():
 
 
 def test_parse_price_returns_none_on_garbage():
-    assert parse_price_text("\u0434\u043e\u0433\u043e\u0432\u043e\u0440\u043d\u0430\u044f") == (None, None)
+    assert parse_price_text("\u0434\u043e\u0433\u043e\u0432\u043e\u0440\u043d\u0430\u044f") == (
+        None,
+        None,
+    )
 
 
 @respx.mock
@@ -54,3 +58,25 @@ def test_convert_uzs_passthrough():
 
 def test_convert_usd_to_uzs():
     assert convert_to_uzs(500, "USD", usd_rate=12500) == 6_250_000
+
+
+def test_price_to_uzs_uses_currency_raw_when_text_bare():
+    # Regression: detail parser stores price as bare digits ("800") and the
+    # currency separately ("USD"). price_to_uzs must honor currency_raw.
+    assert price_to_uzs("800", "USD", usd_rate=12500) == 10_000_000
+
+
+def test_price_to_uzs_bare_uzs():
+    assert price_to_uzs("3000000", "UZS", usd_rate=12500) == 3_000_000
+
+
+def test_price_to_uzs_text_marker_beats_currency_raw():
+    # A marker in the price text wins even when currency_raw is missing.
+    assert price_to_uzs("$650", None, usd_rate=12500) == 8_125_000
+
+
+def test_price_to_uzs_unknown_returns_none():
+    assert price_to_uzs("800", None, usd_rate=12500) is None  # no currency anywhere
+    assert price_to_uzs(None, "USD", usd_rate=12500) is None  # no amount
+    # dogovornaya (Cyrillic) → no amount
+    assert price_to_uzs("договорная", "USD", usd_rate=12500) is None
