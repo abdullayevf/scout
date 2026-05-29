@@ -46,4 +46,16 @@ def test_phone_fill_zero_pct_flags_warning():
         "throughput": {"enriched_1h": 0, "enriched_24h": 0},
         "freshness": {"newest_listing_age_min": 1.0, "last_enrich_age_min": 1.0},
     })
-    assert "badge-warn" in html
+    assert 'class="badge badge-warn"' in html
+    assert 'class="badge badge-ok"' not in html
+
+
+def test_phone_fill_nonzero_pct_flags_ok():
+    html = _render({
+        "funnel": {"pending_enrich": 0, "active": 12, "dead": 0},
+        "phone_fill": {"with_phone": 9, "active_total": 12, "pct": 75.0},
+        "throughput": {"enriched_1h": 0, "enriched_24h": 0},
+        "freshness": {"newest_listing_age_min": 1.0, "last_enrich_age_min": 1.0},
+    })
+    assert 'class="badge badge-ok"' in html
+    assert 'class="badge badge-warn"' not in html
