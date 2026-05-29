@@ -1,5 +1,46 @@
 {% extends "admin_base.html" %}
 {% block content %}
+<h2>Pipeline</h2>
+<div class="grid">
+  <article>
+    <header>Funnel</header>
+    <p style="font-size:1.4rem;margin:0">
+      {{ pipeline.funnel.pending_enrich }} pending ·
+      {{ pipeline.funnel.active }} active ·
+      {{ pipeline.funnel.dead }} dead
+    </p>
+    <footer>listings by state</footer>
+  </article>
+  <article>
+    <header>Phone Fill</header>
+    <p style="font-size:1.4rem;margin:0">
+      {{ pipeline.phone_fill.with_phone }} / {{ pipeline.phone_fill.active_total }}
+      <span class="badge {% if pipeline.phone_fill.pct == 0 %}badge-warn{% else %}badge-ok{% endif %}">
+        {{ "%.1f"|format(pipeline.phone_fill.pct) }}%
+      </span>
+    </p>
+    <footer>active listings with a phone</footer>
+  </article>
+  <article>
+    <header>Enrich Throughput</header>
+    <p style="font-size:1.4rem;margin:0">
+      {{ pipeline.throughput.enriched_1h }} / 1h ·
+      {{ pipeline.throughput.enriched_24h }} / 24h
+    </p>
+    <footer>listings enriched recently</footer>
+  </article>
+  <article>
+    <header>Freshness</header>
+    <p style="font-size:1.4rem;margin:0">
+      newest
+      {% if pipeline.freshness.newest_listing_age_min is not none %}{{ "%.0f"|format(pipeline.freshness.newest_listing_age_min) }}m{% else %}—{% endif %}
+      · enrich
+      {% if pipeline.freshness.last_enrich_age_min is not none %}{{ "%.0f"|format(pipeline.freshness.last_enrich_age_min) }}m{% else %}—{% endif %}
+      ago
+    </p>
+    <footer>age since newest listing / last enrich</footer>
+  </article>
+</div>
 <h2>KPI Dashboard <small style="font-size:0.6em;color:var(--pico-muted-color)">(30-day window)</small></h2>
 <div class="grid">
   <article>
