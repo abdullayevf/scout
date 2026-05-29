@@ -14,6 +14,7 @@ from sqlalchemy import (
     UniqueConstraint,
     func,
 )
+from sqlalchemy.dialects.postgresql import ARRAY as PG_ARRAY
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -88,7 +89,9 @@ class Listing(Base):
 
     # images
     image_urls: Mapped[list[str]] = mapped_column(ARRAY(Text), default=list)
-    image_phashes: Mapped[list[str]] = mapped_column(ARRAY(String(32)), default=list)
+    # PG_ARRAY (not generic ARRAY) so the cross-phash dedup query can use the
+    # postgresql `.overlap()` (&&) operator in apps/workers/tasks/enrich.py.
+    image_phashes: Mapped[list[str]] = mapped_column(PG_ARRAY(String(32)), default=list)
 
     # vector
     embedding: Mapped[list[float] | None] = mapped_column(Vector(settings.embedding_dim))
