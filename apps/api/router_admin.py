@@ -38,6 +38,7 @@ def page_kpi(request: Request, _: None = Depends(require_admin)) -> HTMLResponse
             "contact_rate": kpi.contact_rate(s),
             "mute_rate": kpi.mute_rate(s),
             "days_to_success": kpi.days_to_success(s),
+            "pipeline": kpi.pipeline_health(s),
         }
     return templates.TemplateResponse(request=request, name="admin_kpi.html", context=ctx)
 
