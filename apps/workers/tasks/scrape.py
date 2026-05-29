@@ -14,19 +14,12 @@ from apps.workers.celery_app import app
 
 log = logging.getLogger(__name__)
 
+# Long-term apartment rentals are the only live category. OLX retired the
+# standalone komnaty (rooms), kratkosrochnaya (daily) and snimu (wanted) URLs —
+# all 404 now — so scraping them only produced silent zero-result runs. This is
+# rent-only (arenda-dolgosrochnaya), never sale.
 CATEGORY_URLS: dict[str, str] = {
-    OlxCategory.LONG_TERM: (
-        "https://www.olx.uz/nedvizhimost/kvartiry/arenda-dolgosrochnaya/"
-    ),
-    OlxCategory.ROOMS: (
-        "https://www.olx.uz/nedvizhimost/komnaty/"
-    ),
-    OlxCategory.DAILY: (
-        "https://www.olx.uz/nedvizhimost/kvartiry/arenda-kratkosrochnaya/"
-    ),
-    OlxCategory.LOOKING_FOR: (
-        "https://www.olx.uz/nedvizhimost/snimu/"
-    ),
+    OlxCategory.LONG_TERM: ("https://www.olx.uz/nedvizhimost/kvartiry/arenda-dolgosrochnaya/"),
 }
 
 # module-level windows so the rolling counter survives across task invocations within a worker
@@ -80,12 +73,14 @@ async def _scrape_category_async(category: str) -> dict:
                 )
                 inserted += 1
 
-            s.add(ScrapeRunHealth(
-                category=category,
-                success_count=1 if ok else 0,
-                failure_count=0 if ok else 1,
-                used_playwright_fallback=False,
-            ))
+            s.add(
+                ScrapeRunHealth(
+                    category=category,
+                    success_count=1 if ok else 0,
+                    failure_count=0 if ok else 1,
+                    used_playwright_fallback=False,
+                )
+            )
         return {
             "category": category,
             "ok": True,
