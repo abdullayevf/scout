@@ -1,0 +1,290 @@
+- generic [ref=e2]:
+  - generic [ref=e4]:
+    - link "Перейти к основному разделу" [ref=e7] [cursor=pointer]:
+      - /url: "#mainContent"
+    - link "Перейти к нижнему колонтитулу" [ref=e10] [cursor=pointer]:
+      - /url: "#footerContent"
+  - banner [ref=e11]:
+    - generic [ref=e12]:
+      - link [ref=e13] [cursor=pointer]:
+        - /url: /
+      - generic [ref=e18]:
+        - link "Чат" [ref=e19] [cursor=pointer]:
+          - /url: /myaccount/answers/
+          - img [ref=e22]
+          - generic [ref=e24]: Чат
+        - list [ref=e25]:
+          - listitem [ref=e26]:
+            - link "O'Z" [ref=e27] [cursor=pointer]:
+              - /url: /d/oz/obyavlenie/shark-1-bozorcha-yangi-kurilgan-dom-2-honalik-46-kv-metr-5-etazh-ID4nMtq.html
+          - listitem [ref=e28]: "|Рус"
+        - link "Выделенные" [ref=e30] [cursor=pointer]:
+          - /url: /favorites/search/
+          - img "Выделенные" [ref=e31]
+        - generic [ref=e33]:
+          - button "Уведомления" [ref=e34] [cursor=pointer]:
+            - generic [ref=e35]: Уведомления
+            - img [ref=e36]
+          - generic:
+            - generic:
+              - heading "Уведомления" [level=4]
+        - link "Ваш профиль" [ref=e39] [cursor=pointer]:
+          - /url: http://www.olx.uz/account/?ref[0][params][url]=http%3A%2F%2Fwww.olx.uz%2Fd%2Fobyavlenie%2Fshark-1-bozorcha-yangi-kurilgan-dom-2-honalik-46-kv-metr-5-etazh-ID4nMtq.html&ref[0][action]=redirector&ref[0][method]=index
+          - img [ref=e40]
+          - text: Ваш профиль
+        - link "Подать объявление" [ref=e43] [cursor=pointer]:
+          - /url: /adding
+          - generic [ref=e44]: Подать объявление
+  - generic [ref=e46]:
+    - generic [ref=e48]:
+      - text: Реклама
+      - iframe [ref=e49]:
+        - img [ref=f64e5]
+    - generic [ref=e50]:
+      - generic [ref=e57]:
+        - generic [ref=e61]:
+          - img [ref=e63]
+          - combobox "Что ищете?" [ref=e65]
+        - generic [ref=e71]:
+          - img [ref=e73]
+          - combobox "Вся страна" [ref=e76]
+        - button "Поиск" [ref=e78] [cursor=pointer]:
+          - generic [ref=e79]: Поиск
+          - img [ref=e81]
+      - generic [ref=e83]:
+        - generic: Реклама
+        - generic [ref=e84]:
+          - button "Назад" [ref=e85] [cursor=pointer]:
+            - img [ref=e87]
+            - generic [ref=e89]: Назад
+          - navigation [ref=e90]:
+            - list [ref=e91]:
+              - listitem [ref=e92]:
+                - link "Главная" [ref=e93] [cursor=pointer]:
+                  - /url: /
+              - listitem [ref=e94]:
+                - text: /
+                - link "Недвижимость" [ref=e95] [cursor=pointer]:
+                  - /url: /nedvizhimost/
+              - listitem [ref=e96]:
+                - text: /
+                - link "Квартиры" [ref=e97] [cursor=pointer]:
+                  - /url: /nedvizhimost/kvartiry/
+              - listitem [ref=e98]:
+                - text: /
+                - link "Аренда долгосрочная" [ref=e99] [cursor=pointer]:
+                  - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/
+              - listitem [ref=e100]:
+                - text: /
+                - link "Аренда долгосрочная - Бухарская область" [ref=e101] [cursor=pointer]:
+                  - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/buharskaya-oblast/
+              - listitem [ref=e102]:
+                - text: /
+                - link "Аренда долгосрочная - Бухара" [ref=e103] [cursor=pointer]:
+                  - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/buhara/
+      - generic [ref=e104]:
+        - generic [ref=e105]:
+          - generic [ref=e106]:
+            - generic [ref=e107]:
+              - generic [ref=e108]:
+                - img "Шарк 1 бозорча. Янги курилган дом. 2 хоналик. 46 кв.метр. 5 этаж." [ref=e111] [cursor=pointer]
+                - img "Шарк 1 бозорча. Янги курилган дом. 2 хоналик. 46 кв.метр. 5 этаж." [ref=e114] [cursor=pointer]
+                - img "Шарк 1 бозорча. Янги курилган дом. 2 хоналик. 46 кв.метр. 5 этаж." [ref=e117] [cursor=pointer]
+                - img "Шарк 1 бозорча. Янги курилган дом. 2 хоналик. 46 кв.метр. 5 этаж." [ref=e120] [cursor=pointer]
+                - img "Шарк 1 бозорча. Янги курилган дом. 2 хоналик. 46 кв.метр. 5 этаж." [ref=e126] [cursor=pointer]
+                - img "Шарк 1 бозорча. Янги курилган дом. 2 хоналик. 46 кв.метр. 5 этаж." [ref=e132] [cursor=pointer]
+                - img "Шарк 1 бозорча. Янги курилган дом. 2 хоналик. 46 кв.метр. 5 этаж." [ref=e138] [cursor=pointer]
+                - img "Шарк 1 бозорча. Янги курилган дом. 2 хоналик. 46 кв.метр. 5 этаж." [ref=e144] [cursor=pointer]
+              - button "previous" [disabled] [ref=e148] [cursor=pointer]:
+                - img [ref=e149]
+              - button "next" [ref=e151] [cursor=pointer]:
+                - img [ref=e152]
+            - button "gallery open" [ref=e154] [cursor=pointer]:
+              - img "Gallery open" [ref=e155]
+          - generic [ref=e157]:
+            - generic [ref=e158]:
+              - generic [ref=e159]: Опубликовано 25 мая 2026 г.
+              - button "Подписаться" [ref=e161]:
+                - img [ref=e162] [cursor=pointer]
+            - heading "Шарк 1 бозорча. Янги курилган дом. 2 хоналик. 46 кв.метр. 5 этаж." [level=4] [ref=e165]
+            - heading "23 000 у.е." [level=3] [ref=e169]
+            - generic: Реклама
+            - generic [ref=e171]:
+              - button "Сообщение" [ref=e172] [cursor=pointer]:
+                - generic [ref=e173]: Сообщение
+              - button "+99 890 6350505" [ref=e419] [cursor=pointer]:
+                - generic [ref=e420]:
+                  - img [ref=e421]
+                  - link "+99 890 6350505" [ref=e423]:
+                    - /url: tel:+998906350505
+          - generic [ref=e176]:
+            - generic [ref=e177]:
+              - link "Рекламировать" [ref=e178] [cursor=pointer]:
+                - /url: /purchase/promote/variant/?ad-id=64773224&bs=adpage_promote
+                - img [ref=e180]
+                - generic [ref=e182]: Рекламировать
+              - link "Поднять" [ref=e183] [cursor=pointer]:
+                - /url: /purchase/refresh/provider/?ad-id=64773224&product-id=pushup&bs=adpage_pushup
+                - img [ref=e185]
+                - generic [ref=e187]: Поднять
+            - generic [ref=e188]:
+              - paragraph [ref=e189]: Частное лицо
+              - paragraph [ref=e190]: "Количество комнат: 2"
+              - paragraph [ref=e191]: "Жилая площадь: 46 м²"
+              - paragraph [ref=e192]: "Общая площадь: 46"
+              - paragraph [ref=e193]: "Этаж: 5"
+              - paragraph [ref=e194]: "Этажность дома: 5"
+              - paragraph [ref=e195]: "Тип строения: Кирпичный"
+              - paragraph [ref=e196]: "Планировка: Студия"
+              - paragraph [ref=e197]: "Санузел: Совмещенный"
+              - paragraph [ref=e198]: "Меблирована: Нет"
+              - paragraph [ref=e199]: "Ремонт: Черновая отделка"
+              - paragraph [ref=e200]: "Комиссионные: Нет"
+            - generic: Реклама
+            - generic [ref=e201]:
+              - heading "Описание" [level=3] [ref=e202]
+              - generic [ref=e203]: Янги курилган дом. 5 этаж. 2 хоналик. 46 кв.метр.
+            - generic [ref=e205]:
+              - generic [ref=e206]: "ID: 64773224"
+              - button "Пожаловаться" [ref=e208] [cursor=pointer]:
+                - img [ref=e424]
+                - generic [ref=e212]: Пожаловаться
+          - generic: Реклама
+        - generic [ref=e213]:
+          - generic [ref=e214]:
+            - paragraph [ref=e216]: Пользователь
+            - link "User avatar placeholder Умед на OLX с май 2018 г. Онлайн 25 мая 2026 г." [ref=e220] [cursor=pointer]:
+              - /url: /list/user/K3DU/
+              - generic [ref=e221]:
+                - img "User avatar placeholder" [ref=e225]
+                - generic [ref=e236]:
+                  - heading "Умед" [level=4] [ref=e237]
+                  - paragraph [ref=e238]: на OLX с май 2018 г.
+                  - paragraph [ref=e240]:
+                    - generic [ref=e241]: Онлайн 25 мая 2026 г.
+            - link "Все объявления автора" [ref=e243] [cursor=pointer]:
+              - /url: /list/user/K3DU/
+              - paragraph [ref=e244]: Все объявления автора
+              - img [ref=e245]
+          - generic [ref=e247]:
+            - paragraph [ref=e248]: Местоположение
+            - generic [ref=e249]:
+              - generic [ref=e250]:
+                - generic [ref=e252]:
+                  - img "Location" [ref=e253]
+                  - generic [ref=e254]:
+                    - paragraph [ref=e255]: Бухара
+                    - paragraph [ref=e256]: Бухарская область
+                - generic [ref=e259] [cursor=pointer]:
+                  - generic:
+                    - button "Keyboard shortcuts"
+                  - region "Map" [ref=e260]
+                  - generic [ref=e261]:
+                    - iframe [ref=e278]:
+                      
+                    - link "Open this area in Google Maps (opens a new window)" [ref=e280]:
+                      - /url: https://maps.google.com/maps?ll=39.763222,64.418135&z=13&t=m&hl=en-US&gl=US&mapclient=apiv3
+                      - img "Google" [ref=e282]
+                    - generic [ref=e283]:
+                      - button "Keyboard shortcuts" [ref=e289]
+                      - button "Map Data" [ref=e295]
+                      - link "Terms (opens in new tab)" [ref=e300]:
+                        - /url: https://www.google.com/intl/en-US_US/help/terms_maps.html
+                        - text: Terms
+              - button "Посмотреть расположение на карте" [ref=e302] [cursor=pointer]:
+                - generic [ref=e303]: Посмотреть расположение на карте
+          - generic: Реклама                
+          - generic [ref=e307]: Реклама
+      - generic [ref=e308]:
+        - list [ref=e312]:
+          - listitem [ref=e313]
+          - listitem [ref=e315]
+          - listitem [ref=e317]
+          - listitem [ref=e319]
+          - listitem [ref=e321]
+        - list [ref=e326]:
+          - listitem [ref=e327]
+          - listitem [ref=e329]
+          - listitem [ref=e331]
+          - listitem [ref=e333]
+          - listitem [ref=e335]
+        - generic:
+          - generic: Реклама
+  - generic [ref=e338]:
+    - generic [ref=e339]:
+      - list [ref=e340]:
+        - listitem [ref=e341]:
+          - link "Мобильные приложения" [ref=e342] [cursor=pointer]:
+            - /url: https://www.olx.uz/mobileapps
+        - listitem [ref=e343]:
+          - link "Помощь и Обратная связь" [ref=e344] [cursor=pointer]:
+            - /url: https://help.olx.uz/
+        - listitem [ref=e345]:
+          - link "Платные услуги" [ref=e346] [cursor=pointer]:
+            - /url: https://www.olx.uz/landingbundles/
+        - listitem [ref=e347]:
+          - link "Бизнес на OLX" [ref=e348] [cursor=pointer]:
+            - /url: https://business.olx.uz
+        - listitem [ref=e349]:
+          - link "Условия использования" [ref=e350] [cursor=pointer]:
+            - /url: https://help.olx.uz/olxuzhelp/s/article/правила-сервиса-olxuz-V14
+        - listitem [ref=e351]:
+          - link "Политика конфиденциальности" [ref=e352] [cursor=pointer]:
+            - /url: https://help.olx.uz/olxuzhelp/s/article/kA009000001vVcUCAU
+      - list [ref=e353]:
+        - listitem [ref=e354]:
+          - link "Правила безопасности" [ref=e355] [cursor=pointer]:
+            - /url: https://help.olx.uz/olxuzhelp/s/topic/0TO09000000kioCGAQ
+        - listitem [ref=e356]:
+          - link "Карта сайта" [ref=e357] [cursor=pointer]:
+            - /url: /sitemap/
+        - listitem [ref=e358]:
+          - link "Карта регионов" [ref=e359] [cursor=pointer]:
+            - /url: /sitemap/regions/
+        - listitem [ref=e360]:
+          - link "Карта бизнес-страницы" [ref=e361] [cursor=pointer]:
+            - /url: /sitemap/shops/
+        - listitem [ref=e362]:
+          - link "Популярные запросы" [ref=e363] [cursor=pointer]:
+            - /url: /popular/
+        - listitem [ref=e364]:
+          - link "Работа в OLX" [ref=e365] [cursor=pointer]:
+            - /url: https://www.olxgroup.com/careers
+        - listitem [ref=e366]:
+          - link "Как продавать и покупать?" [ref=e367] [cursor=pointer]:
+            - /url: https://www.olx.uz/howitworks
+        - listitem [ref=e368]:
+          - link "Контакт" [ref=e369] [cursor=pointer]:
+            - /url: https://www.olx.uz/contact/
+      - generic [ref=e370]:
+        - list [ref=e371]:
+          - listitem [ref=e372]:
+            - link "Google Play" [ref=e373] [cursor=pointer]:
+              - /url: https://play.google.com/store/apps/details?id=com.torg.torg&hl=ru&referrer=utm_source%3Dolx.uz%26utm_medium%3Dcpc%26utm_campaign%3Dandroid-app-footer
+              - img "Google Play" [ref=e374]
+          - listitem [ref=e375]:
+            - link "App Store" [ref=e376] [cursor=pointer]:
+              - /url: https://itunes.apple.com/uz/app/torg.uz/id665094472?mt=8&ign-mpt=uo%3D4
+              - img "App Store" [ref=e377]
+        - generic [ref=e378]: Бесплатное приложение для твоего телефона
+    - generic [ref=e380]:
+      - link "OLX.bg" [ref=e381] [cursor=pointer]:
+        - /url: https://olx.bg
+        - img [ref=e383]
+        - text: OLX.bg
+      - link "OLX.pl" [ref=e388] [cursor=pointer]:
+        - /url: https://olx.pl
+        - img [ref=e390]
+        - text: OLX.pl
+      - link "OLX.ro" [ref=e395] [cursor=pointer]:
+        - /url: https://olx.ro
+        - img [ref=e397]
+        - text: OLX.ro
+      - link "OLX.ua" [ref=e402] [cursor=pointer]:
+        - /url: https://olx.ua
+        - img [ref=e404]
+        - text: OLX.ua
+      - link "OLX.pt" [ref=e408] [cursor=pointer]:
+        - /url: https://olx.pt
+        - img [ref=e410]
+        - text: OLX.pt

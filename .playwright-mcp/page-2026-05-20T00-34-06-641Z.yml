@@ -1,0 +1,296 @@
+- generic [ref=e2]:
+  - generic [ref=e4]:
+    - link "Перейти к основному разделу" [ref=e7] [cursor=pointer]:
+      - /url: "#mainContent"
+    - link "Перейти к нижнему колонтитулу" [ref=e10] [cursor=pointer]:
+      - /url: "#footerContent"
+  - banner [ref=e11]:
+    - generic [ref=e12]:
+      - link [ref=e13] [cursor=pointer]:
+        - /url: /
+      - generic [ref=e18]:
+        - link "Чат" [ref=e19] [cursor=pointer]:
+          - /url: /myaccount/answers/
+          - img [ref=e22]
+          - generic [ref=e24]: Чат
+        - list [ref=e25]:
+          - listitem [ref=e26]:
+            - link "O'Z" [ref=e27] [cursor=pointer]:
+              - /url: /d/oz/obyavlenie/arenda-svoey-1-kom-kv-ID3MoPE.html
+          - listitem [ref=e28]: "|Рус"
+        - link "Выделенные" [ref=e30] [cursor=pointer]:
+          - /url: /favorites/search/
+          - img "Выделенные" [ref=e31]
+        - generic [ref=e33]:
+          - button "Уведомления" [ref=e34] [cursor=pointer]:
+            - generic [ref=e35]: Уведомления
+            - img [ref=e36]
+          - generic:
+            - generic:
+              - heading "Уведомления" [level=4]
+        - link "Ваш профиль" [ref=e39] [cursor=pointer]:
+          - /url: http://www.olx.uz/account/?ref[0][params][url]=http%3A%2F%2Fwww.olx.uz%2Fd%2Fobyavlenie%2Farenda-svoey-1-kom-kv-ID3MoPE.html&ref[0][action]=redirector&ref[0][method]=index
+          - img [ref=e40]
+          - text: Ваш профиль
+        - link "Подать объявление" [ref=e43] [cursor=pointer]:
+          - /url: /adding
+          - generic [ref=e44]: Подать объявление
+  - generic [ref=e46]:
+    - generic [ref=e48]:
+      - text: Реклама
+      - iframe [ref=e49]:
+        - img [ref=f12e5]
+    - generic [ref=e50]:
+      - generic [ref=e57]:
+        - generic [ref=e61]:
+          - img [ref=e63]
+          - combobox "Что ищете?" [ref=e65]
+        - generic [ref=e71]:
+          - img [ref=e73]
+          - combobox "Вся страна" [ref=e76]
+        - button "Поиск" [ref=e78] [cursor=pointer]:
+          - generic [ref=e79]: Поиск
+          - img [ref=e81]
+      - generic [ref=e83]:
+        - generic: Реклама
+        - generic [ref=e84]:
+          - button "Назад" [ref=e85] [cursor=pointer]:
+            - img [ref=e87]
+            - generic [ref=e89]: Назад
+          - navigation [ref=e90]:
+            - list [ref=e91]:
+              - listitem [ref=e92]:
+                - link "Главная" [ref=e93] [cursor=pointer]:
+                  - /url: /
+              - listitem [ref=e94]:
+                - text: /
+                - link "Недвижимость" [ref=e95] [cursor=pointer]:
+                  - /url: /nedvizhimost/
+              - listitem [ref=e96]:
+                - text: /
+                - link "Квартиры" [ref=e97] [cursor=pointer]:
+                  - /url: /nedvizhimost/kvartiry/
+              - listitem [ref=e98]:
+                - text: /
+                - link "Аренда долгосрочная" [ref=e99] [cursor=pointer]:
+                  - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/
+              - listitem [ref=e100]:
+                - text: /
+                - link "Аренда долгосрочная - Ташкентская область" [ref=e101] [cursor=pointer]:
+                  - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/toshkent-oblast/
+              - listitem [ref=e102]:
+                - text: /
+                - link "Аренда долгосрочная - Ташкент" [ref=e103] [cursor=pointer]:
+                  - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/tashkent/
+              - listitem [ref=e104]:
+                - text: /
+                - link "Аренда долгосрочная - Чиланзарский район" [ref=e105] [cursor=pointer]:
+                  - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/tashkent/?search%5Bdistrict_id%5D=23
+      - generic [ref=e106]:
+        - generic [ref=e107]:
+          - generic [ref=e108]:
+            - generic [ref=e109]:
+              - generic [ref=e110]:
+                - img "Аренда своей 1 ком. кв." [ref=e113] [cursor=pointer]
+                - img "Аренда своей 1 ком. кв." [ref=e116] [cursor=pointer]
+                - img "Аренда своей 1 ком. кв." [ref=e119] [cursor=pointer]
+                - img "Аренда своей 1 ком. кв." [ref=e122] [cursor=pointer]
+                - img "Аренда своей 1 ком. кв." [ref=e128] [cursor=pointer]
+              - button "previous" [disabled] [ref=e132] [cursor=pointer]:
+                - img [ref=e133]
+              - button "next" [ref=e135] [cursor=pointer]:
+                - img [ref=e136]
+            - button "gallery open" [ref=e138] [cursor=pointer]:
+              - img "Gallery open" [ref=e139]
+          - generic [ref=e141]:
+            - generic [ref=e142]:
+              - generic [ref=e143]: Опубликовано 13 мая 2026 г.
+              - button "Подписаться" [ref=e145]:
+                - img [ref=e146] [cursor=pointer]
+            - heading "Аренда своей 1 ком. кв." [level=4] [ref=e149]
+            - heading "350 у.е." [level=3] [ref=e153]
+            - generic: Реклама
+            - generic [ref=e155]:
+              - button "Сообщение" [ref=e156] [cursor=pointer]:
+                - generic [ref=e157]: Сообщение
+              - button "Показать телефон" [ref=e158] [cursor=pointer]:
+                - generic [ref=e159]: Показать телефон
+          - generic [ref=e160]:
+            - generic [ref=e161]:
+              - link "Рекламировать" [ref=e162] [cursor=pointer]:
+                - /url: /purchase/promote/variant/?ad-id=55864210&bs=adpage_promote
+                - img [ref=e164]
+                - generic [ref=e166]: Рекламировать
+              - link "Поднять" [ref=e167] [cursor=pointer]:
+                - /url: /purchase/refresh/provider/?ad-id=55864210&product-id=pushup&bs=adpage_pushup
+                - img [ref=e169]
+                - generic [ref=e171]: Поднять
+            - generic [ref=e172]:
+              - paragraph [ref=e173]: Частное лицо
+              - paragraph [ref=e174]: "Количество комнат: 1"
+              - paragraph [ref=e175]: "Общая площадь: 30"
+              - paragraph [ref=e176]: "Этаж: 3"
+              - paragraph [ref=e177]: "Этажность дома: 4"
+              - paragraph [ref=e178]: "Тип строения: Кирпичный"
+              - paragraph [ref=e179]: "Санузел: Совмещенный"
+              - paragraph [ref=e180]: "Меблирована: Да"
+              - paragraph [ref=e181]: "В квартире есть: Холодильник, Балкон, Интернет, Кухня, Кабельное ТВ, Телевизор"
+              - paragraph [ref=e182]: "Рядом есть: Детская площадка, Школа, Развлекательные заведения, Больница, поликлиника, Супермаркет, магазины, Парк, зелёная зона, Остановки, Стоянка, Детский сад, Рестораны, кафе"
+              - paragraph [ref=e183]: "Комиссионные: Нет"
+            - generic: Реклама
+            - generic [ref=e184]:
+              - heading "Описание" [level=3] [ref=e185]
+              - generic [ref=e186]:
+                - text: Сдается Своя однокомнатная квартира на долгосрочно возле метро Мирзо-Улугбек
+                - text: По вопросам Звонить на номер +998337572621 Шаукат
+            - generic [ref=e188]:
+              - generic [ref=e189]: "ID: 55864210"
+              - button "Пожаловаться" [ref=e191] [cursor=pointer]:
+                - img [ref=e193]
+                - generic [ref=e195]: Пожаловаться
+          - generic: Реклама
+        - generic [ref=e196]:
+          - generic [ref=e197]:
+            - paragraph [ref=e199]: Пользователь
+            - link "User avatar placeholder umpalumpicc на OLX с ноябрь 2020 г. Онлайн 21 августа 2024 г." [ref=e203] [cursor=pointer]:
+              - /url: /list/user/2LYgs/
+              - generic [ref=e204]:
+                - img "User avatar placeholder" [ref=e208]
+                - generic [ref=e219]:
+                  - heading "umpalumpicc" [level=4] [ref=e220]
+                  - paragraph [ref=e221]: на OLX с ноябрь 2020 г.
+                  - paragraph [ref=e223]:
+                    - generic [ref=e224]: Онлайн 21 августа 2024 г.
+            - link "Все объявления автора" [ref=e226] [cursor=pointer]:
+              - /url: /list/user/2LYgs/
+              - paragraph [ref=e227]: Все объявления автора
+              - img [ref=e228]
+          - generic [ref=e230]:
+            - paragraph [ref=e231]: Местоположение
+            - generic [ref=e232]:
+              - generic [ref=e233]:
+                - generic [ref=e235]:
+                  - img "Location" [ref=e236]
+                  - generic [ref=e237]:
+                    - paragraph [ref=e238]: Ташкент, Чиланзарский район
+                    - paragraph [ref=e239]: Ташкентская область
+                - generic [ref=e242] [cursor=pointer]:
+                  - region "Map" [ref=e243]
+                  - iframe [ref=e270]:
+                    
+              - button "Посмотреть расположение на карте" [ref=e272] [cursor=pointer]:
+                - generic [ref=e273]: Посмотреть расположение на карте
+          - generic: Реклама                
+          - generic [ref=e277]:
+            - text: Реклама
+            - iframe [ref=e279]:
+              - generic [ref=f13e2]:
+                - link "Advertisement" [ref=f13e5] [cursor=pointer]:
+                  - /url: https://adclick.g.doubleclick.net/pcs/click?xai=AKAOjsvJ0zLInRbjxN35XUFq7JVJ9Bv0ZzFzfSKqUyDJkLk-VAy8VG81-ttbjkFpiN5XVRhlKqRp0bhyM8M42d80oO0TAMfeN6y2wU0SKSUCqJ9xbBR74J-mkEM0L3nxyweUUZeUyUwILe8SNBVJ8EiGV-O33-mCKcslcAbEoZldvdXUAoBPXjqpsPEvw81Cd5goIcwUCQWznPZ3_RmRYAhWEa0crXNiM3QXIbZ9hP4OhvlMMGM9UJSDTcNELr5B8biYC7auyB6DiY3cLJtBiOCudqPYTINMeRXIzlhlrd2L08XtCvOntIF4HOIWS4RVWfTiQTqQqW5zHDoj9HGIHg-guH-3jCI8kmRKIFsRG_8m66NaYkA8WyVS8yfy4JSS_Kuj_xFeYPljsbW1qNAFVwL6f04yPk_HXYAKsKj9_wVZMv3wJhd6T5ra50CSOwM6aURr_xlpZI8oHCnzxKEEr5RJ5nM29Jy_0xF_pu1d8aRnEa0CQ3MHOf_gcM6jng1a1zVTMqHzyhrOfUe14-8wvFyshMiUr27CTzQF6vppiXgspZdd17paZhfOl6LzDTZpX-p9y7ueMp_db5pd2emq8k0UIfPTexdqjNUm4X2BJveLxrygJaHudEFmX9bjxThj4B0Cly73g8bglEmlC_l7KAxIeGea7BcV4611RATxAm_3IR0xUAC02YGlFWvrUiSnhKW7UJ_iJmX7_DTUYewdl_uCgDbQk-sdBb4r1WBHjpP8iobTQXK04-mq1lcJcKFNN2L4MivamBmbHbV7gCzS8qOLfRtG6mbtOufnRI98FKpYbrlDx1100pJHFT2UymQbirYe7ftjQON1Qwa9Z0J3Hx7zKsVaPW5L6fT9jj0q-vY8moVt03O_uik7Tk883w0J82wwDvLR4W60GzaHVOlOfUwJPkin1nH0I0qQ2ajz_9pAeafhzVySOCA5o7FUk0l3DotsFs2KaKw_KzVAJsMaLG0dPyl6mtwmlD1vA3PhE91Yxp8LgIM--QLALfoaU0QAPwrYhlZAicx1K1S6zcwVXeIdSie2Varw4m17WYnZrWePLVcb7lyifnOLLvRTkKepOHcpXxJM7JRwLIT2ByPZ9R5IhW4wCCO64chNQcnJiWm3KIyqTxeGyKLzWdjhPYwXU0E7sM5UJrCMXjPzQ6ZVHzO9iDkw4zO1NLcRIznhFMOUgZRMM-8KR89IWVf5Bn5y-SZu_W30HhR3iQG8q3euxRKXgUwmEDJsxvpuNKDISiqMyIrqKsS7JL70iyqulclpzXhQYP4CJrkZFQADTALuJKaY8DWarfRK5l4b2fXlz25NiPwY_r49OierF_EzftiJczJx8bR54Lyjd8akE92zo2unIwmToqQd1XCDxJY4IOkU3PlaNQLLEF_aPt0GFpfrHfn6_96g_fT6ocmt59zdDwLBKwUwdu9jkdvPrr6hZ7MXm8_H-EACz-VlvCbSHZ9Nlza5e6JzqDuq4rrgzH4kJCuo8K19CPd1sOMT1ismpY6JOppUYzRwVMFXn8WJDts8BA7zCLq6CmNtrxb9A2zY_e95CTpwTDvyHSJJc37556xIe2NP7QmJ1ZjKkcNEmUBeug_3gPVFUZBRYtCdIYDAGRRD4mj9OVeKOWApQFcXBWyYcjwbUGR6JS7BHfuYUYiog_Scy25jbTrH7JV0BlpbkIn-s69OGN0e-lZDpLGirMxX4nA0-VuN6HNJuxi5p4S_bIW2YDMyq5Ts8RLQ1vVnVG9giahRrGYzMwUS-RPXFttfE9YD_GsICzU6JJkaRVjLcp5Nn9V1fceZOvm4LgFJ7lfvLDJGPWAZHrrpAyyXyTWi1iHIglFGekiFrzsBXvYTmEv34MgRxGTsoowj3hsp8ALtR4jTvmS61433YS4o6Ulc3W1IArhJfzdKptyehZ2QmJmKyHdfhs-jYATAPdPL&sai=AMfl-YRYC9QziKVM-BpGLm8ZEFwfU4fLfqD-R1gB6Y5f-NshNN0gzDpUUMm3t6netXq5b8uwM2B_bLyDgoJTd2pdra32YSfCaJ6sscOb9I38Ke1qRl884tYVUKK5KRFzmoANc6D9TY3TKevU73Gi0G4XKK0J4ISjP0GBSY-zD2q9TGkpvHvL_F8EKWeoYtZr3YbI67mJ_gFswGouNp1_xCvsNxt7f9x3BzkRdWUWRcQcp0XqsMCmKcv8iXmoNY_AcwLgAldYaZmAYMTDIJBES0Bow2WETiq4dcDxEAyYg1wPxeKqAbBFCtK0HVsj2EUB5exYtzlOrBBMdGUBtuAYev3z7-X9fAhLYVC5m2l6cWXbmGaCbPcw3KYOlAkxx-kpZbnNqjenWu35-hRKyvTRxOquAHB4mlFJJA7YHvyEGLJcrhsaDSBR9PWB0BolD6YVvYyI8F_iA6EBszWagpgPfpEsIbv4QG1ZTPQHGK_2m9CT6th_uhBva0Y0uPEFqPuiYHyjnbn76CYRGvzIqRJ0v73zuB2J83yTCFI9YmF15XSEG7J_q22xE1PM7DSSsxRseBCSDqhRBsZJLb_MVqaQQ2mqlxP0qdelZ7Bq_W5XP_m9eTJspLiWxIurV3jS4n9ai2Y0EkNUNDAIK2-ahxAzvavv14V4WHvAKpZMnS1hZEI4-4V0Od08SpEs7IBB-zSZ0s-9O_vfdGacb6s_KIn2mSGsNQ46TIxoFvTp5f2411Fa8DStx1rloWXP_sQR-lF-zk4_wueWfGD-gC4MS6nf2J4nJe6gLh4cFMcjz455nl2fOLdslChde9qu3mwDZ9r2_JzRn_zNrdHhh96HScciMuS5y1QG4Pd7SXrvzk9pCa8BDC4ayxCFia09DnPuzw&sig=Cg0ArKJSzATWpqcP3UcM&pr=13:ag0BfAAAAAC_Usdb0Mf846iimuMcca0AhlI_Gw&fbs_aeid=%5Bgw_fbsaeid%5D&urlfix=1&adurl=https://nrg-bi.uz/uz-ru/landing/bayterak%3Futm_content%3Dnovyj_tashkent_skoro%7C_ru__uz-bayterak__kvartiry__reach__display%26utm_source%3Ddv360%26utm_medium%3Dcpm%26utm_campaign%3Duz_nrg_bayterak_dv360_cpm
+                  - img "Advertisement" [ref=f13e6]
+                - generic [ref=f13e7]:
+                  - generic:
+                    - img [ref=f13e11] [cursor=pointer]
+                    - button [ref=f13e13] [cursor=pointer]:
+                      - img [ref=f13e14]
+      - generic [ref=e280]:
+        - list [ref=e284]:
+          - listitem [ref=e285]
+          - listitem [ref=e287]
+          - listitem [ref=e289]
+          - listitem [ref=e291]
+          - listitem [ref=e293]
+        - list [ref=e298]:
+          - listitem [ref=e299]
+          - listitem [ref=e301]
+          - listitem [ref=e303]
+          - listitem [ref=e305]
+          - listitem [ref=e307]
+        - generic:
+          - generic: Реклама
+  - generic [ref=e310]:
+    - generic [ref=e311]:
+      - list [ref=e312]:
+        - listitem [ref=e313]:
+          - link "Мобильные приложения" [ref=e314] [cursor=pointer]:
+            - /url: https://www.olx.uz/mobileapps
+        - listitem [ref=e315]:
+          - link "Помощь и Обратная связь" [ref=e316] [cursor=pointer]:
+            - /url: https://help.olx.uz/
+        - listitem [ref=e317]:
+          - link "Платные услуги" [ref=e318] [cursor=pointer]:
+            - /url: https://www.olx.uz/landingbundles/
+        - listitem [ref=e319]:
+          - link "Бизнес на OLX" [ref=e320] [cursor=pointer]:
+            - /url: https://business.olx.uz
+        - listitem [ref=e321]:
+          - link "Условия использования" [ref=e322] [cursor=pointer]:
+            - /url: https://help.olx.uz/olxuzhelp/s/article/правила-сервиса-olxuz-V14
+        - listitem [ref=e323]:
+          - link "Политика конфиденциальности" [ref=e324] [cursor=pointer]:
+            - /url: https://help.olx.uz/olxuzhelp/s/article/kA009000001vVcUCAU
+      - list [ref=e325]:
+        - listitem [ref=e326]:
+          - link "Правила безопасности" [ref=e327] [cursor=pointer]:
+            - /url: https://help.olx.uz/olxuzhelp/s/topic/0TO09000000kioCGAQ
+        - listitem [ref=e328]:
+          - link "Карта сайта" [ref=e329] [cursor=pointer]:
+            - /url: /sitemap/
+        - listitem [ref=e330]:
+          - link "Карта регионов" [ref=e331] [cursor=pointer]:
+            - /url: /sitemap/regions/
+        - listitem [ref=e332]:
+          - link "Карта бизнес-страницы" [ref=e333] [cursor=pointer]:
+            - /url: /sitemap/shops/
+        - listitem [ref=e334]:
+          - link "Популярные запросы" [ref=e335] [cursor=pointer]:
+            - /url: /popular/
+        - listitem [ref=e336]:
+          - link "Работа в OLX" [ref=e337] [cursor=pointer]:
+            - /url: https://www.olxgroup.com/careers
+        - listitem [ref=e338]:
+          - link "Как продавать и покупать?" [ref=e339] [cursor=pointer]:
+            - /url: https://www.olx.uz/howitworks
+        - listitem [ref=e340]:
+          - link "Контакт" [ref=e341] [cursor=pointer]:
+            - /url: https://www.olx.uz/contact/
+      - generic [ref=e342]:
+        - list [ref=e343]:
+          - listitem [ref=e344]:
+            - link "Google Play" [ref=e345] [cursor=pointer]:
+              - /url: https://play.google.com/store/apps/details?id=com.torg.torg&hl=ru&referrer=utm_source%3Dolx.uz%26utm_medium%3Dcpc%26utm_campaign%3Dandroid-app-footer
+              - img "Google Play" [ref=e346]
+          - listitem [ref=e347]:
+            - link "App Store" [ref=e348] [cursor=pointer]:
+              - /url: https://itunes.apple.com/uz/app/torg.uz/id665094472?mt=8&ign-mpt=uo%3D4
+              - img "App Store" [ref=e349]
+        - generic [ref=e350]: Бесплатное приложение для твоего телефона
+    - generic [ref=e352]:
+      - link "OLX.bg" [ref=e353] [cursor=pointer]:
+        - /url: https://olx.bg
+        - img [ref=e355]
+        - text: OLX.bg
+      - link "OLX.pl" [ref=e360] [cursor=pointer]:
+        - /url: https://olx.pl
+        - img [ref=e362]
+        - text: OLX.pl
+      - link "OLX.ro" [ref=e367] [cursor=pointer]:
+        - /url: https://olx.ro
+        - img [ref=e369]
+        - text: OLX.ro
+      - link "OLX.ua" [ref=e374] [cursor=pointer]:
+        - /url: https://olx.ua
+        - img [ref=e376]
+        - text: OLX.ua
+      - link "OLX.pt" [ref=e380] [cursor=pointer]:
+        - /url: https://olx.pt
+        - img [ref=e382]
+        - text: OLX.pt
+  - generic [ref=e389]:
+    - img "Cookie Layer" [ref=e391]
+    - paragraph [ref=e393]:
+      - text: Этот сайт использует cookies. Вы можете изменить настройки cookies в своeм браузере.
+      - link "Узнать больше" [ref=e394] [cursor=pointer]:
+        - /url: https://help.olx.uz/olxuzhelp/s/article/политика-использования-cookies-V13
+    - button "Закрыть" [ref=e396] [cursor=pointer]:
+      - generic [ref=e397]: Закрыть

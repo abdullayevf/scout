@@ -1,0 +1,1320 @@
+- generic [ref=e2]:
+  - generic [ref=e4]:
+    - link "Перейти к основному разделу" [ref=e7] [cursor=pointer]:
+      - /url: "#mainContent"
+    - link "Перейти к нижнему колонтитулу" [ref=e10] [cursor=pointer]:
+      - /url: "#footerContent"
+  - banner [ref=e11]:
+    - generic [ref=e12]:
+      - link [ref=e13] [cursor=pointer]:
+        - /url: /
+      - generic [ref=e18]:
+        - link "Чат" [ref=e19] [cursor=pointer]:
+          - /url: /myaccount/answers/
+          - img [ref=e22]
+          - generic [ref=e24]: Чат
+        - list [ref=e25]:
+          - listitem [ref=e26]:
+            - link "O'Z" [ref=e27] [cursor=pointer]:
+              - /url: /oz/nedvizhimost/kvartiry/arenda-dolgosrochnaya/
+          - listitem [ref=e28]: "|Рус"
+        - link "Выделенные" [ref=e30] [cursor=pointer]:
+          - /url: /favorites/search/
+          - img "Выделенные" [ref=e31]
+        - generic [ref=e33]:
+          - button "Уведомления" [ref=e34] [cursor=pointer]:
+            - generic [ref=e35]: Уведомления
+            - img [ref=e36]
+          - generic:
+            - generic:
+              - heading "Уведомления" [level=4]
+        - link "Ваш профиль" [ref=e39] [cursor=pointer]:
+          - /url: http://www.olx.uz/account/?ref[0][params][url]=http%3A%2F%2Fwww.olx.uz%2Fnedvizhimost%2Fkvartiry%2Farenda-dolgosrochnaya%2F&ref[0][action]=redirector&ref[0][method]=index
+          - img [ref=e40]
+          - text: Ваш профиль
+        - link "Подать объявление" [ref=e43] [cursor=pointer]:
+          - /url: /adding
+          - generic [ref=e44]: Подать объявление
+  - generic [ref=e46]:
+    - generic: Реклама
+    - generic [ref=e48]:
+      - generic [ref=e49]:
+        - generic [ref=e53]:
+          - img [ref=e55]
+          - combobox "Что ищете?" [ref=e57]
+        - generic [ref=e63]:
+          - img [ref=e65]
+          - combobox "Вся страна" [ref=e68]
+        - button "Поиск" [ref=e70] [cursor=pointer]:
+          - generic [ref=e71]: Поиск
+          - img [ref=e73]
+      - generic [ref=e75]:
+        - generic [ref=e77]:
+          - checkbox "Только с фото" [ref=e79] [cursor=pointer]
+          - generic [ref=e80]: Только с фото
+        - button "Добавить в избранное" [ref=e81] [cursor=pointer]:
+          - img [ref=e83]
+          - generic [ref=e85]: Добавить в избранное
+      - generic [ref=e86]:
+        - heading "Фильтры" [level=3] [ref=e87]
+        - generic [ref=e89]:
+          - generic [ref=e91]:
+            - paragraph [ref=e92]: Категория
+            - button "Категория" [ref=e94] [cursor=pointer]:
+              - generic [ref=e95]: Квартиры
+              - img [ref=e96]
+          - generic [ref=e99]:
+            - paragraph [ref=e100]: Подкатегория
+            - button "Подкатегория" [ref=e102] [cursor=pointer]:
+              - generic [ref=e103]: Аренда долгосрочная
+              - img [ref=e104]
+          - generic [ref=e106]:
+            - generic [ref=e107]: Цена
+            - generic [ref=e108]:
+              - button "toggle flyout" [ref=e111]:
+                - generic [ref=e113] [cursor=pointer]:
+                  - combobox "От:" [ref=e114]
+                  - button [ref=e116]:
+                    - img [ref=e117]
+              - button "toggle flyout" [ref=e121]:
+                - generic [ref=e123] [cursor=pointer]:
+                  - combobox "до:" [ref=e124]
+                  - button [ref=e126]:
+                    - img [ref=e127]
+          - generic [ref=e129]:
+            - generic [ref=e130]: Количество комнат
+            - generic [ref=e131]:
+              - button "toggle flyout" [ref=e134]:
+                - generic [ref=e136] [cursor=pointer]:
+                  - combobox "От:" [ref=e137]
+                  - button [ref=e139]:
+                    - img [ref=e140]
+              - button "toggle flyout" [ref=e144]:
+                - generic [ref=e146] [cursor=pointer]:
+                  - combobox "до:" [ref=e147]
+                  - button [ref=e149]:
+                    - img [ref=e150]
+          - generic [ref=e152]:
+            - generic [ref=e153]: м²
+            - generic [ref=e154]:
+              - button "toggle flyout" [ref=e157]:
+                - generic [ref=e159] [cursor=pointer]:
+                  - combobox "От:" [ref=e160]
+                  - button [ref=e162]:
+                    - img [ref=e163]
+              - button "toggle flyout" [ref=e167]:
+                - generic [ref=e169] [cursor=pointer]:
+                  - combobox "до:" [ref=e170]
+                  - button [ref=e172]:
+                    - img [ref=e173]
+          - generic [ref=e176]:
+            - generic [ref=e178]: Меблирована
+            - button "toggle flyout" [ref=e180]:
+              - button "Все объявления" [ref=e182]:
+                - generic [ref=e183]: Все объявления
+          - generic [ref=e187]:
+            - generic [ref=e189]: Комиссионные
+            - button "toggle flyout" [ref=e191]:
+              - button "Все объявления" [ref=e193]:
+                - generic [ref=e194]: Все объявления
+          - generic [ref=e197]:
+            - generic [ref=e198]: Этаж
+            - generic [ref=e199]:
+              - button "toggle flyout" [ref=e202]:
+                - generic [ref=e204] [cursor=pointer]:
+                  - combobox "От:" [ref=e205]
+                  - button [ref=e207]:
+                    - img [ref=e208]
+              - button "toggle flyout" [ref=e212]:
+                - generic [ref=e214] [cursor=pointer]:
+                  - combobox "до:" [ref=e215]
+                  - button [ref=e217]:
+                    - img [ref=e218]
+          - generic [ref=e220]:
+            - generic [ref=e221]: Этажность дома
+            - generic [ref=e222]:
+              - button "toggle flyout" [ref=e225]:
+                - generic [ref=e227] [cursor=pointer]:
+                  - combobox "От:" [ref=e228]
+                  - button [ref=e230]:
+                    - img [ref=e231]
+              - button "toggle flyout" [ref=e235]:
+                - generic [ref=e237] [cursor=pointer]:
+                  - combobox "до:" [ref=e238]
+                  - button [ref=e240]:
+                    - img [ref=e241]
+        - generic [ref=e245]:
+          - banner [ref=e249]:
+            - button "Все объявления":
+              - generic: Все объявления
+            - button "Бизнес" [ref=e250] [cursor=pointer]:
+              - generic [ref=e251]: Бизнес
+            - button "Частное" [ref=e252] [cursor=pointer]:
+              - generic [ref=e253]: Частное
+          - button "Сбросить фильтры" [ref=e254] [cursor=pointer]:
+            - generic [ref=e255]: Сбросить фильтры
+        - heading "Аренда квартир на длительный срок" [level=1] [ref=e258]
+        - generic [ref=e260]:
+          - navigation [ref=e261]:
+            - list [ref=e262]:
+              - listitem [ref=e263]:
+                - link "Главная" [ref=e264] [cursor=pointer]:
+                  - /url: /
+              - listitem [ref=e265]:
+                - text: /
+                - link "Недвижимость" [ref=e266] [cursor=pointer]:
+                  - /url: /nedvizhimost/
+              - listitem [ref=e267]:
+                - text: /
+                - link "Квартиры" [ref=e268] [cursor=pointer]:
+                  - /url: /nedvizhimost/kvartiry/
+              - listitem [ref=e269]: / Аренда долгосрочная
+          - generic [ref=e270]:
+            - generic [ref=e272]:
+              - generic [ref=e273]: "Сортировать по:"
+              - button "Рекомендованное вам" [ref=e275] [cursor=pointer]:
+                - generic "Рекомендованное вам" [ref=e276]
+            - generic [ref=e279]:
+              - button "View ads in list mode" [ref=e280] [cursor=pointer]:
+                - img [ref=e281]
+              - button "View ads in grid mode" [ref=e283] [cursor=pointer]:
+                - img [ref=e284]
+            - generic [ref=e286]:
+              - paragraph [ref=e287]: "Валюта:"
+              - generic [ref=e288] [cursor=pointer]: сум
+              - generic [ref=e289] [cursor=pointer]: у.е.
+      - generic [ref=e290]:
+        - generic:
+          - generic: Реклама
+        - generic [ref=e293]: Мы нашли более 1 000 объявлений
+      - generic [ref=e295]:
+        - generic [ref=e296]:
+          - generic: Реклама
+          - generic [ref=e299]:
+            - link "Жк Nest One-Сдается новая 3-х комнатная квартира в элит комплексе!" [ref=e301] [cursor=pointer]:
+              - /url: /d/obyavlenie/zhk-nest-one-sdaetsya-novaya-3-h-komnatnaya-kvartira-v-elit-komplekse-ID42Ky3.html
+              - img "Жк Nest One-Сдается новая 3-х комнатная квартира в элит комплексе!" [ref=e304]
+            - generic [ref=e309]:
+              - generic [ref=e310]:
+                - link "Жк Nest One-Сдается новая 3-х комнатная квартира в элит комплексе!" [ref=e311] [cursor=pointer]:
+                  - /url: /d/obyavlenie/zhk-nest-one-sdaetsya-novaya-3-h-komnatnaya-kvartira-v-elit-komplekse-ID42Ky3.html
+                  - heading "Жк Nest One-Сдается новая 3-х комнатная квартира в элит комплексе!" [level=4] [ref=e312]
+                - paragraph [ref=e313]: 16 814 000 сум
+              - generic [ref=e315]:
+                - paragraph [ref=e316]: Ташкент, Шайхантахурский район - 27 мая 2026 г.
+                - generic [ref=e318]:
+                  - img [ref=e319]
+                  - text: "108"
+              - button "Жк Nest One-Сдается новая 3-х комнатная квартира в элит комплексе! Подписаться" [ref=e321] [cursor=pointer]:
+                - generic [ref=e322]: Подписаться
+                - img [ref=e323]
+          - generic [ref=e327]:
+            - link "Шарк 1 бозорча. Янги курилган дом. 2 хоналик. 46 кв.метр. 5 этаж." [ref=e329] [cursor=pointer]:
+              - /url: /d/obyavlenie/shark-1-bozorcha-yangi-kurilgan-dom-2-honalik-46-kv-metr-5-etazh-ID4nMtq.html
+              - img "Шарк 1 бозорча. Янги курилган дом. 2 хоналик. 46 кв.метр. 5 этаж." [ref=e332]
+            - generic [ref=e337]:
+              - generic [ref=e338]:
+                - link "Шарк 1 бозорча. Янги курилган дом. 2 хоналик. 46 кв.метр. 5 этаж." [ref=e339] [cursor=pointer]:
+                  - /url: /d/obyavlenie/shark-1-bozorcha-yangi-kurilgan-dom-2-honalik-46-kv-metr-5-etazh-ID4nMtq.html
+                  - heading "Шарк 1 бозорча. Янги курилган дом. 2 хоналик. 46 кв.метр. 5 этаж." [level=4] [ref=e340]
+                - paragraph [ref=e341]: 276 230 000 сум
+              - generic [ref=e343]:
+                - paragraph [ref=e344]: Бухара - 25 мая 2026 г.
+                - generic [ref=e346]:
+                  - img [ref=e347]
+                  - text: "46"
+              - button "Шарк 1 бозорча. Янги курилган дом. 2 хоналик. 46 кв.метр. 5 этаж. Подписаться" [ref=e349] [cursor=pointer]:
+                - generic [ref=e350]: Подписаться
+                - img [ref=e351]
+          - generic [ref=e355]:
+            - link "Яккасарой район 3/7/10 новостройки 90m2 студия дизайн 1400" [ref=e357] [cursor=pointer]:
+              - /url: /d/obyavlenie/yakkasaroy-rayon-3-7-10-novostroyki-90m2-studiya-dizayn-1400-ID4nb9F.html
+              - img "Яккасарой район 3/7/10 новостройки 90m2 студия дизайн 1400" [ref=e360]
+            - generic [ref=e365]:
+              - generic [ref=e366]:
+                - link "Яккасарой район 3/7/10 новостройки 90m2 студия дизайн 1400" [ref=e367] [cursor=pointer]:
+                  - /url: /d/obyavlenie/yakkasaroy-rayon-3-7-10-novostroyki-90m2-studiya-dizayn-1400-ID4nb9F.html
+                  - heading "Яккасарой район 3/7/10 новостройки 90m2 студия дизайн 1400" [level=4] [ref=e368]
+                - paragraph [ref=e369]:
+                  - text: 16 814 000 сум
+                  - generic [ref=e370]: Договорная
+              - generic [ref=e372]:
+                - paragraph [ref=e373]: Ташкент, Алмазарский район - 28 мая 2026 г.
+                - generic [ref=e375]:
+                  - img [ref=e376]
+                  - text: "90"
+              - button "Яккасарой район 3/7/10 новостройки 90m2 студия дизайн 1400 Подписаться" [ref=e378] [cursor=pointer]:
+                - generic [ref=e379]: Подписаться
+                - img [ref=e380]
+          - generic: Реклама
+          - generic [ref=e384]:
+            - link "Сдаём квартиру‼️ Ориентир - Festivall Mall‼️" [ref=e386] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaem-kvartiru-orientir-festivall-mall-ID4nCtA.html
+              - img "Сдаём квартиру‼️ Ориентир - Festivall Mall‼️" [ref=e389]
+            - generic [ref=e394]:
+              - generic [ref=e395]:
+                - link "Сдаём квартиру‼️ Ориентир - Festivall Mall‼️" [ref=e396] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaem-kvartiru-orientir-festivall-mall-ID4nCtA.html
+                  - heading "Сдаём квартиру‼️ Ориентир - Festivall Mall‼️" [level=4] [ref=e397]
+                - paragraph [ref=e398]: 3 002 500 сум
+              - generic [ref=e400]:
+                - paragraph [ref=e401]: Самарканд - Сегодня в 01:51
+                - generic [ref=e403]:
+                  - img [ref=e404]
+                  - text: "56"
+              - button "Сдаём квартиру‼️ Ориентир - Festivall Mall‼️ Подписаться" [ref=e406] [cursor=pointer]:
+                - generic [ref=e407]: Подписаться
+                - img [ref=e408]
+          - generic [ref=e412]:
+            - link "Kvartira ijaraga oilaga" [ref=e414] [cursor=pointer]:
+              - /url: /d/obyavlenie/kvartira-ijaraga-oilaga-ID4nQqT.html
+              - img "Kvartira ijaraga oilaga" [ref=e417]
+            - generic [ref=e422]:
+              - generic [ref=e423]:
+                - link "Kvartira ijaraga oilaga" [ref=e424] [cursor=pointer]:
+                  - /url: /d/obyavlenie/kvartira-ijaraga-oilaga-ID4nQqT.html
+                  - heading "Kvartira ijaraga oilaga" [level=4] [ref=e425]
+                - paragraph [ref=e426]: 2 800 000 сум
+              - generic [ref=e428]:
+                - paragraph [ref=e429]: Бухара - Сегодня в 01:51
+                - generic [ref=e431]:
+                  - img [ref=e432]
+                  - text: "65"
+              - button "Kvartira ijaraga oilaga Подписаться" [ref=e434] [cursor=pointer]:
+                - generic [ref=e435]: Подписаться
+                - img [ref=e436]
+          - generic [ref=e440]:
+            - link "Сдаём квартиру‼️ Ориентир - кафе «Chocolate»‼️" [ref=e442] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaem-kvartiru-orientir-kafe-chocolate-ID4nCtt.html
+              - img "Сдаём квартиру‼️ Ориентир - кафе «Chocolate»‼️" [ref=e445]
+            - generic [ref=e450]:
+              - generic [ref=e451]:
+                - link "Сдаём квартиру‼️ Ориентир - кафе «Chocolate»‼️" [ref=e452] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaem-kvartiru-orientir-kafe-chocolate-ID4nCtt.html
+                  - heading "Сдаём квартиру‼️ Ориентир - кафе «Chocolate»‼️" [level=4] [ref=e453]
+                - paragraph [ref=e454]: 4 804 000 сум
+              - generic [ref=e456]:
+                - paragraph [ref=e457]: Самарканд - Сегодня в 01:49
+                - generic [ref=e459]:
+                  - img [ref=e460]
+                  - text: "56"
+              - button "Сдаём квартиру‼️ Ориентир - кафе «Chocolate»‼️ Подписаться" [ref=e462] [cursor=pointer]:
+                - generic [ref=e463]: Подписаться
+                - img [ref=e464]
+          - generic [ref=e467]:
+            - generic [ref=e469]:
+              - paragraph [ref=e470]: Сохранить параметры поиска
+              - paragraph [ref=e471]: Если появятся похожие объявления, мы сообщим.
+            - button "Сохранить" [ref=e473] [cursor=pointer]:
+              - generic [ref=e474]: Сохранить
+          - generic [ref=e477]:
+            - link "Сдаём квартиру‼️ Ориентир - 11 поликлиника‼️" [ref=e479] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaem-kvartiru-orientir-11-poliklinika-ID4nCtn.html
+              - img "Сдаём квартиру‼️ Ориентир - 11 поликлиника‼️" [ref=e482]
+            - generic [ref=e487]:
+              - generic [ref=e488]:
+                - link "Сдаём квартиру‼️ Ориентир - 11 поликлиника‼️" [ref=e489] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaem-kvartiru-orientir-11-poliklinika-ID4nCtn.html
+                  - heading "Сдаём квартиру‼️ Ориентир - 11 поликлиника‼️" [level=4] [ref=e490]
+                - paragraph [ref=e491]: 3 603 000 сум
+              - generic [ref=e493]:
+                - paragraph [ref=e494]: Самарканд - Сегодня в 01:47
+                - generic [ref=e496]:
+                  - img [ref=e497]
+                  - text: "56"
+              - button "Сдаём квартиру‼️ Ориентир - 11 поликлиника‼️ Подписаться" [ref=e499] [cursor=pointer]:
+                - generic [ref=e500]: Подписаться
+                - img [ref=e501]
+          - generic: Реклама
+          - generic [ref=e505]:
+            - link "Янги курилган Дом 2 хонали квартира" [ref=e507] [cursor=pointer]:
+              - /url: /d/obyavlenie/yangi-kurilgan-dom-2-honali-kvartira-ID3wDIH.html
+              - img "Янги курилган Дом 2 хонали квартира" [ref=e510]
+            - generic [ref=e515]:
+              - generic [ref=e516]:
+                - link "Янги курилган Дом 2 хонали квартира" [ref=e517] [cursor=pointer]:
+                  - /url: /d/obyavlenie/yangi-kurilgan-dom-2-honali-kvartira-ID3wDIH.html
+                  - heading "Янги курилган Дом 2 хонали квартира" [level=4] [ref=e518]
+                - paragraph [ref=e519]: 2 522 100 сум
+              - generic [ref=e521]:
+                - paragraph [ref=e522]: Фергана - Сегодня в 01:45
+                - generic [ref=e524]:
+                  - img [ref=e525]
+                  - text: "55"
+              - button "Янги курилган Дом 2 хонали квартира Подписаться" [ref=e527] [cursor=pointer]:
+                - generic [ref=e528]: Подписаться
+                - img [ref=e529]
+          - generic [ref=e533]:
+            - link "Сдаем квартиру‼️ Ориентир - 51 школа‼️" [ref=e535] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaem-kvartiru-orientir-51-shkola-ID4nCtk.html
+              - img "Сдаем квартиру‼️ Ориентир - 51 школа‼️" [ref=e538]
+            - generic [ref=e543]:
+              - generic [ref=e544]:
+                - link "Сдаем квартиру‼️ Ориентир - 51 школа‼️" [ref=e545] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaem-kvartiru-orientir-51-shkola-ID4nCtk.html
+                  - heading "Сдаем квартиру‼️ Ориентир - 51 школа‼️" [level=4] [ref=e546]
+                - paragraph [ref=e547]: 3 603 000 сум
+              - generic [ref=e549]:
+                - paragraph [ref=e550]: Самарканд - Сегодня в 01:45
+                - generic [ref=e552]:
+                  - img [ref=e553]
+                  - text: "78"
+              - button "Сдаем квартиру‼️ Ориентир - 51 школа‼️ Подписаться" [ref=e555] [cursor=pointer]:
+                - generic [ref=e556]: Подписаться
+                - img [ref=e557]
+          - generic [ref=e561]:
+            - link "Квартира Чиланзар" [ref=e563] [cursor=pointer]:
+              - /url: /d/obyavlenie/kvartira-chilanzar-ID38swa.html
+              - img "Квартира Чиланзар" [ref=e566]
+            - generic [ref=e571]:
+              - generic [ref=e572]:
+                - link "Квартира Чиланзар" [ref=e573] [cursor=pointer]:
+                  - /url: /d/obyavlenie/kvartira-chilanzar-ID38swa.html
+                  - heading "Квартира Чиланзар" [level=4] [ref=e574]
+                - paragraph [ref=e575]: 900 000 сум
+              - generic [ref=e577]:
+                - paragraph [ref=e578]: Ташкент, Шайхантахурский район - Сегодня в 01:45
+                - generic [ref=e580]:
+                  - img [ref=e581]
+                  - text: "49"
+              - button "Квартира Чиланзар Подписаться" [ref=e583] [cursor=pointer]:
+                - generic [ref=e584]: Подписаться
+                - img [ref=e585]
+          - generic [ref=e589]:
+            - link "Фаргона шахар Флагман олдида" [ref=e591] [cursor=pointer]:
+              - /url: /d/obyavlenie/fargona-shahar-flagman-oldida-ID3wTTW.html
+              - img "Фаргона шахар Флагман олдида" [ref=e594]
+            - generic [ref=e599]:
+              - generic [ref=e600]:
+                - link "Фаргона шахар Флагман олдида" [ref=e601] [cursor=pointer]:
+                  - /url: /d/obyavlenie/fargona-shahar-flagman-oldida-ID3wTTW.html
+                  - heading "Фаргона шахар Флагман олдида" [level=4] [ref=e602]
+                - paragraph [ref=e603]: 2 522 100 сум
+              - generic [ref=e605]:
+                - paragraph [ref=e606]: Фергана - Сегодня в 01:44
+                - generic [ref=e608]:
+                  - img [ref=e609]
+                  - text: "65"
+              - button "Фаргона шахар Флагман олдида Подписаться" [ref=e611] [cursor=pointer]:
+                - generic [ref=e612]: Подписаться
+                - img [ref=e613]
+          - generic [ref=e617]:
+            - link "Сдаётся квартира на Сергелийском районе" [ref=e619] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaetsya-kvartira-na-sergeliyskom-rayone-ID3lc9R.html
+              - img "Сдаётся квартира на Сергелийском районе" [ref=e622]
+            - generic [ref=e627]:
+              - generic [ref=e628]:
+                - link "Сдаётся квартира на Сергелийском районе" [ref=e629] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaetsya-kvartira-na-sergeliyskom-rayone-ID3lc9R.html
+                  - heading "Сдаётся квартира на Сергелийском районе" [level=4] [ref=e630]
+                - paragraph [ref=e631]: 5 404 500 сум
+              - generic [ref=e633]:
+                - paragraph [ref=e634]: Ташкент, Сергелийский район - Сегодня в 01:44
+                - generic [ref=e636]:
+                  - img [ref=e637]
+                  - text: "65"
+              - button "Сдаётся квартира на Сергелийском районе Подписаться" [ref=e639] [cursor=pointer]:
+                - generic [ref=e640]: Подписаться
+                - img [ref=e641]
+          - generic [ref=e645]:
+            - link "Фаргона центр Фестиваль олдида." [ref=e647] [cursor=pointer]:
+              - /url: /d/obyavlenie/fargona-tsentr-festival-oldida-ID3hdS8.html
+              - img "Фаргона центр Фестиваль олдида." [ref=e650]
+            - generic [ref=e655]:
+              - generic [ref=e656]:
+                - link "Фаргона центр Фестиваль олдида." [ref=e657] [cursor=pointer]:
+                  - /url: /d/obyavlenie/fargona-tsentr-festival-oldida-ID3hdS8.html
+                  - heading "Фаргона центр Фестиваль олдида." [level=4] [ref=e658]
+                - paragraph [ref=e659]: 4 323 600 сум
+              - generic [ref=e661]:
+                - paragraph [ref=e662]: Фергана - Сегодня в 01:44
+                - generic [ref=e664]:
+                  - img [ref=e665]
+                  - text: "75"
+              - button "Фаргона центр Фестиваль олдида. Подписаться" [ref=e667] [cursor=pointer]:
+                - generic [ref=e668]: Подписаться
+                - img [ref=e669]
+          - generic [ref=e673]:
+            - link "Жк NRG-Oybek! Сдается новая 3-х комнатная в элит комплексе!" [ref=e675] [cursor=pointer]:
+              - /url: /d/obyavlenie/zhk-nrg-oybek-sdaetsya-novaya-3-h-komnatnaya-v-elit-komplekse-ID3dEpn.html
+              - img "Жк NRG-Oybek! Сдается новая 3-х комнатная в элит комплексе!" [ref=e678]
+            - generic [ref=e683]:
+              - generic [ref=e684]:
+                - link "Жк NRG-Oybek! Сдается новая 3-х комнатная в элит комплексе!" [ref=e685] [cursor=pointer]:
+                  - /url: /d/obyavlenie/zhk-nrg-oybek-sdaetsya-novaya-3-h-komnatnaya-v-elit-komplekse-ID3dEpn.html
+                  - heading "Жк NRG-Oybek! Сдается новая 3-х комнатная в элит комплексе!" [level=4] [ref=e686]
+                - paragraph [ref=e687]:
+                  - text: 16 814 000 сум
+                  - generic [ref=e688]: Договорная
+              - generic [ref=e690]:
+                - paragraph [ref=e691]: Ташкент, Мирабадский район - 26 мая 2026 г.
+                - generic [ref=e693]:
+                  - img [ref=e694]
+                  - text: "120"
+              - button "Жк NRG-Oybek! Сдается новая 3-х комнатная в элит комплексе! Подписаться" [ref=e696] [cursor=pointer]:
+                - generic [ref=e697]: Подписаться
+                - img [ref=e698]
+          - generic [ref=e702]:
+            - link "NRG-Oybek! Сдается новая студия в элитном комплексе-все включено!" [ref=e704] [cursor=pointer]:
+              - /url: /d/obyavlenie/nrg-oybek-sdaetsya-novaya-studiya-v-elitnom-komplekse-vse-vklyucheno-ID45qsO.html
+              - img "NRG-Oybek! Сдается новая студия в элитном комплексе-все включено!" [ref=e707]
+            - generic [ref=e712]:
+              - generic [ref=e713]:
+                - link "NRG-Oybek! Сдается новая студия в элитном комплексе-все включено!" [ref=e714] [cursor=pointer]:
+                  - /url: /d/obyavlenie/nrg-oybek-sdaetsya-novaya-studiya-v-elitnom-komplekse-vse-vklyucheno-ID45qsO.html
+                  - heading "NRG-Oybek! Сдается новая студия в элитном комплексе-все включено!" [level=4] [ref=e715]
+                - paragraph [ref=e716]: 12 010 000 сум
+              - generic [ref=e718]:
+                - paragraph [ref=e719]: Ташкент, Мирабадский район - 26 мая 2026 г.
+                - generic [ref=e721]:
+                  - img [ref=e722]
+                  - text: "75"
+              - button "NRG-Oybek! Сдается новая студия в элитном комплексе-все включено! Подписаться" [ref=e724] [cursor=pointer]:
+                - generic [ref=e725]: Подписаться
+                - img [ref=e726]
+          - generic [ref=e730]:
+            - link "Жк NRG-U Tower! Сдается новая студия в элитном комплексе!" [ref=e732] [cursor=pointer]:
+              - /url: /d/obyavlenie/zhk-nrg-u-tower-sdaetsya-novaya-studiya-v-elitnom-komplekse-ID429Sl.html
+              - img "Жк NRG-U Tower! Сдается новая студия в элитном комплексе!" [ref=e735]
+            - generic [ref=e740]:
+              - generic [ref=e741]:
+                - link "Жк NRG-U Tower! Сдается новая студия в элитном комплексе!" [ref=e742] [cursor=pointer]:
+                  - /url: /d/obyavlenie/zhk-nrg-u-tower-sdaetsya-novaya-studiya-v-elitnom-komplekse-ID429Sl.html
+                  - heading "Жк NRG-U Tower! Сдается новая студия в элитном комплексе!" [level=4] [ref=e743]
+                - paragraph [ref=e744]: 12 010 000 сум
+              - generic [ref=e746]:
+                - paragraph [ref=e747]: Ташкент, Шайхантахурский район - 27 мая 2026 г.
+                - generic [ref=e749]:
+                  - img [ref=e750]
+                  - text: "74"
+              - button "Жк NRG-U Tower! Сдается новая студия в элитном комплексе! Подписаться" [ref=e752] [cursor=pointer]:
+                - generic [ref=e753]: Подписаться
+                - img [ref=e754]
+          - generic [ref=e758]:
+            - link "Фаргона шахар хокимят олдида Янги курилган Дом" [ref=e760] [cursor=pointer]:
+              - /url: /d/obyavlenie/fargona-shahar-hokimyat-oldida-yangi-kurilgan-dom-ID3sb4m.html
+              - img "Фаргона шахар хокимят олдида Янги курилган Дом" [ref=e763]
+            - generic [ref=e768]:
+              - generic [ref=e769]:
+                - link "Фаргона шахар хокимят олдида Янги курилган Дом" [ref=e770] [cursor=pointer]:
+                  - /url: /d/obyavlenie/fargona-shahar-hokimyat-oldida-yangi-kurilgan-dom-ID3sb4m.html
+                  - heading "Фаргона шахар хокимят олдида Янги курилган Дом" [level=4] [ref=e771]
+                - paragraph [ref=e772]:
+                  - text: 3 603 000 сум
+                  - generic [ref=e773]: Договорная
+              - generic [ref=e775]:
+                - paragraph [ref=e776]: Фергана - Сегодня в 01:44
+                - generic [ref=e778]:
+                  - img [ref=e779]
+                  - text: "55"
+              - button "Фаргона шахар хокимят олдида Янги курилган Дом Подписаться" [ref=e781] [cursor=pointer]:
+                - generic [ref=e782]: Подписаться
+                - img [ref=e783]
+          - generic [ref=e787]:
+            - link "Санат-саройи олдида Янги курилган Дом." [ref=e789] [cursor=pointer]:
+              - /url: /d/obyavlenie/sanat-saroyi-oldida-yangi-kurilgan-dom-ID3c5oe.html
+              - img "Санат-саройи олдида Янги курилган Дом." [ref=e792]
+            - generic [ref=e797]:
+              - generic [ref=e798]:
+                - link "Санат-саройи олдида Янги курилган Дом." [ref=e799] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sanat-saroyi-oldida-yangi-kurilgan-dom-ID3c5oe.html
+                  - heading "Санат-саройи олдида Янги курилган Дом." [level=4] [ref=e800]
+                - paragraph [ref=e801]: 3 002 500 сум
+              - generic [ref=e803]:
+                - paragraph [ref=e804]: Фергана - Сегодня в 01:44
+                - generic [ref=e806]:
+                  - img [ref=e807]
+                  - text: "2"
+              - button "Санат-саройи олдида Янги курилган Дом. Подписаться" [ref=e809] [cursor=pointer]:
+                - generic [ref=e810]: Подписаться
+                - img [ref=e811]
+          - generic [ref=e815]:
+            - link "Марказий банк олдида Янги курилган Дом." [ref=e817] [cursor=pointer]:
+              - /url: /d/obyavlenie/markaziy-bank-oldida-yangi-kurilgan-dom-ID3d7zV.html
+              - img "Марказий банк олдида Янги курилган Дом." [ref=e820]
+            - generic [ref=e825]:
+              - generic [ref=e826]:
+                - link "Марказий банк олдида Янги курилган Дом." [ref=e827] [cursor=pointer]:
+                  - /url: /d/obyavlenie/markaziy-bank-oldida-yangi-kurilgan-dom-ID3d7zV.html
+                  - heading "Марказий банк олдида Янги курилган Дом." [level=4] [ref=e828]
+                - paragraph [ref=e829]: 4 924 100 сум
+              - generic [ref=e831]:
+                - paragraph [ref=e832]: Фергана - Сегодня в 01:43
+                - generic [ref=e834]:
+                  - img [ref=e835]
+                  - text: "60"
+              - button "Марказий банк олдида Янги курилган Дом. Подписаться" [ref=e837] [cursor=pointer]:
+                - generic [ref=e838]: Подписаться
+                - img [ref=e839]
+          - generic [ref=e843]:
+            - link "Фаргона шахар хокимят олдида Янги курилган Дом." [ref=e845] [cursor=pointer]:
+              - /url: /d/obyavlenie/fargona-shahar-hokimyat-oldida-yangi-kurilgan-dom-ID3hmpF.html
+              - img "Фаргона шахар хокимят олдида Янги курилган Дом." [ref=e848]
+            - generic [ref=e853]:
+              - generic [ref=e854]:
+                - link "Фаргона шахар хокимят олдида Янги курилган Дом." [ref=e855] [cursor=pointer]:
+                  - /url: /d/obyavlenie/fargona-shahar-hokimyat-oldida-yangi-kurilgan-dom-ID3hmpF.html
+                  - heading "Фаргона шахар хокимят олдида Янги курилган Дом." [level=4] [ref=e856]
+                - paragraph [ref=e857]: 3 723 100 сум
+              - generic [ref=e859]:
+                - paragraph [ref=e860]: Фергана - Сегодня в 01:42
+                - generic [ref=e862]:
+                  - img [ref=e863]
+                  - text: "70"
+              - button "Фаргона шахар хокимят олдида Янги курилган Дом. Подписаться" [ref=e865] [cursor=pointer]:
+                - generic [ref=e866]: Подписаться
+                - img [ref=e867]
+          - generic [ref=e871]:
+            - link "Сдаём квартиру‼️ Ориентир - 51 школа‼️" [ref=e873] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaem-kvartiru-orientir-51-shkola-ID4nCtf.html
+              - img "Сдаём квартиру‼️ Ориентир - 51 школа‼️" [ref=e876]
+            - generic [ref=e881]:
+              - generic [ref=e882]:
+                - link "Сдаём квартиру‼️ Ориентир - 51 школа‼️" [ref=e883] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaem-kvartiru-orientir-51-shkola-ID4nCtf.html
+                  - heading "Сдаём квартиру‼️ Ориентир - 51 школа‼️" [level=4] [ref=e884]
+                - paragraph [ref=e885]: 7 206 000 сум
+              - generic [ref=e887]:
+                - paragraph [ref=e888]: Самарканд - Сегодня в 01:42
+                - generic [ref=e890]:
+                  - img [ref=e891]
+                  - text: "60"
+              - button "Сдаём квартиру‼️ Ориентир - 51 школа‼️ Подписаться" [ref=e893] [cursor=pointer]:
+                - generic [ref=e894]: Подписаться
+                - img [ref=e895]
+          - generic [ref=e899]:
+            - link "Фаргона Центрда Янги курилган Дом" [ref=e901] [cursor=pointer]:
+              - /url: /d/obyavlenie/fargona-tsentrda-yangi-kurilgan-dom-ID3tJqu.html
+              - img "Фаргона Центрда Янги курилган Дом" [ref=e904]
+            - generic [ref=e909]:
+              - generic [ref=e910]:
+                - link "Фаргона Центрда Янги курилган Дом" [ref=e911] [cursor=pointer]:
+                  - /url: /d/obyavlenie/fargona-tsentrda-yangi-kurilgan-dom-ID3tJqu.html
+                  - heading "Фаргона Центрда Янги курилган Дом" [level=4] [ref=e912]
+                - paragraph [ref=e913]:
+                  - text: 7 206 000 сум
+                  - generic [ref=e914]: Договорная
+              - generic [ref=e916]:
+                - paragraph [ref=e917]: Фергана - Сегодня в 01:41
+                - generic [ref=e919]:
+                  - img [ref=e920]
+                  - text: "300"
+              - button "Фаргона Центрда Янги курилган Дом Подписаться" [ref=e922] [cursor=pointer]:
+                - generic [ref=e923]: Подписаться
+                - img [ref=e924]
+          - generic [ref=e928]:
+            - link "Фаргона Центрда Янги курилган Дом." [ref=e930] [cursor=pointer]:
+              - /url: /d/obyavlenie/fargona-tsentrda-yangi-kurilgan-dom-ID3d6Xc.html
+              - img "Фаргона Центрда Янги курилган Дом." [ref=e933]
+            - generic [ref=e938]:
+              - generic [ref=e939]:
+                - link "Фаргона Центрда Янги курилган Дом." [ref=e940] [cursor=pointer]:
+                  - /url: /d/obyavlenie/fargona-tsentrda-yangi-kurilgan-dom-ID3d6Xc.html
+                  - heading "Фаргона Центрда Янги курилган Дом." [level=4] [ref=e941]
+                - paragraph [ref=e942]:
+                  - text: 5 404 500 сум
+                  - generic [ref=e943]: Договорная
+              - generic [ref=e945]:
+                - paragraph [ref=e946]: Фергана - Сегодня в 01:41
+                - generic [ref=e948]:
+                  - img [ref=e949]
+                  - text: "80"
+              - button "Фаргона Центрда Янги курилган Дом. Подписаться" [ref=e951] [cursor=pointer]:
+                - generic [ref=e952]: Подписаться
+                - img [ref=e953]
+          - generic [ref=e957]:
+            - link "Фрунзе массив Новостройка дом." [ref=e959] [cursor=pointer]:
+              - /url: /d/obyavlenie/frunze-massiv-novostroyka-dom-ID3emPZ.html
+              - img "Фрунзе массив Новостройка дом." [ref=e962]
+            - generic [ref=e967]:
+              - generic [ref=e968]:
+                - link "Фрунзе массив Новостройка дом." [ref=e969] [cursor=pointer]:
+                  - /url: /d/obyavlenie/frunze-massiv-novostroyka-dom-ID3emPZ.html
+                  - heading "Фрунзе массив Новостройка дом." [level=4] [ref=e970]
+                - paragraph [ref=e971]:
+                  - text: 4 083 400 сум
+                  - generic [ref=e972]: Договорная
+              - generic [ref=e974]:
+                - paragraph [ref=e975]: Фергана - Сегодня в 01:41
+                - generic [ref=e977]:
+                  - img [ref=e978]
+                  - text: "80"
+              - button "Фрунзе массив Новостройка дом. Подписаться" [ref=e980] [cursor=pointer]:
+                - generic [ref=e981]: Подписаться
+                - img [ref=e982]
+          - generic [ref=e986]:
+            - link "Сдаём квартиру ‼️ Ориентир - UzGazOil‼️" [ref=e988] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaem-kvartiru-orientir-uzgazoil-ID4nCt8.html
+              - img "Сдаём квартиру ‼️ Ориентир - UzGazOil‼️" [ref=e991]
+            - generic [ref=e996]:
+              - generic [ref=e997]:
+                - link "Сдаём квартиру ‼️ Ориентир - UzGazOil‼️" [ref=e998] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaem-kvartiru-orientir-uzgazoil-ID4nCt8.html
+                  - heading "Сдаём квартиру ‼️ Ориентир - UzGazOil‼️" [level=4] [ref=e999]
+                - paragraph [ref=e1000]: 4 804 000 сум
+              - generic [ref=e1002]:
+                - paragraph [ref=e1003]: Самарканд - Сегодня в 01:40
+                - generic [ref=e1005]:
+                  - img [ref=e1006]
+                  - text: "46"
+              - button "Сдаём квартиру ‼️ Ориентир - UzGazOil‼️ Подписаться" [ref=e1008] [cursor=pointer]:
+                - generic [ref=e1009]: Подписаться
+                - img [ref=e1010]
+          - generic [ref=e1014]:
+            - link "Сдаём квартиру‼️ Район - Бульвара‼️" [ref=e1016] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaem-kvartiru-rayon-bulvara-ID4nCt2.html
+              - img "Сдаём квартиру‼️ Район - Бульвара‼️" [ref=e1019]
+            - generic [ref=e1024]:
+              - generic [ref=e1025]:
+                - link "Сдаём квартиру‼️ Район - Бульвара‼️" [ref=e1026] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaem-kvartiru-rayon-bulvara-ID4nCt2.html
+                  - heading "Сдаём квартиру‼️ Район - Бульвара‼️" [level=4] [ref=e1027]
+                - paragraph [ref=e1028]: 6 605 500 сум
+              - generic [ref=e1030]:
+                - paragraph [ref=e1031]: Самарканд - Сегодня в 01:39
+                - generic [ref=e1033]:
+                  - img [ref=e1034]
+                  - text: "87"
+              - button "Сдаём квартиру‼️ Район - Бульвара‼️ Подписаться" [ref=e1036] [cursor=pointer]:
+                - generic [ref=e1037]: Подписаться
+                - img [ref=e1038]
+          - generic [ref=e1042]:
+            - link "ЖК Mirabad Avenue | 2-комнатная квартира | Мирабад | 77м2" [ref=e1044] [cursor=pointer]:
+              - /url: /d/obyavlenie/zhk-mirabad-avenue-2-komnatnaya-kvartira-mirabad-77m2-ID4nMC6.html
+              - img "ЖК Mirabad Avenue | 2-комнатная квартира | Мирабад | 77м2" [ref=e1047]
+            - generic [ref=e1052]:
+              - generic [ref=e1053]:
+                - link "ЖК Mirabad Avenue | 2-комнатная квартира | Мирабад | 77м2" [ref=e1054] [cursor=pointer]:
+                  - /url: /d/obyavlenie/zhk-mirabad-avenue-2-komnatnaya-kvartira-mirabad-77m2-ID4nMC6.html
+                  - heading "ЖК Mirabad Avenue | 2-комнатная квартира | Мирабад | 77м2" [level=4] [ref=e1055]
+                - paragraph [ref=e1056]:
+                  - text: 14 412 000 сум
+                  - generic [ref=e1057]: Договорная
+              - generic [ref=e1059]:
+                - paragraph [ref=e1060]: Ташкент, Мирабадский район - 28 мая 2026 г.
+                - generic [ref=e1062]:
+                  - img [ref=e1063]
+                  - text: "77"
+              - button "ЖК Mirabad Avenue | 2-комнатная квартира | Мирабад | 77м2 Подписаться" [ref=e1065] [cursor=pointer]:
+                - generic [ref=e1066]: Подписаться
+                - img [ref=e1067]
+          - generic [ref=e1071]:
+            - link "Аренда квартиры в удобном районе (своя)" [ref=e1073] [cursor=pointer]:
+              - /url: /d/obyavlenie/arenda-kvartiry-v-udobnom-rayone-svoya-ID4c7ft.html
+              - img "Аренда квартиры в удобном районе (своя)" [ref=e1076]
+            - generic [ref=e1081]:
+              - generic [ref=e1082]:
+                - link "Аренда квартиры в удобном районе (своя)" [ref=e1083] [cursor=pointer]:
+                  - /url: /d/obyavlenie/arenda-kvartiry-v-udobnom-rayone-svoya-ID4c7ft.html
+                  - heading "Аренда квартиры в удобном районе (своя)" [level=4] [ref=e1084]
+                - paragraph [ref=e1085]: 4 804 000 сум
+              - generic [ref=e1087]:
+                - paragraph [ref=e1088]: Ташкент, Юнусабадский район - 17 мая 2026 г.
+                - generic [ref=e1090]:
+                  - img [ref=e1091]
+                  - text: "45"
+              - button "Аренда квартиры в удобном районе (своя) Подписаться" [ref=e1093] [cursor=pointer]:
+                - generic [ref=e1094]: Подписаться
+                - img [ref=e1095]
+          - generic [ref=e1099]:
+            - link "Сдаётся новая 2-комнатная квартира в центре (Ц-1, ЖК Infinity)" [ref=e1101] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaetsya-novaya-2-komnatnaya-kvartira-v-tsentre-ts-1-zhk-infinity-ID4l31z.html
+              - img "Сдаётся новая 2-комнатная квартира в центре (Ц-1, ЖК Infinity)" [ref=e1104]
+            - generic [ref=e1109]:
+              - generic [ref=e1110]:
+                - link "Сдаётся новая 2-комнатная квартира в центре (Ц-1, ЖК Infinity)" [ref=e1111] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaetsya-novaya-2-komnatnaya-kvartira-v-tsentre-ts-1-zhk-infinity-ID4l31z.html
+                  - heading "Сдаётся новая 2-комнатная квартира в центре (Ц-1, ЖК Infinity)" [level=4] [ref=e1112]
+                - paragraph [ref=e1113]:
+                  - text: 19 816 500 сум
+                  - generic [ref=e1114]: Договорная
+              - generic [ref=e1116]:
+                - paragraph [ref=e1117]: Ташкент, Яшнабадский район - 28 мая 2026 г.
+                - generic [ref=e1119]:
+                  - img [ref=e1120]
+                  - text: "65"
+              - button "Сдаётся новая 2-комнатная квартира в центре (Ц-1, ЖК Infinity) Подписаться" [ref=e1122] [cursor=pointer]:
+                - generic [ref=e1123]: Подписаться
+                - img [ref=e1124]
+          - generic [ref=e1128]:
+            - link "Сдаём квартиру‼️ Ориентир - UzGazOil‼️" [ref=e1130] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaem-kvartiru-orientir-uzgazoil-ID4nCsY.html
+              - img "Сдаём квартиру‼️ Ориентир - UzGazOil‼️" [ref=e1133]
+            - generic [ref=e1138]:
+              - generic [ref=e1139]:
+                - link "Сдаём квартиру‼️ Ориентир - UzGazOil‼️" [ref=e1140] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaem-kvartiru-orientir-uzgazoil-ID4nCsY.html
+                  - heading "Сдаём квартиру‼️ Ориентир - UzGazOil‼️" [level=4] [ref=e1141]
+                - paragraph [ref=e1142]: 3 603 000 сум
+              - generic [ref=e1144]:
+                - paragraph [ref=e1145]: Самарканд - Сегодня в 01:37
+                - generic [ref=e1147]:
+                  - img [ref=e1148]
+                  - text: "43"
+              - button "Сдаём квартиру‼️ Ориентир - UzGazOil‼️ Подписаться" [ref=e1150] [cursor=pointer]:
+                - generic [ref=e1151]: Подписаться
+                - img [ref=e1152]
+          - generic [ref=e1156]:
+            - link "Сдаём квартиру‼️ Ориентир - Hotel city‼️" [ref=e1158] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaem-kvartiru-orientir-hotel-city-ID4nCsR.html
+              - img "Сдаём квартиру‼️ Ориентир - Hotel city‼️" [ref=e1161]
+            - generic [ref=e1166]:
+              - generic [ref=e1167]:
+                - link "Сдаём квартиру‼️ Ориентир - Hotel city‼️" [ref=e1168] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaem-kvartiru-orientir-hotel-city-ID4nCsR.html
+                  - heading "Сдаём квартиру‼️ Ориентир - Hotel city‼️" [level=4] [ref=e1169]
+                - paragraph [ref=e1170]: 6 005 000 сум
+              - generic [ref=e1172]:
+                - paragraph [ref=e1173]: Самарканд - Сегодня в 01:35
+                - generic [ref=e1175]:
+                  - img [ref=e1176]
+                  - text: "86"
+              - button "Сдаём квартиру‼️ Ориентир - Hotel city‼️ Подписаться" [ref=e1178] [cursor=pointer]:
+                - generic [ref=e1179]: Подписаться
+                - img [ref=e1180]
+          - generic [ref=e1184]:
+            - link "Уй ижарага берилади" [ref=e1186] [cursor=pointer]:
+              - /url: /d/obyavlenie/uy-izharaga-beriladi-ID4kBJc.html
+              - img "Уй ижарага берилади" [ref=e1189]
+            - generic [ref=e1194]:
+              - generic [ref=e1195]:
+                - link "Уй ижарага берилади" [ref=e1196] [cursor=pointer]:
+                  - /url: /d/obyavlenie/uy-izharaga-beriladi-ID4kBJc.html
+                  - heading "Уй ижарага берилади" [level=4] [ref=e1197]
+                - paragraph [ref=e1198]: 1 500 000 сум
+              - generic [ref=e1200]:
+                - paragraph [ref=e1201]: Гиждуван - Сегодня в 01:27
+                - generic [ref=e1203]:
+                  - img [ref=e1204]
+                  - text: "4"
+              - button "Уй ижарага берилади Подписаться" [ref=e1206] [cursor=pointer]:
+                - generic [ref=e1207]: Подписаться
+                - img [ref=e1208]
+          - generic [ref=e1212]:
+            - link "Сдаём квартиру‼️ Ориентир - Саодат‼️" [ref=e1214] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaem-kvartiru-orientir-saodat-ID4nCsl.html
+              - img "Сдаём квартиру‼️ Ориентир - Саодат‼️" [ref=e1217]
+            - generic [ref=e1222]:
+              - generic [ref=e1223]:
+                - link "Сдаём квартиру‼️ Ориентир - Саодат‼️" [ref=e1224] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaem-kvartiru-orientir-saodat-ID4nCsl.html
+                  - heading "Сдаём квартиру‼️ Ориентир - Саодат‼️" [level=4] [ref=e1225]
+                - paragraph [ref=e1226]: 6 005 000 сум
+              - generic [ref=e1228]:
+                - paragraph [ref=e1229]: Самарканд - Сегодня в 01:26
+                - generic [ref=e1231]:
+                  - img [ref=e1232]
+                  - text: "56"
+              - button "Сдаём квартиру‼️ Ориентир - Саодат‼️ Подписаться" [ref=e1234] [cursor=pointer]:
+                - generic [ref=e1235]: Подписаться
+                - img [ref=e1236]
+          - generic [ref=e1240]:
+            - link "Сдаём квартиру‼️ Ориентир - Саодат‼️" [ref=e1242] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaem-kvartiru-orientir-saodat-ID4nCsc.html
+              - img "Сдаём квартиру‼️ Ориентир - Саодат‼️" [ref=e1245]
+            - generic [ref=e1250]:
+              - generic [ref=e1251]:
+                - link "Сдаём квартиру‼️ Ориентир - Саодат‼️" [ref=e1252] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaem-kvartiru-orientir-saodat-ID4nCsc.html
+                  - heading "Сдаём квартиру‼️ Ориентир - Саодат‼️" [level=4] [ref=e1253]
+                - paragraph [ref=e1254]: 6 005 000 сум
+              - generic [ref=e1256]:
+                - paragraph [ref=e1257]: Самарканд - Сегодня в 01:24
+                - generic [ref=e1259]:
+                  - img [ref=e1260]
+                  - text: "56"
+              - button "Сдаём квартиру‼️ Ориентир - Саодат‼️ Подписаться" [ref=e1262] [cursor=pointer]:
+                - generic [ref=e1263]: Подписаться
+                - img [ref=e1264]
+          - generic [ref=e1268]:
+            - link "Сдаём квартиру‼️ Ориентир - Major Motors‼️" [ref=e1270] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaem-kvartiru-orientir-major-motors-ID4nCs8.html
+              - img "Сдаём квартиру‼️ Ориентир - Major Motors‼️" [ref=e1273]
+            - generic [ref=e1278]:
+              - generic [ref=e1279]:
+                - link "Сдаём квартиру‼️ Ориентир - Major Motors‼️" [ref=e1280] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaem-kvartiru-orientir-major-motors-ID4nCs8.html
+                  - heading "Сдаём квартиру‼️ Ориентир - Major Motors‼️" [level=4] [ref=e1281]
+                - paragraph [ref=e1282]: 6 005 000 сум
+              - generic [ref=e1284]:
+                - paragraph [ref=e1285]: Самарканд - Сегодня в 01:22
+                - generic [ref=e1287]:
+                  - img [ref=e1288]
+                  - text: "78"
+              - button "Сдаём квартиру‼️ Ориентир - Major Motors‼️ Подписаться" [ref=e1290] [cursor=pointer]:
+                - generic [ref=e1291]: Подписаться
+                - img [ref=e1292]
+          - generic [ref=e1296]:
+            - link "Сдаем квартиру‼️ Ориентир - Major Motors‼️" [ref=e1298] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaem-kvartiru-orientir-major-motors-ID4nCs0.html
+              - img "Сдаем квартиру‼️ Ориентир - Major Motors‼️" [ref=e1301]
+            - generic [ref=e1306]:
+              - generic [ref=e1307]:
+                - link "Сдаем квартиру‼️ Ориентир - Major Motors‼️" [ref=e1308] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaem-kvartiru-orientir-major-motors-ID4nCs0.html
+                  - heading "Сдаем квартиру‼️ Ориентир - Major Motors‼️" [level=4] [ref=e1309]
+                - paragraph [ref=e1310]: 6 005 000 сум
+              - generic [ref=e1312]:
+                - paragraph [ref=e1313]: Самарканд - Сегодня в 01:20
+                - generic [ref=e1315]:
+                  - img [ref=e1316]
+                  - text: "58"
+              - button "Сдаем квартиру‼️ Ориентир - Major Motors‼️ Подписаться" [ref=e1318] [cursor=pointer]:
+                - generic [ref=e1319]: Подписаться
+                - img [ref=e1320]
+          - generic [ref=e1324]:
+            - link "Сдаём квартиру‼️ Ориентир - Микрорайон‼️" [ref=e1326] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaem-kvartiru-orientir-mikrorayon-ID4nCrT.html
+              - img "Сдаём квартиру‼️ Ориентир - Микрорайон‼️" [ref=e1329]
+            - generic [ref=e1334]:
+              - generic [ref=e1335]:
+                - link "Сдаём квартиру‼️ Ориентир - Микрорайон‼️" [ref=e1336] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaem-kvartiru-orientir-mikrorayon-ID4nCrT.html
+                  - heading "Сдаём квартиру‼️ Ориентир - Микрорайон‼️" [level=4] [ref=e1337]
+                - paragraph [ref=e1338]: 4 203 500 сум
+              - generic [ref=e1340]:
+                - paragraph [ref=e1341]: Самарканд - Сегодня в 01:17
+                - generic [ref=e1343]:
+                  - img [ref=e1344]
+                  - text: "50"
+              - button "Сдаём квартиру‼️ Ориентир - Микрорайон‼️ Подписаться" [ref=e1346] [cursor=pointer]:
+                - generic [ref=e1347]: Подписаться
+                - img [ref=e1348]
+          - generic [ref=e1352]:
+            - link "Сдаём квартиру‼️ Ориентир - Туризм колледж‼️" [ref=e1354] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaem-kvartiru-orientir-turizm-kolledzh-ID4nCrE.html
+              - img "Сдаём квартиру‼️ Ориентир - Туризм колледж‼️" [ref=e1357]
+            - generic [ref=e1362]:
+              - generic [ref=e1363]:
+                - link "Сдаём квартиру‼️ Ориентир - Туризм колледж‼️" [ref=e1364] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaem-kvartiru-orientir-turizm-kolledzh-ID4nCrE.html
+                  - heading "Сдаём квартиру‼️ Ориентир - Туризм колледж‼️" [level=4] [ref=e1365]
+                - paragraph [ref=e1366]: 7 206 000 сум
+              - generic [ref=e1368]:
+                - paragraph [ref=e1369]: Самарканд - Сегодня в 01:13
+                - generic [ref=e1371]:
+                  - img [ref=e1372]
+                  - text: "103"
+              - button "Сдаём квартиру‼️ Ориентир - Туризм колледж‼️ Подписаться" [ref=e1374] [cursor=pointer]:
+                - generic [ref=e1375]: Подписаться
+                - img [ref=e1376]
+          - generic [ref=e1380]:
+            - link "Сдаём квартиру‼️ Ориентир - Рустам Шурбо‼️" [ref=e1382] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaem-kvartiru-orientir-rustam-shurbo-ID4nCru.html
+              - img "Сдаём квартиру‼️ Ориентир - Рустам Шурбо‼️" [ref=e1385]
+            - generic [ref=e1390]:
+              - generic [ref=e1391]:
+                - link "Сдаём квартиру‼️ Ориентир - Рустам Шурбо‼️" [ref=e1392] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaem-kvartiru-orientir-rustam-shurbo-ID4nCru.html
+                  - heading "Сдаём квартиру‼️ Ориентир - Рустам Шурбо‼️" [level=4] [ref=e1393]
+                - paragraph [ref=e1394]: 4 203 500 сум
+              - generic [ref=e1396]:
+                - paragraph [ref=e1397]: Самарканд - Сегодня в 01:10
+                - generic [ref=e1399]:
+                  - img [ref=e1400]
+                  - text: "86"
+              - button "Сдаём квартиру‼️ Ориентир - Рустам Шурбо‼️ Подписаться" [ref=e1402] [cursor=pointer]:
+                - generic [ref=e1403]: Подписаться
+                - img [ref=e1404]
+          - generic [ref=e1408]:
+            - link "Ижарага квартира Пиридастгир" [ref=e1410] [cursor=pointer]:
+              - /url: /d/obyavlenie/izharaga-kvartira-piridastgir-ID4nRBT.html
+              - img "Ижарага квартира Пиридастгир" [ref=e1413]
+            - generic [ref=e1418]:
+              - generic [ref=e1419]:
+                - link "Ижарага квартира Пиридастгир" [ref=e1420] [cursor=pointer]:
+                  - /url: /d/obyavlenie/izharaga-kvartira-piridastgir-ID4nRBT.html
+                  - heading "Ижарага квартира Пиридастгир" [level=4] [ref=e1421]
+                - paragraph [ref=e1422]: 2 522 100 сум
+              - generic [ref=e1424]:
+                - paragraph [ref=e1425]: Бухара - 28 мая 2026 г.
+                - generic [ref=e1427]:
+                  - img [ref=e1428]
+                  - text: "55"
+              - button "Ижарага квартира Пиридастгир Подписаться" [ref=e1430] [cursor=pointer]:
+                - generic [ref=e1431]: Подписаться
+                - img [ref=e1432]
+          - generic [ref=e1436]:
+            - link "Современная квартира в престижном ЖК Kazahstan!" [ref=e1438] [cursor=pointer]:
+              - /url: /d/obyavlenie/sovremennaya-kvartira-v-prestizhnom-zhk-kazahstan-ID4br0W.html
+              - img "Современная квартира в престижном ЖК Kazahstan!" [ref=e1441]
+            - generic [ref=e1446]:
+              - generic [ref=e1447]:
+                - link "Современная квартира в престижном ЖК Kazahstan!" [ref=e1448] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sovremennaya-kvartira-v-prestizhnom-zhk-kazahstan-ID4br0W.html
+                  - heading "Современная квартира в престижном ЖК Kazahstan!" [level=4] [ref=e1449]
+                - paragraph [ref=e1450]:
+                  - text: 12 010 000 сум
+                  - generic [ref=e1451]: Договорная
+              - generic [ref=e1453]:
+                - paragraph [ref=e1454]: Ташкент, Юнусабадский район - 27 мая 2026 г.
+                - generic [ref=e1456]:
+                  - img [ref=e1457]
+                  - text: "150"
+              - button "Современная квартира в престижном ЖК Kazahstan! Подписаться" [ref=e1459] [cursor=pointer]:
+                - generic [ref=e1460]: Подписаться
+                - img [ref=e1461]
+          - generic [ref=e1465]:
+            - link "Сдаётся 2х комнатная квартира в Лабзаке кафе Сазанчик" [ref=e1467] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaetsya-2h-komnatnaya-kvartira-v-labzake-kafe-sazanchik-ID3VXVF.html
+              - img "Сдаётся 2х комнатная квартира в Лабзаке кафе Сазанчик" [ref=e1470]
+            - generic [ref=e1475]:
+              - generic [ref=e1476]:
+                - link "Сдаётся 2х комнатная квартира в Лабзаке кафе Сазанчик" [ref=e1477] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaetsya-2h-komnatnaya-kvartira-v-labzake-kafe-sazanchik-ID3VXVF.html
+                  - heading "Сдаётся 2х комнатная квартира в Лабзаке кафе Сазанчик" [level=4] [ref=e1478]
+                - paragraph [ref=e1479]:
+                  - text: 9 608 000 сум
+                  - generic [ref=e1480]: Договорная
+              - generic [ref=e1482]:
+                - paragraph [ref=e1483]: Ташкент, Шайхантахурский район - 28 мая 2026 г.
+                - generic [ref=e1485]:
+                  - img [ref=e1486]
+                  - text: "50"
+              - button "Сдаётся 2х комнатная квартира в Лабзаке кафе Сазанчик Подписаться" [ref=e1488] [cursor=pointer]:
+                - generic [ref=e1489]: Подписаться
+                - img [ref=e1490]
+          - generic [ref=e1494]:
+            - link "Аренда ул Абдулла Кадыри Алайский" [ref=e1496] [cursor=pointer]:
+              - /url: /d/obyavlenie/arenda-ul-abdulla-kadyri-alayskiy-ID4nW0F.html
+              - img "Аренда ул Абдулла Кадыри Алайский" [ref=e1499]
+            - generic [ref=e1504]:
+              - generic [ref=e1505]:
+                - link "Аренда ул Абдулла Кадыри Алайский" [ref=e1506] [cursor=pointer]:
+                  - /url: /d/obyavlenie/arenda-ul-abdulla-kadyri-alayskiy-ID4nW0F.html
+                  - heading "Аренда ул Абдулла Кадыри Алайский" [level=4] [ref=e1507]
+                - paragraph [ref=e1508]: 10 208 500 сум
+              - generic [ref=e1510]:
+                - paragraph [ref=e1511]: Ташкент, Юнусабадский район - Сегодня в 01:10
+                - generic [ref=e1513]:
+                  - img [ref=e1514]
+                  - text: "50"
+              - button "Аренда ул Абдулла Кадыри Алайский Подписаться" [ref=e1516] [cursor=pointer]:
+                - generic [ref=e1517]: Подписаться
+                - img [ref=e1518]
+          - generic [ref=e1522]:
+            - link "Сергели 6 а. 2/4/4 оила загс такалгани хамма шароитлари бор" [ref=e1524] [cursor=pointer]:
+              - /url: /d/obyavlenie/sergeli-6-a-2-4-4-oila-zags-takalgani-hamma-sharoitlari-bor-ID4ngpM.html
+              - img "Сергели 6 а. 2/4/4 оила загс такалгани хамма шароитлари бор" [ref=e1527]
+            - generic [ref=e1532]:
+              - generic [ref=e1533]:
+                - link "Сергели 6 а. 2/4/4 оила загс такалгани хамма шароитлари бор" [ref=e1534] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sergeli-6-a-2-4-4-oila-zags-takalgani-hamma-sharoitlari-bor-ID4ngpM.html
+                  - heading "Сергели 6 а. 2/4/4 оила загс такалгани хамма шароитлари бор" [level=4] [ref=e1535]
+                - paragraph [ref=e1536]: 4 804 000 сум
+              - generic [ref=e1538]:
+                - paragraph [ref=e1539]: Ташкент, Сергелийский район - Сегодня в 01:09
+                - generic [ref=e1541]:
+                  - img [ref=e1542]
+                  - text: "50"
+              - button "Сергели 6 а. 2/4/4 оила загс такалгани хамма шароитлари бор Подписаться" [ref=e1544] [cursor=pointer]:
+                - generic [ref=e1545]: Подписаться
+                - img [ref=e1546]
+          - generic [ref=e1550]:
+            - link "Сдаём квартиру‼️ Ориентир - Табака 24‼️" [ref=e1552] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaem-kvartiru-orientir-tabaka-24-ID4nCrj.html
+              - img "Сдаём квартиру‼️ Ориентир - Табака 24‼️" [ref=e1555]
+            - generic [ref=e1560]:
+              - generic [ref=e1561]:
+                - link "Сдаём квартиру‼️ Ориентир - Табака 24‼️" [ref=e1562] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaem-kvartiru-orientir-tabaka-24-ID4nCrj.html
+                  - heading "Сдаём квартиру‼️ Ориентир - Табака 24‼️" [level=4] [ref=e1563]
+                - paragraph [ref=e1564]: 8 407 000 сум
+              - generic [ref=e1566]:
+                - paragraph [ref=e1567]: Самарканд - Сегодня в 01:08
+                - generic [ref=e1569]:
+                  - img [ref=e1570]
+                  - text: "102"
+              - button "Сдаём квартиру‼️ Ориентир - Табака 24‼️ Подписаться" [ref=e1572] [cursor=pointer]:
+                - generic [ref=e1573]: Подписаться
+                - img [ref=e1574]
+          - generic [ref=e1578]:
+            - link "Аренда 2х комнатная квартира" [ref=e1580] [cursor=pointer]:
+              - /url: /d/obyavlenie/arenda-2h-komnatnaya-kvartira-ID4nb0y.html
+              - img "Аренда 2х комнатная квартира" [ref=e1583]
+            - generic [ref=e1588]:
+              - generic [ref=e1589]:
+                - link "Аренда 2х комнатная квартира" [ref=e1590] [cursor=pointer]:
+                  - /url: /d/obyavlenie/arenda-2h-komnatnaya-kvartira-ID4nb0y.html
+                  - heading "Аренда 2х комнатная квартира" [level=4] [ref=e1591]
+                - paragraph [ref=e1592]: 9 608 000 сум
+              - generic [ref=e1594]:
+                - paragraph [ref=e1595]: Ташкент, Мирзо-Улугбекский район - Сегодня в 01:06
+                - generic [ref=e1597]:
+                  - img [ref=e1598]
+                  - text: "65"
+              - button "Аренда 2х комнатная квартира Подписаться" [ref=e1600] [cursor=pointer]:
+                - generic [ref=e1601]: Подписаться
+                - img [ref=e1602]
+          - generic [ref=e1606]:
+            - link "Сдаём квартиру‼️ Ориентир - Сельхозинститут‼️" [ref=e1608] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaem-kvartiru-orientir-selhozinstitut-ID4nCr4.html
+              - img "Сдаём квартиру‼️ Ориентир - Сельхозинститут‼️" [ref=e1611]
+            - generic [ref=e1616]:
+              - generic [ref=e1617]:
+                - link "Сдаём квартиру‼️ Ориентир - Сельхозинститут‼️" [ref=e1618] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaem-kvartiru-orientir-selhozinstitut-ID4nCr4.html
+                  - heading "Сдаём квартиру‼️ Ориентир - Сельхозинститут‼️" [level=4] [ref=e1619]
+                - paragraph [ref=e1620]: 3 603 000 сум
+              - generic [ref=e1622]:
+                - paragraph [ref=e1623]: Самарканд - Сегодня в 01:04
+                - generic [ref=e1625]:
+                  - img [ref=e1626]
+                  - text: "56"
+              - button "Сдаём квартиру‼️ Ориентир - Сельхозинститут‼️ Подписаться" [ref=e1628] [cursor=pointer]:
+                - generic [ref=e1629]: Подписаться
+                - img [ref=e1630]
+          - generic [ref=e1634]:
+            - link "Сергели 9 худуд 2/14/16 оила загс расмдагидек такалган нархи упаковка" [ref=e1636] [cursor=pointer]:
+              - /url: /d/obyavlenie/sergeli-9-hudud-2-14-16-oila-zags-rasmdagidek-takalgan-narhi-upakovka-ID4gj5k.html
+              - img "Сергели 9 худуд 2/14/16 оила загс расмдагидек такалган нархи упаковка" [ref=e1639]
+            - generic [ref=e1644]:
+              - generic [ref=e1645]:
+                - link "Сергели 9 худуд 2/14/16 оила загс расмдагидек такалган нархи упаковка" [ref=e1646] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sergeli-9-hudud-2-14-16-oila-zags-rasmdagidek-takalgan-narhi-upakovka-ID4gj5k.html
+                  - heading "Сергели 9 худуд 2/14/16 оила загс расмдагидек такалган нархи упаковка" [level=4] [ref=e1647]
+                - paragraph [ref=e1648]: 4 804 000 сум
+              - generic [ref=e1650]:
+                - paragraph [ref=e1651]: Ташкент, Сергелийский район - Сегодня в 01:01
+                - generic [ref=e1653]:
+                  - img [ref=e1654]
+                  - text: "65"
+              - button "Сергели 9 худуд 2/14/16 оила загс расмдагидек такалган нархи упаковка Подписаться" [ref=e1656] [cursor=pointer]:
+                - generic [ref=e1657]: Подписаться
+                - img [ref=e1658]
+          - generic [ref=e1662]:
+            - link "Сдаём квартиру‼️ Ориентир - Ресторан «Ширин»‼️" [ref=e1664] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaem-kvartiru-orientir-restoran-shirin-ID4nCqO.html
+              - img "Сдаём квартиру‼️ Ориентир - Ресторан «Ширин»‼️" [ref=e1667]
+            - generic [ref=e1672]:
+              - generic [ref=e1673]:
+                - link "Сдаём квартиру‼️ Ориентир - Ресторан «Ширин»‼️" [ref=e1674] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaem-kvartiru-orientir-restoran-shirin-ID4nCqO.html
+                  - heading "Сдаём квартиру‼️ Ориентир - Ресторан «Ширин»‼️" [level=4] [ref=e1675]
+                - paragraph [ref=e1676]: 6 005 000 сум
+              - generic [ref=e1678]:
+                - paragraph [ref=e1679]: Самарканд - Сегодня в 01:01
+                - generic [ref=e1681]:
+                  - img [ref=e1682]
+                  - text: "63"
+              - button "Сдаём квартиру‼️ Ориентир - Ресторан «Ширин»‼️ Подписаться" [ref=e1684] [cursor=pointer]:
+                - generic [ref=e1685]: Подписаться
+                - img [ref=e1686]
+          - generic [ref=e1690]:
+            - link "Сдаём квартиру‼️ Ориентир - кафе «T-bone»‼️" [ref=e1692] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaem-kvartiru-orientir-kafe-t-bone-ID4nCqL.html
+              - img "Сдаём квартиру‼️ Ориентир - кафе «T-bone»‼️" [ref=e1695]
+            - generic [ref=e1700]:
+              - generic [ref=e1701]:
+                - link "Сдаём квартиру‼️ Ориентир - кафе «T-bone»‼️" [ref=e1702] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaem-kvartiru-orientir-kafe-t-bone-ID4nCqL.html
+                  - heading "Сдаём квартиру‼️ Ориентир - кафе «T-bone»‼️" [level=4] [ref=e1703]
+                - paragraph [ref=e1704]: 7 206 000 сум
+              - generic [ref=e1706]:
+                - paragraph [ref=e1707]: Самарканд - Сегодня в 00:59
+                - generic [ref=e1709]:
+                  - img [ref=e1710]
+                  - text: "130"
+              - button "Сдаём квартиру‼️ Ориентир - кафе «T-bone»‼️ Подписаться" [ref=e1712] [cursor=pointer]:
+                - generic [ref=e1713]: Подписаться
+                - img [ref=e1714]
+          - generic [ref=e1718]:
+            - link "Сдаём квартиру‼️ Ориентир - ресторан «Каримбек»‼️" [ref=e1720] [cursor=pointer]:
+              - /url: /d/obyavlenie/sdaem-kvartiru-orientir-restoran-karimbek-ID4nCqB.html
+              - img "Сдаём квартиру‼️ Ориентир - ресторан «Каримбек»‼️" [ref=e1723]
+            - generic [ref=e1728]:
+              - generic [ref=e1729]:
+                - link "Сдаём квартиру‼️ Ориентир - ресторан «Каримбек»‼️" [ref=e1730] [cursor=pointer]:
+                  - /url: /d/obyavlenie/sdaem-kvartiru-orientir-restoran-karimbek-ID4nCqB.html
+                  - heading "Сдаём квартиру‼️ Ориентир - ресторан «Каримбек»‼️" [level=4] [ref=e1731]
+                - paragraph [ref=e1732]: 3 603 000 сум
+              - generic [ref=e1734]:
+                - paragraph [ref=e1735]: Самарканд - Сегодня в 00:57
+                - generic [ref=e1737]:
+                  - img [ref=e1738]
+                  - text: "70"
+              - button "Сдаём квартиру‼️ Ориентир - ресторан «Каримбек»‼️ Подписаться" [ref=e1740] [cursor=pointer]:
+                - generic [ref=e1741]: Подписаться
+                - img [ref=e1742]
+          - generic [ref=e1746]:
+            - link "Novza (Hamza) metroda uy ijaraga beriladi" [ref=e1748] [cursor=pointer]:
+              - /url: /d/obyavlenie/novza-hamza-metroda-uy-ijaraga-beriladi-ID4mnTU.html
+              - img "Novza (Hamza) metroda uy ijaraga beriladi" [ref=e1751]
+            - generic [ref=e1756]:
+              - generic [ref=e1757]:
+                - link "Novza (Hamza) metroda uy ijaraga beriladi" [ref=e1758] [cursor=pointer]:
+                  - /url: /d/obyavlenie/novza-hamza-metroda-uy-ijaraga-beriladi-ID4mnTU.html
+                  - heading "Novza (Hamza) metroda uy ijaraga beriladi" [level=4] [ref=e1759]
+                - paragraph [ref=e1760]: 12 010 000 сум
+              - generic [ref=e1762]:
+                - paragraph [ref=e1763]: Ташкент, Шайхантахурский район - Сегодня в 00:56
+                - generic [ref=e1765]:
+                  - img [ref=e1766]
+                  - text: "100"
+              - button "Novza (Hamza) metroda uy ijaraga beriladi Подписаться" [ref=e1768] [cursor=pointer]:
+                - generic [ref=e1769]: Подписаться
+                - img [ref=e1770]
+          - generic [ref=e1773]: Реклама
+        - generic: Реклама
+        - generic:
+          - generic:
+            - generic:
+              - generic: Реклама
+        - list [ref=e1776]:
+          - listitem "Page 1" [ref=e1777] [cursor=pointer]:
+            - link "1" [ref=e1778]:
+              - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/
+          - listitem "Page 2" [ref=e1779] [cursor=pointer]:
+            - link "2" [ref=e1780]:
+              - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/?page=2
+          - listitem "Page 3" [ref=e1781] [cursor=pointer]:
+            - link "3" [ref=e1782]:
+              - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/?page=3
+          - listitem "Next 3 pages" [ref=e1783] [cursor=pointer]: ...
+          - listitem "Page 25" [ref=e1784] [cursor=pointer]:
+            - link "25" [ref=e1785]:
+              - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/?page=25
+          - link [ref=e1786] [cursor=pointer]:
+            - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/?page=2
+            - img [ref=e1787]
+        - generic [ref=e1789]:
+          - generic [ref=e1791]:
+            - img "search" [ref=e1792]
+            - generic [ref=e1793]:
+              - paragraph [ref=e1794]: Популярные запросы
+              - list [ref=e1795]:
+                - listitem [ref=e1796]:
+                  - paragraph [ref=e1797]:
+                    - link "квартира аренда" [ref=e1798] [cursor=pointer]:
+                      - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/q-квартира-аренда/
+                - listitem [ref=e1799]:
+                  - paragraph [ref=e1800]:
+                    - link "kvartira arenda" [ref=e1801] [cursor=pointer]:
+                      - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/q-kvartira-arenda/
+                - listitem [ref=e1802]:
+                  - paragraph [ref=e1803]:
+                    - link "аренда квартира" [ref=e1804] [cursor=pointer]:
+                      - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/q-аренда-квартира/
+                - listitem [ref=e1805]:
+                  - paragraph [ref=e1806]:
+                    - link "arenda kvartira" [ref=e1807] [cursor=pointer]:
+                      - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/q-arenda-kvartira/
+                - listitem [ref=e1808]:
+                  - paragraph [ref=e1809]:
+                    - link "ijaraga uy" [ref=e1810] [cursor=pointer]:
+                      - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/q-ijaraga-uy/
+                - listitem [ref=e1811]:
+                  - paragraph [ref=e1812]:
+                    - link "ijaraga kvartira" [ref=e1813] [cursor=pointer]:
+                      - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/q-ijaraga-kvartira/
+                - listitem [ref=e1814]:
+                  - paragraph [ref=e1815]:
+                    - link "ижарага уй" [ref=e1816] [cursor=pointer]:
+                      - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/q-ижарага-уй/
+                - listitem [ref=e1817]:
+                  - paragraph [ref=e1818]:
+                    - link "kvartira ijaraga" [ref=e1819] [cursor=pointer]:
+                      - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/q-kvartira-ijaraga/
+                - listitem [ref=e1820]:
+                  - paragraph [ref=e1821]:
+                    - link "аренда квартира ташкент" [ref=e1822] [cursor=pointer]:
+                      - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/q-аренда-квартира-ташкент/
+                - listitem [ref=e1823]:
+                  - paragraph [ref=e1824]:
+                    - link "chilonzor kvartira" [ref=e1825] [cursor=pointer]:
+                      - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/q-chilonzor-kvartira/
+          - button "Категория" [ref=e1827] [cursor=pointer]:
+            - generic [ref=e1828]:
+              - generic [ref=e1829]: Категория
+              - img [ref=e1831]
+          - button "Узбекистан" [ref=e1834] [cursor=pointer]:
+            - generic [ref=e1835]:
+              - generic [ref=e1836]: Узбекистан
+              - img [ref=e1838]
+          - paragraph [ref=e1842]: "Квартиры в аренду на долгий срок: снять или сдать квартиру легко и быстро в сервисе OLX.uz. Лучший выбор квартир для долгосрочной аренды в Узбекистане."
+  - generic [ref=e1844]:
+    - generic [ref=e1845]:
+      - list [ref=e1846]:
+        - listitem [ref=e1847]:
+          - link "Мобильные приложения" [ref=e1848] [cursor=pointer]:
+            - /url: https://www.olx.uz/mobileapps
+        - listitem [ref=e1849]:
+          - link "Помощь и Обратная связь" [ref=e1850] [cursor=pointer]:
+            - /url: https://help.olx.uz/
+        - listitem [ref=e1851]:
+          - link "Платные услуги" [ref=e1852] [cursor=pointer]:
+            - /url: https://www.olx.uz/landingbundles/
+        - listitem [ref=e1853]:
+          - link "Бизнес на OLX" [ref=e1854] [cursor=pointer]:
+            - /url: https://business.olx.uz
+        - listitem [ref=e1855]:
+          - link "Условия использования" [ref=e1856] [cursor=pointer]:
+            - /url: https://help.olx.uz/olxuzhelp/s/article/правила-сервиса-olxuz-V14
+        - listitem [ref=e1857]:
+          - link "Политика конфиденциальности" [ref=e1858] [cursor=pointer]:
+            - /url: https://help.olx.uz/olxuzhelp/s/article/kA009000001vVcUCAU
+      - list [ref=e1859]:
+        - listitem [ref=e1860]:
+          - link "Правила безопасности" [ref=e1861] [cursor=pointer]:
+            - /url: https://help.olx.uz/olxuzhelp/s/topic/0TO09000000kioCGAQ
+        - listitem [ref=e1862]:
+          - link "Карта сайта" [ref=e1863] [cursor=pointer]:
+            - /url: /sitemap/
+        - listitem [ref=e1864]:
+          - link "Карта регионов" [ref=e1865] [cursor=pointer]:
+            - /url: /sitemap/regions/
+        - listitem [ref=e1866]:
+          - link "Карта бизнес-страницы" [ref=e1867] [cursor=pointer]:
+            - /url: /sitemap/shops/
+        - listitem [ref=e1868]:
+          - link "Популярные запросы" [ref=e1869] [cursor=pointer]:
+            - /url: /nedvizhimost/popular/
+        - listitem [ref=e1870]:
+          - link "Работа в OLX" [ref=e1871] [cursor=pointer]:
+            - /url: https://www.olxgroup.com/careers
+        - listitem [ref=e1872]:
+          - link "Как продавать и покупать?" [ref=e1873] [cursor=pointer]:
+            - /url: https://www.olx.uz/howitworks
+        - listitem [ref=e1874]:
+          - link "Контакт" [ref=e1875] [cursor=pointer]:
+            - /url: https://www.olx.uz/contact/
+      - generic [ref=e1876]:
+        - list [ref=e1877]:
+          - listitem [ref=e1878]:
+            - link "Google Play" [ref=e1879] [cursor=pointer]:
+              - /url: https://play.google.com/store/apps/details?id=com.torg.torg&hl=ru&referrer=utm_source%3Dolx.uz%26utm_medium%3Dcpc%26utm_campaign%3Dandroid-app-footer
+              - img "Google Play" [ref=e1880]
+          - listitem [ref=e1881]:
+            - link "App Store" [ref=e1882] [cursor=pointer]:
+              - /url: https://itunes.apple.com/uz/app/torg.uz/id665094472?mt=8&ign-mpt=uo%3D4
+              - img "App Store" [ref=e1883]
+        - generic [ref=e1884]: Бесплатное приложение для твоего телефона
+    - generic [ref=e1886]:
+      - link "OLX.bg" [ref=e1887] [cursor=pointer]:
+        - /url: https://olx.bg
+        - img [ref=e1889]
+        - text: OLX.bg
+      - link "OLX.pl" [ref=e1894] [cursor=pointer]:
+        - /url: https://olx.pl
+        - img [ref=e1896]
+        - text: OLX.pl
+      - link "OLX.ro" [ref=e1901] [cursor=pointer]:
+        - /url: https://olx.ro
+        - img [ref=e1903]
+        - text: OLX.ro
+      - link "OLX.ua" [ref=e1908] [cursor=pointer]:
+        - /url: https://olx.ua
+        - img [ref=e1910]
+        - text: OLX.ua
+      - link "OLX.pt" [ref=e1914] [cursor=pointer]:
+        - /url: https://olx.pt
+        - img [ref=e1916]
+        - text: OLX.pt
+  - generic [ref=e1923]:
+    - img "Cookie Layer" [ref=e1925]
+    - paragraph [ref=e1927]:
+      - text: Этот сайт использует cookies. Вы можете изменить настройки cookies в своeм браузере.
+      - link "Узнать больше" [ref=e1928] [cursor=pointer]:
+        - /url: https://help.olx.uz/olxuzhelp/s/article/политика-использования-cookies-V13
+    - button "Закрыть" [ref=e1930] [cursor=pointer]:
+      - generic [ref=e1931]: Закрыть

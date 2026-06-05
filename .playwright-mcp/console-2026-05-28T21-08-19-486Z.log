@@ -1,0 +1,38 @@
+[     489ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'ambient-light-sensor'. @ :0
+[     489ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'battery'. @ :0
+[     489ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'document-domain'. @ :0
+[     489ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'execution-while-not-rendered'. @ :0
+[     489ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'execution-while-out-of-viewport'. @ :0
+[     489ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'navigation-override'. @ :0
+[     489ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'web-share'. @ :0
+[     511ms] [WARNING] A preload for 'https://cdn.slots.baxter.olx.org/olxuz/rweb/release/init.min.js' is found, but is not used because the request credentials mode does not match. Consider taking a look at crossorigin attribute. @ https://www.olx.uz/d/obyavlenie/zhk-nest-one-sdaetsya-novaya-3-h-komnatnaya-kvartira-v-elit-komplekse-ID42Ky3.html:0
+[     646ms] [WARNING] Unsatisfied version ^3.1.3 from @olxeuweb/core of shared singleton module @olx/react-laquesis (required ^3.1.3) @ https://www.olx.uz/app/static/js/main.162a13555.js:0
+[     656ms] [WARNING] Unsatisfied version 0.6.5 from @olxeuweb/core of shared singleton module @olxpwa-lib/categories (required ^workspace:*) @ https://www.olx.uz/app/static/js/main.162a13555.js:0
+[     658ms] [WARNING] Unsatisfied version 0.1.2 from @olxeuweb/core of shared singleton module @olxpwa-lib/i18n/client (required ^workspace:*) @ https://www.olx.uz/app/static/js/main.162a13555.js:0
+[     660ms] [WARNING] Unsatisfied version 0.1.2 from @olxeuweb/core of shared singleton module @olxpwa-lib/i18n/utils (required ^workspace:*) @ https://www.olx.uz/app/static/js/main.162a13555.js:0
+[     662ms] [WARNING] Unsatisfied version 0.1.2 from @olxeuweb/core of shared singleton module @olxpwa-lib/i18n/types (required ^workspace:*) @ https://www.olx.uz/app/static/js/main.162a13555.js:0
+[     876ms] [LOG] Sentry set tag siteCode: olxuz @ https://www.olx.uz/app/static/js/58539.a059e2246.chunk.js:1
+[    1236ms] [WARNING] [GPT] PubAdsService.collapseEmptyDivs is deprecated, use googletag.setConfig({collapseDiv: ...}) instead.
+https://goo.gle/gpt-message#170 @ https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202605220101/pubads_impl.js?cb=31098797:18
+[    1542ms] [WARNING] [GPT] Slot.setTargeting is deprecated, use Slot.setConfig({targeting: ...}) instead.
+https://goo.gle/gpt-message#171 @ https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202605220101/pubads_impl.js?cb=31098797:18
+[    1582ms] [WARNING] VIDEOJS: WARN: videojs.mergeOptions is deprecated and will be removed in 9.0; please use videojs.obj.merge instead. @ https://cdn.slots.baxter.olx.org/_assets/videojsima/2.3.0.1/videojsima-with-deps.min.js:11
+[    3382ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[    3388ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[    3403ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[    4679ms] [WARNING] google_DisableInitialLoad is deprecated and will be removed. Please use googletag.pubads().isInitialLoadDisabled() instead to check if initial load has been disabled. @ https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202605220101/pubads_impl.js?cb=31098797:18
+[   41953ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://img-resizer.prd.01.eu-west-1.eu.olx.org/img-eu-olxuz-production/61922016_1_1366x210_rev019.jpg:0
+[   41953ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://img-resizer.prd.01.eu-west-1.eu.olx.org/img-eu-olxuz-production/56325950_1_261x203_rev007.jpg:0
+[   42398ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://maps.googleapis.com/maps/api/js?key=AIzaSyD1cn5bdfxh3QbiVO_N6EkgdIbNK44Tzm0&v=weekly&libraries=places&callback=initMap:0
+[   42399ms] [ERROR] injectScript error:  Event @ https://www.olx.uz/app/static/js/62982.844dbc795.chunk.js:0
+[   42403ms] [WARNING] 
+        There has been an Error with loading Google Maps API script, please check that you provided correct google API key (AIzaSyD1cn5bdfxh3QbiVO_N6EkgdIbNK44Tzm0) or Client ID (-)
+        Otherwise it is a Network issue.
+       @ https://www.olx.uz/app/static/js/62982.844dbc795.chunk.js:0
+[   42403ms] [ERROR] Event @ https://www.olx.uz/app/static/js/62982.844dbc795.chunk.js:0
+[   42403ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://exact-location-backend.prd.01.eu-west-1.eu.olx.org/api/v1/offers/59760935?representation=public:0
+[   42574ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://khonor.eu-sharedservices.olxcdn.com/api/olx/uz/help/help_urls:0
+[   42575ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://khonor.eu-sharedservices.olxcdn.com/api/olx/uz/categories/enabledCategories:0
+[   46065ms] [WARNING] The resource https://cdn.slots.baxter.olx.org/olxuz/rweb/release/init.min.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://www.olx.uz/d/obyavlenie/zhk-nest-one-sdaetsya-novaya-3-h-komnatnaya-kvartira-v-elit-komplekse-ID42Ky3.html:0
+[   50414ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://www.facebook.com/tr?id=976849096945110&ev=ViewContent&cd[content_category]=nedvizhimost&cd[cat_l2_name]=kvartiry&cd[cat_l3_name]=arenda-dolgosrochnaya&cd[value]=1400&cd[currency]=UYE&cd[content_ids]=59760935&cd[ad_featured]=%5Bbundle_premium%5D&cd[content_name]=%D0%96%D0%BA%20Nest%20One-%D0%A1%D0%B4%D0%B0%D0%B5%D1%82%D1%81%D1%8F%20%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%203-%D1%85%20%D0%BA%D0%BE%D0%BC%D0%BD%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B8%D1%80%D0%B0%20%D0%B2%20%D1%8D%D0%BB%D0%B8%D1%82%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81%D0%B5!&cd[sell_with_delivery]=false&cd[search_string]=:0
+[   50446ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://friction.olxgroup.com/challenge:0

@@ -1,0 +1,298 @@
+- generic [ref=e2]:
+  - generic [ref=e4]:
+    - link "Перейти к основному разделу" [ref=e7] [cursor=pointer]:
+      - /url: "#mainContent"
+    - link "Перейти к нижнему колонтитулу" [ref=e10] [cursor=pointer]:
+      - /url: "#footerContent"
+  - banner [ref=e11]:
+    - generic [ref=e12]:
+      - link [ref=e13] [cursor=pointer]:
+        - /url: /
+      - generic [ref=e18]:
+        - link "Чат" [ref=e19] [cursor=pointer]:
+          - /url: /myaccount/answers/
+          - img [ref=e22]
+          - generic [ref=e24]: Чат
+        - list [ref=e25]:
+          - listitem [ref=e26]:
+            - link "O'Z" [ref=e27] [cursor=pointer]:
+              - /url: /d/oz/obyavlenie/zhk-nest-one-sdaetsya-novaya-3-h-komnatnaya-kvartira-v-elit-komplekse-ID42Ky3.html
+          - listitem [ref=e28]: "|Рус"
+        - link "Выделенные" [ref=e30] [cursor=pointer]:
+          - /url: /favorites/search/
+          - img "Выделенные" [ref=e31]
+        - generic [ref=e33]:
+          - button "Уведомления" [ref=e34] [cursor=pointer]:
+            - generic [ref=e35]: Уведомления
+            - img [ref=e36]
+          - generic:
+            - generic:
+              - heading "Уведомления" [level=4]
+        - link "Ваш профиль" [ref=e39] [cursor=pointer]:
+          - /url: http://www.olx.uz/account/?ref[0][params][url]=http%3A%2F%2Fwww.olx.uz%2Fd%2Fobyavlenie%2Fzhk-nest-one-sdaetsya-novaya-3-h-komnatnaya-kvartira-v-elit-komplekse-ID42Ky3.html&ref[0][action]=redirector&ref[0][method]=index
+          - img [ref=e40]
+          - text: Ваш профиль
+        - link "Подать объявление" [ref=e43] [cursor=pointer]:
+          - /url: /adding
+          - generic [ref=e44]: Подать объявление
+  - generic [ref=e46]:
+    - generic [ref=e48]:
+      - text: Реклама
+      - iframe [ref=e49]:
+        - img [ref=f34e5]
+    - generic [ref=e50]:
+      - generic [ref=e57]:
+        - generic [ref=e61]:
+          - img [ref=e63]
+          - combobox "Что ищете?" [ref=e65]
+        - generic [ref=e71]:
+          - img [ref=e73]
+          - combobox "Вся страна" [ref=e76]
+        - button "Поиск" [ref=e78] [cursor=pointer]:
+          - generic [ref=e79]: Поиск
+          - img [ref=e81]
+      - generic [ref=e83]:
+        - generic: Реклама
+        - generic [ref=e84]:
+          - button "Назад" [ref=e85] [cursor=pointer]:
+            - img [ref=e87]
+            - generic [ref=e89]: Назад
+          - navigation [ref=e90]:
+            - list [ref=e91]:
+              - listitem [ref=e92]:
+                - link "Главная" [ref=e93] [cursor=pointer]:
+                  - /url: /
+              - listitem [ref=e94]:
+                - text: /
+                - link "Недвижимость" [ref=e95] [cursor=pointer]:
+                  - /url: /nedvizhimost/
+              - listitem [ref=e96]:
+                - text: /
+                - link "Квартиры" [ref=e97] [cursor=pointer]:
+                  - /url: /nedvizhimost/kvartiry/
+              - listitem [ref=e98]:
+                - text: /
+                - link "Аренда долгосрочная" [ref=e99] [cursor=pointer]:
+                  - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/
+              - listitem [ref=e100]:
+                - text: /
+                - link "Аренда долгосрочная - Ташкентская область" [ref=e101] [cursor=pointer]:
+                  - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/toshkent-oblast/
+              - listitem [ref=e102]:
+                - text: /
+                - link "Аренда долгосрочная - Ташкент" [ref=e103] [cursor=pointer]:
+                  - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/tashkent/
+              - listitem [ref=e104]:
+                - text: /
+                - link "Аренда долгосрочная - Шайхантахурский район" [ref=e105] [cursor=pointer]:
+                  - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/tashkent/?search%5Bdistrict_id%5D=24
+        - link [ref=e107] [cursor=pointer]:
+          - /url: https://001002003.olx.uz/home/
+          - img [ref=e108]
+      - generic [ref=e109]:
+        - generic [ref=e110]:
+          - generic [ref=e111]:
+            - generic [ref=e112]:
+              - generic [ref=e113]:
+                - img "Жк Nest One-Сдается новая 3-х комнатная квартира в элит комплексе!" [ref=e116] [cursor=pointer]
+                - img "Жк Nest One-Сдается новая 3-х комнатная квартира в элит комплексе!" [ref=e119] [cursor=pointer]
+                - img "Жк Nest One-Сдается новая 3-х комнатная квартира в элит комплексе!" [ref=e122] [cursor=pointer]
+                - img "Жк Nest One-Сдается новая 3-х комнатная квартира в элит комплексе!" [ref=e125] [cursor=pointer]
+                - img "Жк Nest One-Сдается новая 3-х комнатная квартира в элит комплексе!" [ref=e131] [cursor=pointer]
+                - img "Жк Nest One-Сдается новая 3-х комнатная квартира в элит комплексе!" [ref=e137] [cursor=pointer]
+                - img "Жк Nest One-Сдается новая 3-х комнатная квартира в элит комплексе!" [ref=e143] [cursor=pointer]
+                - img "Жк Nest One-Сдается новая 3-х комнатная квартира в элит комплексе!" [ref=e149] [cursor=pointer]
+                - img "Жк Nest One-Сдается новая 3-х комнатная квартира в элит комплексе!" [ref=e155] [cursor=pointer]
+                - img "Жк Nest One-Сдается новая 3-х комнатная квартира в элит комплексе!" [ref=e161] [cursor=pointer]
+              - button "previous" [disabled] [ref=e165] [cursor=pointer]:
+                - img [ref=e166]
+              - button "next" [ref=e168] [cursor=pointer]:
+                - img [ref=e169]
+            - button "gallery open" [ref=e171] [cursor=pointer]:
+              - img "Gallery open" [ref=e172]
+          - generic [ref=e174]:
+            - generic [ref=e175]:
+              - generic [ref=e176]: Опубликовано 27 мая 2026 г.
+              - button "Подписаться" [ref=e178]:
+                - img [ref=e179] [cursor=pointer]
+            - heading "Жк Nest One-Сдается новая 3-х комнатная квартира в элит комплексе!" [level=4] [ref=e182]
+            - heading "1 400 у.е." [level=3] [ref=e186]
+            - generic: Реклама
+            - generic [ref=e187]:
+              - generic [ref=e188]:
+                - button "Сообщение" [ref=e189] [cursor=pointer]:
+                  - generic [ref=e190]: Сообщение
+                - button "Показать телефон" [ref=e191] [cursor=pointer]:
+                  - generic [ref=e192]: Показать телефон
+              - alert [ref=e402]: Что-то здесь не так...
+          - generic [ref=e193]:
+            - generic [ref=e194]:
+              - link "Рекламировать" [ref=e195] [cursor=pointer]:
+                - /url: /purchase/promote/variant/?ad-id=59760935&bs=adpage_promote
+                - img [ref=e197]
+                - generic [ref=e199]: Рекламировать
+              - link "Поднять" [ref=e200] [cursor=pointer]:
+                - /url: /purchase/refresh/provider/?ad-id=59760935&product-id=pushup&bs=adpage_pushup
+                - img [ref=e202]
+                - generic [ref=e204]: Поднять
+            - generic [ref=e205]:
+              - paragraph [ref=e206]: Бизнес
+              - paragraph [ref=e207]: "Количество комнат: 3"
+              - paragraph [ref=e208]: "Общая площадь: 108"
+              - paragraph [ref=e209]: "Этаж: 7"
+              - paragraph [ref=e210]: "Этажность дома: 51"
+              - paragraph [ref=e211]: "Тип строения: Кирпичный"
+              - paragraph [ref=e212]: "Санузел: 2 санузла и более"
+              - paragraph [ref=e213]: "Меблирована: Да"
+              - paragraph [ref=e214]: "Ремонт: Авторский проект"
+              - paragraph [ref=e215]: "Комиссионные: Да"
+            - generic: Реклама
+            - generic [ref=e216]:
+              - heading "Описание" [level=3] [ref=e217]
+              - generic [ref=e218]:
+                - text: Шайхантахурский район
+                - text: Ташкент Сити
+                - text: Жк Nest One
+                - text: 3/7/51
+                - text: 105м2
+                - text: Подземный паркинг
+                - text: Авторский проект, новая квартира!
+                - text: Все условия имеются чтобы заехать и жить
+                - text: Развитая инфраструктура, все пошаговой доступности!
+                - text: Все остальные подробности можете узнать по телефону!
+                - text: "Телефон для связи:"
+                - text: +998 97 729 08 58
+                - text: Имеется огромная база для подбора квартир по вашему вкусу!
+            - generic [ref=e220]:
+              - generic [ref=e221]: "ID: 59760935"
+              - button "Пожаловаться" [ref=e223] [cursor=pointer]:
+                - img [ref=e403]
+                - generic [ref=e227]: Пожаловаться
+          - generic: Реклама
+        - generic [ref=e228]:
+          - link "I Home Group" [ref=e229] [cursor=pointer]:
+            - /url: https://001002003.olx.uz/home/
+            - img "I Home Group" [ref=e405]
+          - generic [ref=e230]:
+            - paragraph [ref=e232]: Пользователь
+            - link "User avatar placeholder I Home Group на OLX с март 2021 г. Онлайн 26 мая 2026 г." [ref=e236] [cursor=pointer]:
+              - /url: https://001002003.olx.uz/home/
+              - generic [ref=e237]:
+                - img "User avatar placeholder" [ref=e241]
+                - generic [ref=e252]:
+                  - heading "I Home Group" [level=4] [ref=e253]
+                  - paragraph [ref=e254]: на OLX с март 2021 г.
+                  - paragraph [ref=e256]:
+                    - generic [ref=e257]: Онлайн 26 мая 2026 г.
+            - link "Все объявления автора" [ref=e259] [cursor=pointer]:
+              - /url: https://001002003.olx.uz/home/
+              - paragraph [ref=e260]: Все объявления автора
+              - img [ref=e261]
+          - generic [ref=e263]:
+            - paragraph [ref=e264]: Местоположение
+            - generic [ref=e265]:
+              - generic [ref=e268]:
+                - img "Location" [ref=e269]
+                - generic [ref=e270]:
+                  - paragraph [ref=e271]: Ташкент, Шайхантахурский район
+                  - paragraph [ref=e272]: Ташкентская область
+              - button "Посмотреть расположение на карте" [ref=e274] [cursor=pointer]:
+                - generic [ref=e275]: Посмотреть расположение на карте
+          - generic [ref=e278]:
+            - paragraph [ref=e279]: Об авторе
+            - generic [ref=e285]: Приветствую Вас в нашем агентстве недвижимости « I Home Group » Качественные сделки? Это про нас! С большой радостью поможем Вам продать, и сдать все ваши объекты.. Доверьтесь профессионалам
+          - generic: Реклама                
+          - generic [ref=e289]: Реклама
+      - generic [ref=e290]:
+        - list [ref=e294]:
+          - listitem [ref=e295]
+          - listitem [ref=e297]
+          - listitem [ref=e299]
+          - listitem [ref=e301]
+          - listitem [ref=e303]
+        - list [ref=e308]:
+          - listitem [ref=e309]
+          - listitem [ref=e311]
+          - listitem [ref=e313]
+          - listitem [ref=e315]
+          - listitem [ref=e317]
+        - generic:
+          - generic: Реклама
+  - generic [ref=e320]:
+    - generic [ref=e321]:
+      - list [ref=e322]:
+        - listitem [ref=e323]:
+          - link "Мобильные приложения" [ref=e324] [cursor=pointer]:
+            - /url: https://www.olx.uz/mobileapps
+        - listitem [ref=e325]:
+          - link "Помощь и Обратная связь" [ref=e326] [cursor=pointer]:
+            - /url: https://help.olx.uz/
+        - listitem [ref=e327]:
+          - link "Платные услуги" [ref=e328] [cursor=pointer]:
+            - /url: https://www.olx.uz/landingbundles/
+        - listitem [ref=e329]:
+          - link "Бизнес на OLX" [ref=e330] [cursor=pointer]:
+            - /url: https://business.olx.uz
+        - listitem [ref=e331]:
+          - link "Условия использования" [ref=e332] [cursor=pointer]:
+            - /url: https://help.olx.uz/olxuzhelp/s/article/правила-сервиса-olxuz-V14
+        - listitem [ref=e333]:
+          - link "Политика конфиденциальности" [ref=e334] [cursor=pointer]:
+            - /url: https://help.olx.uz/olxuzhelp/s/article/kA009000001vVcUCAU
+      - list [ref=e335]:
+        - listitem [ref=e336]:
+          - link "Правила безопасности" [ref=e337] [cursor=pointer]:
+            - /url: https://help.olx.uz/olxuzhelp/s/topic/0TO09000000kioCGAQ
+        - listitem [ref=e338]:
+          - link "Карта сайта" [ref=e339] [cursor=pointer]:
+            - /url: /sitemap/
+        - listitem [ref=e340]:
+          - link "Карта регионов" [ref=e341] [cursor=pointer]:
+            - /url: /sitemap/regions/
+        - listitem [ref=e342]:
+          - link "Карта бизнес-страницы" [ref=e343] [cursor=pointer]:
+            - /url: /sitemap/shops/
+        - listitem [ref=e344]:
+          - link "Популярные запросы" [ref=e345] [cursor=pointer]:
+            - /url: /popular/
+        - listitem [ref=e346]:
+          - link "Работа в OLX" [ref=e347] [cursor=pointer]:
+            - /url: https://www.olxgroup.com/careers
+        - listitem [ref=e348]:
+          - link "Как продавать и покупать?" [ref=e349] [cursor=pointer]:
+            - /url: https://www.olx.uz/howitworks
+        - listitem [ref=e350]:
+          - link "Контакт" [ref=e351] [cursor=pointer]:
+            - /url: https://www.olx.uz/contact/
+      - generic [ref=e352]:
+        - list [ref=e353]:
+          - listitem [ref=e354]:
+            - link "Google Play" [ref=e355] [cursor=pointer]:
+              - /url: https://play.google.com/store/apps/details?id=com.torg.torg&hl=ru&referrer=utm_source%3Dolx.uz%26utm_medium%3Dcpc%26utm_campaign%3Dandroid-app-footer
+              - img "Google Play" [ref=e356]
+          - listitem [ref=e357]:
+            - link "App Store" [ref=e358] [cursor=pointer]:
+              - /url: https://itunes.apple.com/uz/app/torg.uz/id665094472?mt=8&ign-mpt=uo%3D4
+              - img "App Store" [ref=e359]
+        - generic [ref=e360]: Бесплатное приложение для твоего телефона
+    - generic [ref=e362]:
+      - link "OLX.bg" [ref=e363] [cursor=pointer]:
+        - /url: https://olx.bg
+        - img [ref=e365]
+        - text: OLX.bg
+      - link "OLX.pl" [ref=e370] [cursor=pointer]:
+        - /url: https://olx.pl
+        - img [ref=e372]
+        - text: OLX.pl
+      - link "OLX.ro" [ref=e377] [cursor=pointer]:
+        - /url: https://olx.ro
+        - img [ref=e379]
+        - text: OLX.ro
+      - link "OLX.ua" [ref=e384] [cursor=pointer]:
+        - /url: https://olx.ua
+        - img [ref=e386]
+        - text: OLX.ua
+      - link "OLX.pt" [ref=e390] [cursor=pointer]:
+        - /url: https://olx.pt
+        - img [ref=e392]
+        - text: OLX.pt

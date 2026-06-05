@@ -1,0 +1,292 @@
+- generic [ref=e2]:
+  - generic [ref=e4]:
+    - link "Перейти к основному разделу" [ref=e7] [cursor=pointer]:
+      - /url: "#mainContent"
+    - link "Перейти к нижнему колонтитулу" [ref=e10] [cursor=pointer]:
+      - /url: "#footerContent"
+  - banner [ref=e11]:
+    - generic [ref=e12]:
+      - link [ref=e13] [cursor=pointer]:
+        - /url: /
+      - generic [ref=e18]:
+        - link "Чат" [ref=e19] [cursor=pointer]:
+          - /url: /myaccount/answers/
+          - img [ref=e22]
+          - generic [ref=e24]: Чат
+        - list [ref=e25]:
+          - listitem [ref=e26]:
+            - link "O'Z" [ref=e27] [cursor=pointer]:
+              - /url: /d/oz/obyavlenie/kvartira-ijaraga-oilaga-ID4nQqT.html
+          - listitem [ref=e28]: "|Рус"
+        - link "Выделенные" [ref=e30] [cursor=pointer]:
+          - /url: /favorites/search/
+          - img "Выделенные" [ref=e31]
+        - generic [ref=e33]:
+          - button "Уведомления" [ref=e34] [cursor=pointer]:
+            - generic [ref=e35]: Уведомления
+            - img [ref=e36]
+          - generic:
+            - generic:
+              - heading "Уведомления" [level=4]
+        - link "Ваш профиль" [ref=e39] [cursor=pointer]:
+          - /url: http://www.olx.uz/account/?ref[0][params][url]=http%3A%2F%2Fwww.olx.uz%2Fd%2Fobyavlenie%2Fkvartira-ijaraga-oilaga-ID4nQqT.html&ref[0][action]=redirector&ref[0][method]=index
+          - img [ref=e40]
+          - text: Ваш профиль
+        - link "Подать объявление" [ref=e43] [cursor=pointer]:
+          - /url: /adding
+          - generic [ref=e44]: Подать объявление
+  - generic [ref=e46]:
+    - generic [ref=e48]:
+      - text: Реклама
+      - iframe [ref=e49]:
+        - img [ref=f11e5]
+    - generic [ref=e50]:
+      - generic [ref=e57]:
+        - generic [ref=e61]:
+          - img [ref=e63]
+          - combobox "Что ищете?" [ref=e65]
+        - generic [ref=e71]:
+          - img [ref=e73]
+          - combobox "Вся страна" [ref=e76]
+        - button "Поиск" [ref=e78] [cursor=pointer]:
+          - generic [ref=e79]: Поиск
+          - img [ref=e81]
+      - generic [ref=e83]:
+        - generic: Реклама
+        - generic [ref=e84]:
+          - button "Назад" [ref=e85] [cursor=pointer]:
+            - img [ref=e87]
+            - generic [ref=e89]: Назад
+          - navigation [ref=e90]:
+            - list [ref=e91]:
+              - listitem [ref=e92]:
+                - link "Главная" [ref=e93] [cursor=pointer]:
+                  - /url: /
+              - listitem [ref=e94]:
+                - text: /
+                - link "Недвижимость" [ref=e95] [cursor=pointer]:
+                  - /url: /nedvizhimost/
+              - listitem [ref=e96]:
+                - text: /
+                - link "Квартиры" [ref=e97] [cursor=pointer]:
+                  - /url: /nedvizhimost/kvartiry/
+              - listitem [ref=e98]:
+                - text: /
+                - link "Аренда долгосрочная" [ref=e99] [cursor=pointer]:
+                  - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/
+              - listitem [ref=e100]:
+                - text: /
+                - link "Аренда долгосрочная - Бухарская область" [ref=e101] [cursor=pointer]:
+                  - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/buharskaya-oblast/
+              - listitem [ref=e102]:
+                - text: /
+                - link "Аренда долгосрочная - Бухара" [ref=e103] [cursor=pointer]:
+                  - /url: /nedvizhimost/kvartiry/arenda-dolgosrochnaya/buhara/
+      - generic [ref=e104]:
+        - generic [ref=e105]:
+          - generic [ref=e106]:
+            - generic [ref=e107]:
+              - generic [ref=e108]:
+                - img "Kvartira ijaraga oilaga" [ref=e111] [cursor=pointer]
+                - img "Kvartira ijaraga oilaga" [ref=e114] [cursor=pointer]
+                - img "Kvartira ijaraga oilaga" [ref=e120] [cursor=pointer]
+                - img "Kvartira ijaraga oilaga" [ref=e126] [cursor=pointer]
+                - img "Kvartira ijaraga oilaga" [ref=e132] [cursor=pointer]
+                - img "Kvartira ijaraga oilaga" [ref=e138] [cursor=pointer]
+                - img "Kvartira ijaraga oilaga" [ref=e144] [cursor=pointer]
+                - img "Kvartira ijaraga oilaga" [ref=e150] [cursor=pointer]
+              - button "previous" [disabled] [ref=e154] [cursor=pointer]:
+                - img [ref=e155]
+              - button "next" [ref=e157] [cursor=pointer]:
+                - img [ref=e158]
+            - button "gallery open" [ref=e160] [cursor=pointer]:
+              - img "Gallery open" [ref=e161]
+          - generic [ref=e163]:
+            - generic [ref=e164]:
+              - generic [ref=e165]: Опубликовано сегодня в 01:51
+              - button "Подписаться" [ref=e167]:
+                - img [ref=e168] [cursor=pointer]
+            - heading "Kvartira ijaraga oilaga" [level=4] [ref=e171]
+            - heading "2 800 000 сум" [level=3] [ref=e175]
+            - generic: Реклама
+            - generic [ref=e177]:
+              - button "Сообщение" [ref=e178] [cursor=pointer]:
+                - generic [ref=e179]: Сообщение
+              - button "Показать телефон" [ref=e180] [cursor=pointer]:
+                - generic [ref=e181]: Показать телефон
+          - generic [ref=e182]:
+            - generic [ref=e183]:
+              - link "Рекламировать" [ref=e184] [cursor=pointer]:
+                - /url: /purchase/promote/variant/?ad-id=64788443&bs=adpage_promote
+                - img [ref=e186]
+                - generic [ref=e188]: Рекламировать
+              - link "Поднять" [ref=e189] [cursor=pointer]:
+                - /url: /purchase/refresh/provider/?ad-id=64788443&product-id=pushup&bs=adpage_pushup
+                - img [ref=e191]
+                - generic [ref=e193]: Поднять
+            - generic [ref=e194]:
+              - paragraph [ref=e195]: Частное лицо
+              - paragraph [ref=e196]: "Количество комнат: 2"
+              - paragraph [ref=e197]: "Жилая площадь: 45 м²"
+              - paragraph [ref=e198]: "Площадь кухни: 12 м²"
+              - paragraph [ref=e199]: "Общая площадь: 65"
+              - paragraph [ref=e200]: "Этаж: 3"
+              - paragraph [ref=e201]: "Этажность дома: 5"
+              - paragraph [ref=e202]: "Тип строения: Кирпичный"
+              - paragraph [ref=e203]: "Планировка: Раздельная"
+              - paragraph [ref=e204]: "Год постройки: 1990 - 2000"
+              - paragraph [ref=e205]: "Санузел: Раздельный"
+              - paragraph [ref=e206]: "Меблирована: Да"
+              - paragraph [ref=e207]: "Высота потолков: 3"
+              - paragraph [ref=e208]: "В квартире есть: Интернет, Холодильник, Кондиционер, Кухня, Балкон"
+              - paragraph [ref=e209]: "Рядом есть: Больница, поликлиника, Детская площадка, Детский сад, Развлекательные заведения, Рестораны, кафе, Супермаркет, магазины"
+              - paragraph [ref=e210]: "Ремонт: Евроремонт"
+              - paragraph [ref=e211]: "Комиссионные: Нет"
+            - generic: Реклама
+            - generic [ref=e212]:
+              - heading "Описание" [level=3] [ref=e213]
+              - generic [ref=e214]: "2 xonali kvartira faqat oilaga beriladi. Remonti toza. Kvartirada bor: konditsioner, muzlatgich, gilam, shkaf, garderob, stol, stul. Manzil Buxoro shahar, Pridastgir 3/3 Gullever barni orqali tomoni. Kommunal to'lovlari alohida."
+            - generic [ref=e216]:
+              - generic [ref=e217]: "ID: 64788443"
+              - button "Пожаловаться" [ref=e219] [cursor=pointer]:
+                - img [ref=e221]
+                - generic [ref=e223]: Пожаловаться
+          - generic: Реклама
+        - generic [ref=e224]:
+          - generic [ref=e225]:
+            - paragraph [ref=e227]: Пользователь
+            - link "User avatar placeholder javohirsattorov1129 на OLX с январь 2025 г. Онлайн 26 мая 2026 г." [ref=e231] [cursor=pointer]:
+              - /url: /list/user/zFTmI/
+              - generic [ref=e232]:
+                - img "User avatar placeholder" [ref=e236]
+                - generic [ref=e247]:
+                  - heading "javohirsattorov1129" [level=4] [ref=e248]
+                  - paragraph [ref=e249]: на OLX с январь 2025 г.
+                  - paragraph [ref=e251]:
+                    - generic [ref=e252]: Онлайн 26 мая 2026 г.
+            - link "Все объявления автора" [ref=e254] [cursor=pointer]:
+              - /url: /list/user/zFTmI/
+              - paragraph [ref=e255]: Все объявления автора
+              - img [ref=e256]
+          - generic [ref=e258]:
+            - paragraph [ref=e259]: Местоположение
+            - generic [ref=e260]:
+              - generic [ref=e261]:
+                - generic [ref=e263]:
+                  - img "Location" [ref=e264]
+                  - generic [ref=e265]:
+                    - paragraph [ref=e266]: Бухара
+                    - paragraph [ref=e267]: Бухарская область
+                - generic [ref=e270] [cursor=pointer]:
+                  - generic:
+                    - button "Keyboard shortcuts"
+                  - region "Map" [ref=e271]
+                  - generic [ref=e272]:
+                    - iframe [ref=e289]:
+                      
+                    - link "Open this area in Google Maps (opens a new window)" [ref=e291]:
+                      - /url: https://maps.google.com/maps?ll=39.766281,64.431978&z=13&t=m&hl=en-US&gl=US&mapclient=apiv3
+                      - img "Google" [ref=e293]
+                    - generic [ref=e294]:
+                      - button "Keyboard shortcuts" [ref=e300]
+                      - button "Map Data" [ref=e306]
+                      - link "Terms (opens in new tab)" [ref=e311]:
+                        - /url: https://www.google.com/intl/en-US_US/help/terms_maps.html
+                        - text: Terms
+              - button "Посмотреть расположение на карте" [ref=e313] [cursor=pointer]:
+                - generic [ref=e314]: Посмотреть расположение на карте
+          - generic: Реклама                
+          - generic [ref=e318]: Реклама
+      - generic [ref=e319]:
+        - list [ref=e323]:
+          - listitem [ref=e324]
+          - listitem [ref=e326]
+          - listitem [ref=e328]
+          - listitem [ref=e330]
+          - listitem [ref=e332]
+        - list [ref=e337]:
+          - listitem [ref=e338]
+          - listitem [ref=e340]
+          - listitem [ref=e342]
+          - listitem [ref=e344]
+          - listitem [ref=e346]
+        - generic:
+          - generic: Реклама
+  - generic [ref=e349]:
+    - generic [ref=e350]:
+      - list [ref=e351]:
+        - listitem [ref=e352]:
+          - link "Мобильные приложения" [ref=e353] [cursor=pointer]:
+            - /url: https://www.olx.uz/mobileapps
+        - listitem [ref=e354]:
+          - link "Помощь и Обратная связь" [ref=e355] [cursor=pointer]:
+            - /url: https://help.olx.uz/
+        - listitem [ref=e356]:
+          - link "Платные услуги" [ref=e357] [cursor=pointer]:
+            - /url: https://www.olx.uz/landingbundles/
+        - listitem [ref=e358]:
+          - link "Бизнес на OLX" [ref=e359] [cursor=pointer]:
+            - /url: https://business.olx.uz
+        - listitem [ref=e360]:
+          - link "Условия использования" [ref=e361] [cursor=pointer]:
+            - /url: https://help.olx.uz/olxuzhelp/s/article/правила-сервиса-olxuz-V14
+        - listitem [ref=e362]:
+          - link "Политика конфиденциальности" [ref=e363] [cursor=pointer]:
+            - /url: https://help.olx.uz/olxuzhelp/s/article/kA009000001vVcUCAU
+      - list [ref=e364]:
+        - listitem [ref=e365]:
+          - link "Правила безопасности" [ref=e366] [cursor=pointer]:
+            - /url: https://help.olx.uz/olxuzhelp/s/topic/0TO09000000kioCGAQ
+        - listitem [ref=e367]:
+          - link "Карта сайта" [ref=e368] [cursor=pointer]:
+            - /url: /sitemap/
+        - listitem [ref=e369]:
+          - link "Карта регионов" [ref=e370] [cursor=pointer]:
+            - /url: /sitemap/regions/
+        - listitem [ref=e371]:
+          - link "Карта бизнес-страницы" [ref=e372] [cursor=pointer]:
+            - /url: /sitemap/shops/
+        - listitem [ref=e373]:
+          - link "Популярные запросы" [ref=e374] [cursor=pointer]:
+            - /url: /popular/
+        - listitem [ref=e375]:
+          - link "Работа в OLX" [ref=e376] [cursor=pointer]:
+            - /url: https://www.olxgroup.com/careers
+        - listitem [ref=e377]:
+          - link "Как продавать и покупать?" [ref=e378] [cursor=pointer]:
+            - /url: https://www.olx.uz/howitworks
+        - listitem [ref=e379]:
+          - link "Контакт" [ref=e380] [cursor=pointer]:
+            - /url: https://www.olx.uz/contact/
+      - generic [ref=e381]:
+        - list [ref=e382]:
+          - listitem [ref=e383]:
+            - link "Google Play" [ref=e384] [cursor=pointer]:
+              - /url: https://play.google.com/store/apps/details?id=com.torg.torg&hl=ru&referrer=utm_source%3Dolx.uz%26utm_medium%3Dcpc%26utm_campaign%3Dandroid-app-footer
+              - img "Google Play" [ref=e385]
+          - listitem [ref=e386]:
+            - link "App Store" [ref=e387] [cursor=pointer]:
+              - /url: https://itunes.apple.com/uz/app/torg.uz/id665094472?mt=8&ign-mpt=uo%3D4
+              - img "App Store" [ref=e388]
+        - generic [ref=e389]: Бесплатное приложение для твоего телефона
+    - generic [ref=e391]:
+      - link "OLX.bg" [ref=e392] [cursor=pointer]:
+        - /url: https://olx.bg
+        - img [ref=e394]
+        - text: OLX.bg
+      - link "OLX.pl" [ref=e399] [cursor=pointer]:
+        - /url: https://olx.pl
+        - img [ref=e401]
+        - text: OLX.pl
+      - link "OLX.ro" [ref=e406] [cursor=pointer]:
+        - /url: https://olx.ro
+        - img [ref=e408]
+        - text: OLX.ro
+      - link "OLX.ua" [ref=e413] [cursor=pointer]:
+        - /url: https://olx.ua
+        - img [ref=e415]
+        - text: OLX.ua
+      - link "OLX.pt" [ref=e419] [cursor=pointer]:
+        - /url: https://olx.pt
+        - img [ref=e421]
+        - text: OLX.pt

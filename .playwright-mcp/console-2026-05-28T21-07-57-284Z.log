@@ -1,0 +1,30 @@
+[    1069ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'ambient-light-sensor'. @ :0
+[    1069ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'battery'. @ :0
+[    1070ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'document-domain'. @ :0
+[    1070ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'execution-while-not-rendered'. @ :0
+[    1070ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'execution-while-out-of-viewport'. @ :0
+[    1070ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'navigation-override'. @ :0
+[    1070ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'web-share'. @ :0
+[    1100ms] [WARNING] A preload for 'https://cdn.slots.baxter.olx.org/olxuz/rweb/release/init.min.js' is found, but is not used because the request credentials mode does not match. Consider taking a look at crossorigin attribute. @ https://www.olx.uz/nedvizhimost/kvartiry/arenda-dolgosrochnaya/:0
+[    1411ms] [WARNING] Unsatisfied version ^3.1.3 from @olxeuweb/core of shared singleton module @olx/react-laquesis (required ^3.1.3) @ https://www.olx.uz/app/static/js/main.162a13555.js:0
+[    1416ms] [WARNING] Unsatisfied version 0.6.5 from @olxeuweb/core of shared singleton module @olxpwa-lib/categories (required ^workspace:*) @ https://www.olx.uz/app/static/js/main.162a13555.js:0
+[    1417ms] [WARNING] Unsatisfied version 0.1.2 from @olxeuweb/core of shared singleton module @olxpwa-lib/i18n/client (required ^workspace:*) @ https://www.olx.uz/app/static/js/main.162a13555.js:0
+[    1418ms] [WARNING] Unsatisfied version 0.1.2 from @olxeuweb/core of shared singleton module @olxpwa-lib/i18n/utils (required ^workspace:*) @ https://www.olx.uz/app/static/js/main.162a13555.js:0
+[    1419ms] [WARNING] Unsatisfied version 0.1.2 from @olxeuweb/core of shared singleton module @olxpwa-lib/i18n/types (required ^workspace:*) @ https://www.olx.uz/app/static/js/main.162a13555.js:0
+[    4394ms] [LOG] Sentry set tag siteCode: olxuz @ https://www.olx.uz/app/static/js/58539.a059e2246.chunk.js:1
+[    6153ms] [WARNING] [GPT] PubAdsService.collapseEmptyDivs is deprecated, use googletag.setConfig({collapseDiv: ...}) instead.
+https://goo.gle/gpt-message#170 @ https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202605220101/pubads_impl.js?cb=31098797:18
+[    6159ms] [WARNING] [GPT] Slot.setTargeting is deprecated, use Slot.setConfig({targeting: ...}) instead.
+https://goo.gle/gpt-message#171 @ https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202605220101/pubads_impl.js?cb=31098797:18
+[    6296ms] [WARNING] [GPT] Using deprecated googletag.encryptedSignalProviders. Please use googletag.secureSignalProviders instead.
+https://goo.gle/gpt-message#155 @ https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202605220101/pubads_impl.js?cb=31098797:18
+[    6685ms] [WARNING] [GPT] Using deprecated googletag.encryptedSignalProviders. Please use googletag.secureSignalProviders instead.
+https://goo.gle/gpt-message#155 @ https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202605220101/pubads_impl.js?cb=31098797:18
+[    7544ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[    7547ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[    7552ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[    7555ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[    8920ms] [WARNING] google_DisableInitialLoad is deprecated and will be removed. Please use googletag.pubads().isInitialLoadDisabled() instead to check if initial load has been disabled. @ https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202605220101/pubads_impl.js?cb=31098797:18
+[    9196ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ https://lb.eu-1-id5-sync.com/lb/v1:0
+[    9646ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ https://privacy-cs.mail.ru/static/sync-loader.js:0
+[   16591ms] [WARNING] The resource https://cdn.slots.baxter.olx.org/olxuz/rweb/release/init.min.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://www.olx.uz/nedvizhimost/kvartiry/arenda-dolgosrochnaya/:0

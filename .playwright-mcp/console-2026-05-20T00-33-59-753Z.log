@@ -1,0 +1,38 @@
+[     867ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'ambient-light-sensor'. @ :0
+[     867ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'battery'. @ :0
+[     867ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'document-domain'. @ :0
+[     867ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'execution-while-not-rendered'. @ :0
+[     867ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'execution-while-out-of-viewport'. @ :0
+[     867ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'navigation-override'. @ :0
+[     867ms] [WARNING] Error with Permissions-Policy header: Unrecognized feature: 'web-share'. @ :0
+[     888ms] [WARNING] A preload for 'https://cdn.slots.baxter.olx.org/olxuz/rweb/release/init.min.js' is found, but is not used because the request credentials mode does not match. Consider taking a look at crossorigin attribute. @ https://www.olx.uz/d/obyavlenie/arenda-svoey-1-kom-kv-ID3MoPE.html:0
+[    1107ms] [WARNING] Unsatisfied version ^3.1.3 from @olxeuweb/core of shared singleton module @olx/react-laquesis (required ^3.1.3) @ https://www.olx.uz/app/static/js/main.e4c45e14a.js:0
+[    1110ms] [WARNING] Unsatisfied version 0.6.5 from @olxeuweb/core of shared singleton module @olxpwa-lib/categories (required ^workspace:*) @ https://www.olx.uz/app/static/js/main.e4c45e14a.js:0
+[    1111ms] [WARNING] Unsatisfied version 0.1.2 from @olxeuweb/core of shared singleton module @olxpwa-lib/i18n/client (required ^workspace:*) @ https://www.olx.uz/app/static/js/main.e4c45e14a.js:0
+[    1112ms] [WARNING] Unsatisfied version 0.1.2 from @olxeuweb/core of shared singleton module @olxpwa-lib/i18n/utils (required ^workspace:*) @ https://www.olx.uz/app/static/js/main.e4c45e14a.js:0
+[    1113ms] [WARNING] Unsatisfied version 0.1.2 from @olxeuweb/core of shared singleton module @olxpwa-lib/i18n/types (required ^workspace:*) @ https://www.olx.uz/app/static/js/main.e4c45e14a.js:0
+[    2186ms] [LOG] Sentry set tag siteCode: olxuz @ https://www.olx.uz/app/static/js/58539.ee856447b.chunk.js:1
+[    2683ms] [WARNING] [GPT] PubAdsService.collapseEmptyDivs is deprecated, use googletag.setConfig({collapseDiv: ...}) instead.
+https://goo.gle/gpt-message#170 @ https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202605140101/pubads_impl.js?cb=31098602:18
+[    3162ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://exact-location-backend.prd.01.eu-west-1.eu.olx.org/api/v1/offers/55864210?representation=public:0
+[    4124ms] [WARNING] [GPT] Slot.setTargeting is deprecated, use Slot.setConfig({targeting: ...}) instead.
+https://goo.gle/gpt-message#171 @ https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202605140101/pubads_impl.js?cb=31098602:18
+[    4169ms] [WARNING] VIDEOJS: WARN: videojs.mergeOptions is deprecated and will be removed in 9.0; please use videojs.obj.merge instead. @ https://cdn.slots.baxter.olx.org/_assets/videojsima/2.3.0.1/videojsima-with-deps.min.js:11
+[    4763ms] [WARNING] Google Maps JavaScript API has been loaded directly without loading=async. This can result in suboptimal performance. For best-practice loading patterns please see https://goo.gle/js-api-loading @ https://maps.googleapis.com/maps/api/js?key=AIzaSyD1cn5bdfxh3QbiVO_N6EkgdIbNK44Tzm0&v=weekly&libraries=places&callback=initMap:1517
+[    4791ms] [WARNING] As of February 21st, 2024, google.maps.Marker is deprecated. Please use google.maps.marker.AdvancedMarkerElement instead. At this time, google.maps.Marker is not scheduled to be discontinued, but google.maps.marker.AdvancedMarkerElement is recommended over google.maps.Marker. While google.maps.Marker will continue to receive bug fixes for any major regressions, existing bugs in google.maps.Marker will not be addressed. At least 12 months notice will be given before support is discontinued. Please see https://developers.google.com/maps/deprecations for additional details and https://developers.google.com/maps/documentation/javascript/advanced-markers/migration for the migration guide. @ https://maps.googleapis.com/maps/api/js?key=AIzaSyD1cn5bdfxh3QbiVO_N6EkgdIbNK44Tzm0&v=weekly&libraries=places&callback=initMap:1618
+[    5182ms] [WARNING] [GPT] Using deprecated googletag.encryptedSignalProviders. Please use googletag.secureSignalProviders instead.
+https://goo.gle/gpt-message#155 @ https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202605140101/pubads_impl.js?cb=31098602:18
+[    5849ms] [WARNING] AdsLoader error: AdError 303: No Ads VAST response after one or more Wrappers @ https://cdn.slots.baxter.olx.org/_assets/videojsima/2.3.0.1/videojsima-with-deps.min.js:55
+[    6319ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[    6325ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[    6319ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[    6325ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[    6319ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[    6325ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[    6726ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[    6738ms] [ERROR] Attestation check for Shared Storage on https://www.googleadservices.com failed. @ https://www.googleadservices.com/pagead/managed/js/activeview/current/reach_worklet.html:0
+[   41176ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ https://cs.lkqd.net/cs?partnerId=59&redirect=https%3A%2F%2Fcm.g.doubleclick.net%2Fpixel%3Fgoogle_nid%3Dlkqd_dbm%26google_hm%3D%24%24rawlkqduserid%7Cbase64%24%24:0
+[   41177ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ https://cs.lkqd.net/cs?partnerId=59&partnerUserId=CAESEP-VThnfZoiZR1sJ9-rIZVI&google_cver=1:0
+[   41184ms] Failed to read a named property 'addEventListener' from 'Window': Blocked a frame with origin "https://a6c062592044178ec3a4a8c2906bf70d.safeframe.googlesyndication.com" from accessing a cross-origin frame.
+[   42614ms] [ERROR] Failed to load resource: net::ERR_NETWORK_CHANGED @ https://bam.nr-data.net/events/1/NRBR-4b04b28ea1f542d97be?a=1589208287&sa=1&v=1.249.0&t=Unnamed%20Transaction&rst=42444&ck=0&s=63e56e87f7c96d20&ref=https://www.olx.uz/d/obyavlenie/arenda-svoey-1-kom-kv-ID3MoPE.html:0
+[   46517ms] [WARNING] The resource https://cdn.slots.baxter.olx.org/olxuz/rweb/release/init.min.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. @ https://www.olx.uz/d/obyavlenie/arenda-svoey-1-kom-kv-ID3MoPE.html:0
