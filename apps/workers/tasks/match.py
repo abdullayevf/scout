@@ -4,6 +4,7 @@ import logging
 from datetime import UTC, datetime, timedelta
 from zoneinfo import ZoneInfo
 
+from aiogram.exceptions import TelegramAPIError
 from sqlalchemy import func, select, update
 
 from apps.shared.db import session_scope
@@ -19,14 +20,12 @@ from apps.shared.matching.filters import python_filter_pass, sql_filter_candidat
 from apps.shared.matching.score import score_listing_for_user
 from apps.shared.models import Event, Listing, Match, User
 from apps.shared.telegram_send import send_match_message, send_plain_text
-from apps.workers.celery_app import app
 from apps.workers.tasks.digest import _Pick as _WelcomePick
 
 log = logging.getLogger(__name__)
 
 
-@app.task(name="match.fanout.listing", bind=True, max_retries=2, default_retry_delay=60)
-def match_fanout_listing(self, listing_id: int) -> dict:
+def match_fanout_listing(listing_id: int) -> dict:
     pending_alerts: list[int] = []
     n_candidates = 0
     n_inserted = 0
@@ -71,13 +70,16 @@ def match_fanout_listing(self, listing_id: int) -> dict:
 
     # Dispatch AFTER session commits — match rows are now visible.
     for mid in pending_alerts:
-        match_alert_instant.delay(mid)
+        try:
+            match_alert_instant(mid)
+        except TelegramAPIError:
+            # Still PENDING, so the morning digest picks it up.
+            log.exception("instant alert failed for match %s", mid)
 
     return {"ok": True, "candidates": n_candidates, "inserted": n_inserted}
 
 
-@app.task(name="match.alert.instant", bind=True, max_retries=2, default_retry_delay=60)
-def match_alert_instant(self, match_id: int) -> dict:
+def match_alert_instant(match_id: int) -> dict:
     from apps.bot.keyboards import match_actions_kb
     from apps.shared.telegram_send import send_match_message
 
@@ -118,7 +120,6 @@ def match_alert_instant(self, match_id: int) -> dict:
         return {"ok": True}
 
 
-@app.task(name="match.threshold.recompute")
 def match_threshold_recompute() -> dict:
     """Daily 05:00 UTC: recompute per-user top_1pct_threshold.
 
@@ -171,7 +172,6 @@ def match_threshold_recompute() -> dict:
         return {"updated": updated, "global_p99": global_p99}
 
 
-@app.task(name="match.cleanup.dead")
 def match_cleanup_dead() -> dict:
     """Mark matches whose listing is dead as dead too."""
     with session_scope() as s:
@@ -197,8 +197,7 @@ def _percentile(values: list[float], p: float) -> float:
     return sv[lo] + (sv[hi] - sv[lo]) * frac
 
 
-@app.task(name="match.welcome.user", bind=True, max_retries=2, default_retry_delay=120)
-def match_welcome_for_user(self, user_id: int) -> dict:
+def match_welcome_for_user(user_id: int) -> dict:
     from apps.bot.keyboards import match_actions_kb
     from apps.bot.messages import welcome_batch_closing
     from apps.shared.matching.coldstart import stratified_pick
@@ -226,6 +225,8 @@ def match_welcome_for_user(self, user_id: int) -> dict:
         scored: list[tuple] = []
         for listing in listings:
             if listing.id in existing_ids:
+                continue
+            if not sql_filter_candidates(s, listing, user_id=user_id):
                 continue
             if not python_filter_pass(user, listing):
                 continue

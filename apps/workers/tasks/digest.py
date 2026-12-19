@@ -1,12 +1,13 @@
 """Daily 09:00 Tashkent digest sender.
 
-Beat fires digest.send.daily once at 04:00 UTC (= 09:00 Tashkent), which
-fans out one digest.send.user task per active user.
+The scheduler (apps/workers/jobs.py) runs digest_send_daily once a day, which
+sends to each active user in turn.
 """
 
 import logging
 from collections import namedtuple
 
+from aiogram.exceptions import TelegramAPIError
 from sqlalchemy import select
 
 from apps.bot.keyboards import match_actions_kb
@@ -15,26 +16,29 @@ from apps.shared.enums import DeliveredVia, ListingState, MatchState, UserState
 from apps.shared.matching.coldstart import is_cold_start, stratified_pick
 from apps.shared.models import Event, Listing, Match, User
 from apps.shared.telegram_send import send_digest_header, send_match_message
-from apps.workers.celery_app import app
 
 log = logging.getLogger(__name__)
 
 _Pick = namedtuple("_Pick", ["id", "score", "price_uzs", "area", "is_furnished", "listing_id"])
 
 
-@app.task(name="digest.send.daily")
 def digest_send_daily() -> dict:
     with session_scope() as s:
         ids = [r[0] for r in s.execute(
             select(User.id).where(User.state == UserState.ACTIVE)
         )]
+    failed = 0
     for uid in ids:
-        digest_send_for_user.delay(uid)
-    return {"users": len(ids)}
+        try:
+            digest_send_for_user(uid)
+        except TelegramAPIError:
+            # Most often the user blocked the bot. Everyone else still gets theirs.
+            log.exception("digest failed for user %s", uid)
+            failed += 1
+    return {"users": len(ids), "failed": failed}
 
 
-@app.task(name="digest.send.user", bind=True, max_retries=2, default_retry_delay=120)
-def digest_send_for_user(self, user_id: int) -> dict:
+def digest_send_for_user(user_id: int) -> dict:
     with session_scope() as s:
         user = s.get(User, user_id)
         if not user or user.state != UserState.ACTIVE:

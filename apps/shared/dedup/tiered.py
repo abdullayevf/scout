@@ -1,24 +1,7 @@
-import re
-
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from apps.shared.models import Listing
-
-_NON_ALNUM = re.compile(r"[^\wа-яёҳқғўa-z0-9]+", re.IGNORECASE)  # noqa: RUF001
-# Common street/address-type abbreviations to strip before comparison
-_STREET_PREFIX = re.compile(
-    r"\b(ул|пр|пер|б-р|бул|пл|наб|ш|мкр|кв|д|кор|корп|стр|г)\.?\s*",  # noqa: RUF001
-    re.IGNORECASE,
-)
-
-
-def _normalize_address(s: str | None) -> str:
-    if not s:
-        return ""
-    s = s.lower()
-    s = _STREET_PREFIX.sub(" ", s)
-    return _NON_ALNUM.sub(" ", s).strip()
 
 
 def find_canonical_for(session: Session, candidate: Listing) -> Listing | None:
@@ -54,25 +37,30 @@ def find_canonical_for(session: Session, candidate: Listing) -> Listing | None:
         if row:
             return row
 
-    # Tier 2: address + price (±5%) + rooms
-    if candidate.location_text and candidate.price_uzs and candidate.rooms:
-        addr_norm = _normalize_address(candidate.location_text)
-        if addr_norm:
-            lo = int(candidate.price_uzs * 0.95)
-            hi = int(candidate.price_uzs * 1.05)
-            rows = session.execute(
-                select(Listing).where(
-                    Listing.id != candidate.id,
-                    Listing.state != "dead",
-                    Listing.canonical_listing_id.is_(None),
-                    Listing.rooms == candidate.rooms,
-                    Listing.price_uzs.between(lo, hi),
-                    Listing.area == candidate.area if candidate.area else True,
-                )
-            ).scalars().all()
-            for r in rows:
-                if _normalize_address(r.location_text) == addr_norm:
-                    return r
+    # Tier 2: the same flat reposted. OLX gives only the district, so the floor and
+    # building height must match too: district, rooms and price alone are shared by
+    # most of the market.
+    facts = (candidate.area, candidate.rooms, candidate.floor, candidate.total_floors)
+    if candidate.price_uzs and all(f is not None for f in facts):
+        row = session.execute(
+            select(Listing)
+            .where(
+                Listing.id != candidate.id,
+                Listing.state != "dead",
+                Listing.canonical_listing_id.is_(None),
+                Listing.area == candidate.area,
+                Listing.rooms == candidate.rooms,
+                Listing.floor == candidate.floor,
+                Listing.total_floors == candidate.total_floors,
+                Listing.price_uzs.between(
+                    int(candidate.price_uzs * 0.95), int(candidate.price_uzs * 1.05)
+                ),
+            )
+            .order_by(Listing.created_at.asc())
+            .limit(1)
+        ).scalar_one_or_none()
+        if row:
+            return row
 
     # Tier 3 (cosine) is intentionally deferred — pgvector kNN is added once we have inventory volume.
     return None

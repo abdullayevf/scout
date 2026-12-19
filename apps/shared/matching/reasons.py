@@ -95,9 +95,9 @@ def build_reasons(user, listing, components: ScoreComponents) -> list[str]:
             out.append("🏢 агент")
 
     flags = listing.risk_flags or {}
-    if flags.get("phash_collision"):
+    if flags.get("photo_possibly_reused"):
         out.append("⚠️ возможно повторное фото")
-    if flags.get("price_outlier"):
+    if flags.get("unusually_low_price"):
         out.append("⚠️ необычно низкая цена")
 
     return out

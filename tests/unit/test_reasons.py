@@ -102,7 +102,7 @@ def test_reasons_agent_without_fee():
 def test_reasons_risk_warnings():
     r = build_reasons(
         _user(),
-        _listing(risk_flags={"phash_collision": True, "price_outlier": True}),
+        _listing(risk_flags={"photo_possibly_reused": True, "unusually_low_price": True}),
         ScoreComponents(),
     )
     assert any("возможно повторное фото" in s for s in r)

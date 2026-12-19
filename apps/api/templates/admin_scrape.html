@@ -5,7 +5,7 @@
 <figure>
 <table>
   <thead>
-    <tr><th>Category</th><th>Success</th><th>Failure</th><th>Rate</th><th>Playwright</th></tr>
+    <tr><th>Category</th><th>Success</th><th>Failure</th><th>Rate</th></tr>
   </thead>
   <tbody>
   {% for row in health %}
@@ -18,7 +18,6 @@
           {{ "%.1f"|format(row.rate * 100) }}%
         </span>
       </td>
-      <td>{{ "yes" if row.playwright else "no" }}</td>
     </tr>
   {% endfor %}
   </tbody>
@@ -27,4 +26,26 @@
 {% else %}
 <p>No scrape data in the last 24h.</p>
 {% endif %}
+<h2>Jobs <small style="font-size:0.6em;color:var(--pico-muted-color)">(latest run)</small></h2>
+<figure>
+<table>
+  <thead>
+    <tr><th>Job</th><th>Started (UTC)</th><th>Status</th><th>Detail</th></tr>
+  </thead>
+  <tbody>
+  {% for job in jobs %}
+    <tr>
+      <td>{{ job.name }}</td>
+      <td>{{ job.started_at.strftime("%Y-%m-%d %H:%M") }}</td>
+      <td>
+        {% if job.ok is none %}not finished
+        {% else %}<span class="badge {% if job.ok %}badge-ok{% else %}badge-warn{% endif %}">{{ "ok" if job.ok else "failed" }}</span>
+        {% endif %}
+      </td>
+      <td>{{ job.detail or "" }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</figure>
 {% endblock %}

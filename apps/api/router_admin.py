@@ -10,7 +10,7 @@ from apps.shared import kpi
 from apps.shared.config import settings
 from apps.shared.db import session_scope
 from apps.shared.enums import UserState
-from apps.shared.models import Listing, ScrapeRunHealth, User
+from apps.shared.models import JobRun, Listing, ScrapeRunHealth, User
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 templates = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
@@ -122,12 +122,12 @@ def page_scrape(request: Request, _: None = Depends(require_admin)) -> HTMLRespo
                 ScrapeRunHealth.category,
                 func.sum(ScrapeRunHealth.success_count).label("success"),
                 func.sum(ScrapeRunHealth.failure_count).label("failure"),
-                func.bool_or(ScrapeRunHealth.used_playwright_fallback).label("playwright"),
             )
             .where(ScrapeRunHealth.ts >= cutoff)
             .group_by(ScrapeRunHealth.category)
             .order_by(ScrapeRunHealth.category)
         ).all()
+        jobs = s.execute(select(JobRun).order_by(JobRun.name)).scalars().all()
     health = [
         {
             "category": r.category,
@@ -135,8 +135,7 @@ def page_scrape(request: Request, _: None = Depends(require_admin)) -> HTMLRespo
             "failure": r.failure or 0,
             "rate": (r.success or 0) / ((r.success or 0) + (r.failure or 0))
                     if ((r.success or 0) + (r.failure or 0)) > 0 else 0.0,
-            "playwright": r.playwright,
         }
         for r in rows
     ]
-    return templates.TemplateResponse(request=request, name="admin_scrape.html", context={"health": health})
+    return templates.TemplateResponse(request=request, name="admin_scrape.html", context={"health": health, "jobs": jobs})

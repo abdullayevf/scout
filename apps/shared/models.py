@@ -102,6 +102,8 @@ class Listing(Base):
     risk_flags: Mapped[dict] = mapped_column(JSONB, default=dict)
 
     state: Mapped[str] = mapped_column(String(20), default=ListingState.PENDING_ENRICH, index=True)
+    # Enrichment failures caused by this listing itself, not by an outage.
+    enrich_attempts: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
 
     # dedup linkage (set when this row is collapsed into a canonical one)
     canonical_listing_id: Mapped[int | None] = mapped_column(
@@ -127,30 +129,8 @@ class Listing(Base):
     )
 
 
-class GeocodeCache(Base):
-    __tablename__ = "geocode_cache"
-    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
-    query_norm: Mapped[str] = mapped_column(Text, unique=True, index=True)
-    lat: Mapped[float | None] = mapped_column(Float)
-    lng: Mapped[float | None] = mapped_column(Float)
-    matched_text: Mapped[str | None] = mapped_column(Text)
-    raw_response: Mapped[dict] = mapped_column(JSONB, default=dict)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
-
-
-class CurrencyRate(Base):
-    __tablename__ = "currency_rates"
-    id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
-    code: Mapped[str] = mapped_column(String(8), index=True)
-    rate_uzs: Mapped[float] = mapped_column(Float)
-    fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
-    __table_args__ = (
-        UniqueConstraint("code", "fetched_at", name="uq_rate_code_at"),
-    )
-
-
 class ScrapeRunHealth(Base):
-    """Rolling per-category counter for httpx success rate."""
+    """One row per scrape run, for the success rate on the admin page."""
     __tablename__ = "scrape_run_health"
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
     category: Mapped[str] = mapped_column(String(32), index=True)
@@ -159,7 +139,6 @@ class ScrapeRunHealth(Base):
     )
     success_count: Mapped[int] = mapped_column(Integer)
     failure_count: Mapped[int] = mapped_column(Integer)
-    used_playwright_fallback: Mapped[bool] = mapped_column(Boolean, default=False)
 
 
 class User(Base):
@@ -270,4 +249,29 @@ class Match(Base):
             "score",
             postgresql_where="state = 'pending'",
         ),
+    )
+
+
+class JobRun(Base):
+    """Latest run of each scheduled job. The scheduler reads it to see what is due."""
+
+    __tablename__ = "job_runs"
+
+    name: Mapped[str] = mapped_column(String(64), primary_key=True)
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    ok: Mapped[bool | None] = mapped_column(Boolean)
+    detail: Mapped[str | None] = mapped_column(Text)
+
+
+class FsmState(Base):
+    """Where each chat is in a bot dialog (onboarding, settings)."""
+
+    __tablename__ = "fsm_states"
+
+    key: Mapped[str] = mapped_column(Text, primary_key=True)
+    state: Mapped[str | None] = mapped_column(Text)
+    data: Mapped[dict] = mapped_column(JSONB, default=dict)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )

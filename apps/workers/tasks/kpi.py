@@ -5,6 +5,7 @@ import logging
 from datetime import UTC, datetime, timedelta
 
 from aiogram import Bot
+from aiogram.exceptions import TelegramAPIError
 from sqlalchemy import select, update
 
 from apps.shared.config import settings
@@ -12,7 +13,6 @@ from apps.shared.db import session_scope
 from apps.shared.enums import MatchState, UserState
 from apps.shared.matching.reasons import format_uzs, rooms_str, tuman_ru
 from apps.shared.models import Event, Listing, Match, User
-from apps.workers.celery_app import app
 
 log = logging.getLogger(__name__)
 
@@ -37,18 +37,23 @@ def _listing_label(listing) -> str:
 
 
 def _bot_send(tg_user_id: int, text: str, reply_markup=None) -> None:
+    """Send, or log and move on. Raising would roll back the whole batch and
+    message everyone before this user again on the next run."""
     async def _send():
         bot = Bot(token=settings.telegram_bot_token)
         try:
             await bot.send_message(chat_id=tg_user_id, text=text, reply_markup=reply_markup)
         finally:
             await bot.session.close()
-    asyncio.run(_send())
+
+    try:
+        asyncio.run(_send())
+    except TelegramAPIError:
+        log.exception("message to tg=%s failed", tg_user_id)
 
 
-@app.task(name="kpi.chase.48h.run")
 def kpi_chase_48h_run() -> dict:
-    """Every 10 min: send '48h contact?' chase for due matches."""
+    """Send '48h contact?' chase for due matches."""
     from apps.bot.keyboards import chase_48h_kb
     now = datetime.now(UTC)
     sent = 0
@@ -77,9 +82,8 @@ def kpi_chase_48h_run() -> dict:
     return {"sent": sent}
 
 
-@app.task(name="kpi.chase.5d.run")
 def kpi_chase_5d_run() -> dict:
-    """Every 10 min: send '5d rented?' chase for due matches."""
+    """Send '5d rented?' chase for due matches."""
     from apps.bot.keyboards import chase_5d_kb
     now = datetime.now(UTC)
     sent = 0
@@ -108,7 +112,6 @@ def kpi_chase_5d_run() -> dict:
     return {"sent": sent}
 
 
-@app.task(name="kpi.weekly.checkin.send")
 def kpi_weekly_checkin_send() -> dict:
     """Sunday 13:00 UTC (18:00 Tashkent): check-in with all ACTIVE users."""
     from apps.bot.keyboards import weekly_checkin_kb
@@ -128,7 +131,6 @@ def kpi_weekly_checkin_send() -> dict:
     return {"sent": sent}
 
 
-@app.task(name="kpi.maintenance.purge_inactive")
 def kpi_maintenance_purge_inactive(inactive_days: int = 90) -> dict:
     """Daily 02:00 UTC: mark ACTIVE users with stale last_active_at as DELETED."""
     cutoff = datetime.now(UTC) - timedelta(days=inactive_days)

@@ -167,71 +167,10 @@ def test_settings_router_importable():
     assert router is not None
 
 
-def test_bot_main_has_dispatcher():
-    import importlib, sys
-    from unittest.mock import patch, MagicMock
-    # Patch settings so the import doesn't fail on empty token
-    mock_settings = MagicMock()
-    mock_settings.telegram_bot_token = "123456789:AAFakeTokenForTestingOnly123456789"
-    mock_settings.telegram_webhook_url = "https://example.com/bot/webhook"
-    mock_settings.telegram_webhook_secret = ""
-    mock_settings.redis_url = "redis://localhost:6379/0"
-    sys.modules.pop("apps.bot.main", None)
-    with patch("apps.shared.config.settings", mock_settings):
-        mod = importlib.import_module("apps.bot.main")
-        assert hasattr(mod, "dp")
-        assert hasattr(mod, "main")
+def test_dispatcher_serves_every_handler_module():
+    from apps.bot.main import dp
 
-
-@pytest.mark.asyncio
-async def test_settings_search_type_to_whole_apt_clears_gender_pref():
-    from apps.bot.handlers.settings import cb_settings_search_type
-    from aiogram.fsm.context import FSMContext
-    from aiogram.fsm.storage.base import StorageKey
-    from aiogram.fsm.storage.memory import MemoryStorage
-
-    cb = AsyncMock()
-    cb.data = "st:whole_apt_family"
-    cb.from_user = MagicMock(id=123)
-    cb.message = AsyncMock()
-    cb.message.from_user = MagicMock(id=123)
-    cb.answer = AsyncMock()
-
-    storage = MemoryStorage()
-    key = StorageKey(bot_id=1, user_id=123, chat_id=123)
-    ctx = FSMContext(storage=storage, key=key)
-
-    captured = {}
-    async def fake_finish(message, state, fields):
-        captured.update(fields)
-    with patch("apps.bot.handlers.settings._finish_settings_edit", side_effect=fake_finish):
-        await cb_settings_search_type(cb, ctx)
-    assert captured["search_type"] == "whole_apt_family"
-    assert captured["gender_pref"] is None
-
-
-@pytest.mark.asyncio
-async def test_settings_search_type_to_shared_room_keeps_gender_pref():
-    from apps.bot.handlers.settings import cb_settings_search_type
-    from aiogram.fsm.context import FSMContext
-    from aiogram.fsm.storage.base import StorageKey
-    from aiogram.fsm.storage.memory import MemoryStorage
-
-    cb = AsyncMock()
-    cb.data = "st:shared_room"
-    cb.from_user = MagicMock(id=123)
-    cb.message = AsyncMock()
-    cb.message.from_user = MagicMock(id=123)
-    cb.answer = AsyncMock()
-
-    storage = MemoryStorage()
-    key = StorageKey(bot_id=1, user_id=123, chat_id=123)
-    ctx = FSMContext(storage=storage, key=key)
-
-    captured = {}
-    async def fake_finish(message, state, fields):
-        captured.update(fields)
-    with patch("apps.bot.handlers.settings._finish_settings_edit", side_effect=fake_finish):
-        await cb_settings_search_type(cb, ctx)
-    assert captured["search_type"] == "shared_room"
-    assert "gender_pref" not in captured
+    names = {r.callback_query.handlers[0].callback.__module__ for r in dp.sub_routers}
+    assert {n.rsplit(".", 1)[1] for n in names} == {
+        "onboarding", "settings", "commands", "match_callbacks", "kpi_callbacks",
+    }

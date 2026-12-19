@@ -1,0 +1,96 @@
+{
+  "id": 60000001,
+  "url": "https://www.olx.uz/d/obyavlenie/test-kvartira-IDtest1.html",
+  "title": "2-комн. квартира у метро",
+  "created_time": "2026-12-19T10:00:00+05:00",
+  "last_refresh_time": "2026-12-19T12:00:00+05:00",
+  "description": "Сдаётся квартира с мебелью.<br />\nЦена: 650$ &amp; депозит<br />\nТел. +998 90 123-45-67",
+  "params": [
+    {
+      "key": "price",
+      "value": {
+        "value": 650,
+        "type": "price",
+        "arranged": false,
+        "currency": "UYE",
+        "converted_value": 7933510,
+        "converted_currency": "UZS",
+        "label": "7 933 510 сум"
+      }
+    },
+    {
+      "key": "number_of_rooms",
+      "value": {
+        "key": "2",
+        "label": "2 "
+      }
+    },
+    {
+      "key": "total_area",
+      "value": {
+        "key": "54",
+        "label": "54"
+      }
+    },
+    {
+      "key": "floor",
+      "value": {
+        "key": "3",
+        "label": "3 "
+      }
+    },
+    {
+      "key": "total_floors",
+      "value": {
+        "key": "9",
+        "label": "9 "
+      }
+    },
+    {
+      "key": "furnished",
+      "value": {
+        "key": "yes",
+        "label": "Да"
+      }
+    },
+    {
+      "key": "comission",
+      "value": {
+        "key": "no",
+        "label": "Нет"
+      }
+    }
+  ],
+  "business": false,
+  "user": {
+    "id": 1001,
+    "name": "Test Owner"
+  },
+  "status": "active",
+  "map": {
+    "lat": 41.36,
+    "lon": 69.28,
+    "radius": 3
+  },
+  "location": {
+    "city": {
+      "id": 4,
+      "name": "Ташкент"
+    },
+    "district": {
+      "id": 25,
+      "name": "Юнусабадский район"
+    },
+    "region": {
+      "id": 5,
+      "name": "Ташкентская область"
+    }
+  },
+  "photos": [
+    {
+      "id": 1,
+      "filename": "aaa-UZ",
+      "link": "https://frankfurt.apollo.olxcdn.com:443/v1/files/aaa-UZ/image;s={width}x{height}"
+    }
+  ]
+}

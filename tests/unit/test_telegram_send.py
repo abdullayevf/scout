@@ -7,6 +7,10 @@ class _Listing:
     area: str | None = "Yunusabad"
     source_url: str = "https://www.olx.uz/x"
     summary_one_line: str | None = "балкон, рядом метро"
+    floor: int | None = None
+    total_floors: int | None = None
+    is_furnished: bool | None = None
+    has_parking: bool | None = None
 
 def test_format_match_text_basic():
     listing = _Listing()

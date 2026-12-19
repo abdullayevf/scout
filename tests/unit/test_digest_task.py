@@ -63,7 +63,7 @@ def test_digest_skips_when_no_pending(engine, db_session):
          patch("apps.workers.tasks.digest.send_digest_header") as h, \
          patch("apps.workers.tasks.digest.send_match_message") as m:
         ss.return_value.__enter__.return_value = db_session
-        out = digest_send_for_user.run(u.id)
+        out = digest_send_for_user(u.id)
     assert out["matches"] == 0
     h.assert_not_called()
     m.assert_not_called()
@@ -94,7 +94,7 @@ def test_digest_sends_top_k_for_warm_user(engine, db_session):
          patch("apps.workers.tasks.digest.send_digest_header") as h, \
          patch("apps.workers.tasks.digest.send_match_message") as m:
         ss.return_value.__enter__.return_value = db_session
-        out = digest_send_for_user.run(u.id)
+        out = digest_send_for_user(u.id)
 
     assert out["matches"] == 8
     h.assert_called_once()
@@ -122,7 +122,7 @@ def test_digest_uses_stratifier_for_cold_user(engine, db_session):
          patch("apps.workers.tasks.digest.send_digest_header"), \
          patch("apps.workers.tasks.digest.send_match_message") as m:
         ss.return_value.__enter__.return_value = db_session
-        out = digest_send_for_user.run(u.id)
+        out = digest_send_for_user(u.id)
 
     assert out["matches"] == 8
     assert m.call_count == 8
@@ -142,7 +142,7 @@ def test_digest_filters_dead_listings(engine, db_session):
          patch("apps.workers.tasks.digest.send_digest_header"), \
          patch("apps.workers.tasks.digest.send_match_message") as m:
         ss.return_value.__enter__.return_value = db_session
-        out = digest_send_for_user.run(u.id)
+        out = digest_send_for_user(u.id)
 
     assert out["matches"] == 1
     sent_listing = m.call_args[0][1]

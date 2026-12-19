@@ -9,10 +9,15 @@ from apps.shared.config import settings
 
 def build_engine(dsn: str | None = None) -> Engine:
     return create_engine(
-        dsn or settings.postgres_dsn,
+        dsn or settings.dsn,
         pool_pre_ping=True,
-        pool_size=5,
-        max_overflow=10,
+        # Many short-lived serverless instances share the database, so each one
+        # keeps few connections.
+        pool_size=2,
+        max_overflow=3,
+        # Hosted Postgres sits behind a transaction-mode pooler, where a
+        # prepared statement can land on a connection that never saw it.
+        connect_args={"prepare_threshold": None},
     )
 
 

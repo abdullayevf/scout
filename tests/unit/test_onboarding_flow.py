@@ -4,7 +4,7 @@ from aiogram.fsm.context import FSMContext
 from aiogram.fsm.storage.base import StorageKey
 from aiogram.fsm.storage.memory import MemoryStorage
 from apps.bot.states import Onboarding
-from apps.shared.models import Base
+from apps.shared.models import Base, User
 
 
 async def make_ctx(user_id: int = 123) -> FSMContext:
@@ -304,6 +304,8 @@ async def test_build_profile_uses_zero_vector_on_embed_failure():
             # args = (u_data, keywords, emb)
             captured_emb.append(args[2])
             return None
+        if func_name == "match_welcome_for_user":
+            return None
         # For all other executor calls (embed, generate_json, etc.) run inline
         # by calling the function directly (they're all sync in the fake)
         return func(*args)
@@ -325,7 +327,7 @@ async def test_build_profile_uses_zero_vector_on_embed_failure():
     assert all(v == 0.0 for v in emb)
 
 
-def test_onboarding_triggers_welcome_task(engine, db_session):
+def test_run_upsert_returns_the_user_id_for_the_welcome_batch(engine, db_session):
     from apps.bot.handlers import onboarding as ob_module
     from unittest.mock import patch
 
@@ -345,10 +347,8 @@ def test_onboarding_triggers_welcome_task(engine, db_session):
         "unacceptable_text": None,
         "instant_reject_text": None,
     }
-    with patch("apps.bot.handlers.onboarding.session_scope") as ss, \
-         patch("apps.bot.handlers.onboarding.match_welcome_for_user") as mw:
+    with patch("apps.bot.handlers.onboarding.session_scope") as ss:
         ss.return_value.__enter__.return_value = db_session
         db_id = ob_module._run_upsert(data, [], [0.1] * 3072)
 
-    assert isinstance(db_id, int)
-    mw.delay.assert_called_once_with(db_id)
+    assert db_session.query(User).filter_by(tg_user_id=9001).one().id == db_id

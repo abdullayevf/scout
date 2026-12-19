@@ -39,3 +39,7 @@ def detect_language(text: str) -> str:
         return "ru" if cyr >= lat else "uz-latn"
 
     return "unknown"
+
+
+def needs_translation(text: str, language: str) -> bool:
+    return len(text) >= 8 and language in ("uz-latn", "uz-cyrl")

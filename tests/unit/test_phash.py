@@ -3,23 +3,25 @@ from pathlib import Path
 import respx
 from httpx import Response
 
-from apps.shared.enrichment.images import compute_phash, download_and_phash
+from apps.shared.enrichment.images import compute_phash, phash_photos
+
+SAMPLE = Path("tests/fixtures/sample.jpg").read_bytes()
 
 
-def test_compute_phash_deterministic():
-    h1 = compute_phash(Path("tests/fixtures/sample.jpg").read_bytes())
-    h2 = compute_phash(Path("tests/fixtures/sample.jpg").read_bytes())
-    assert h1 == h2 and len(h1) == 16
+def test_compute_phash_matches_imagehash_library():
+    # Value produced by imagehash.phash(), which earlier rows were hashed with.
+    assert compute_phash(SAMPLE) == "859cc3bee336091e"
 
 
 @respx.mock
-def test_download_and_phash(tmp_path):
-    img_bytes = Path("tests/fixtures/sample.jpg").read_bytes()
-    respx.get("https://example.test/img.jpg").mock(
-        return_value=Response(200, content=img_bytes)
+def test_phash_photos_hashes_small_copies_and_skips_failures():
+    ok = respx.get("https://cdn.test/a/image;s=200x200").mock(
+        return_value=Response(200, content=SAMPLE)
     )
-    saved_path, h = download_and_phash(
-        "https://example.test/img.jpg", storage_dir=str(tmp_path)
+    respx.get("https://cdn.test/b/image;s=200x200").mock(return_value=Response(404))
+    respx.get("https://cdn.test/c/image;s=200x200").mock(
+        return_value=Response(200, content=b"not an image")
     )
-    assert saved_path.endswith(".jpg")
-    assert len(h) == 16
+    urls = [f"https://cdn.test/{x}/image;s=1000x1000" for x in "abc"]
+    assert phash_photos(urls) == [compute_phash(SAMPLE)]
+    assert ok.called

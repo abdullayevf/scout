@@ -1,5 +1,3 @@
-from functools import cached_property
-
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -11,51 +9,34 @@ class Settings(BaseSettings):
         case_sensitive=False,
     )
 
-    env: str = "dev"
-
-    postgres_host: str
-    postgres_port: int = 5432
-    postgres_db: str
-    postgres_user: str
-    postgres_password: str
-
-    redis_url: str
+    # Any Postgres with pgvector. Hosts hand out "postgres://" or
+    # "postgresql://" URLs; `dsn` adds the driver SQLAlchemy needs.
+    database_url: str
 
     google_api_key: str = ""
-    gemini_model: str = "gemini-2.0-flash"
-    gemini_embed_model: str = "models/gemini-embedding-001"
+    gemini_model: str = "gemini-3.5-flash-lite"
+    gemini_embed_model: str = "gemini-embedding-001"
     embedding_dim: int = 3072
 
-    # Vertex AI mode — when gcp_project_id is set, GeminiClient uses Vertex
-    # (billed against GCP project, supports $300 free trial credit) instead of
-    # the AI Studio prepay wallet.
-    gcp_project_id: str = ""
-    gcp_location: str = "us-central1"
-
-    groq_api_key: str = ""
-    groq_model: str = "llama-3.3-70b-versatile"
-
-    yandex_geocode_api_key: str
-
-    image_storage_dir: str = "/data/images"
-
-    olx_base_url: str = "https://www.olx.uz"
-    scrape_httpx_failure_threshold: float = 0.20
-    scrape_proxy_url: str = ""
-
-    enrichment_workers: int = 4
+    # Listings enriched per scheduler tick. Each costs one LLM request, so this
+    # times the ticks per day must stay under the Gemini daily quota.
+    enrich_per_tick: int = 5
 
     telegram_bot_token: str = ""
-    telegram_webhook_url: str = ""
+
+    # Scheduler that calls /jobs/tick. Only the release step uses it.
+    qstash_url: str = "https://qstash.upstash.io"
+    qstash_token: str = ""
+
+    # Shared secrets. Every endpoint they protect refuses all calls while unset.
     telegram_webhook_secret: str = ""
+    cron_secret: str = ""
     admin_token: str = ""
 
-    @cached_property
-    def postgres_dsn(self) -> str:
-        return (
-            f"postgresql+psycopg://{self.postgres_user}:{self.postgres_password}"
-            f"@{self.postgres_host}:{self.postgres_port}/{self.postgres_db}"
-        )
+    @property
+    def dsn(self) -> str:
+        _, _, rest = self.database_url.partition("://")
+        return f"postgresql+psycopg://{rest}"
 
 
 settings = Settings()  # type: ignore[call-arg]

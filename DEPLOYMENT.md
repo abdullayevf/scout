@@ -1,52 +1,45 @@
 # Deployment
 
-## Requirements
+Scout runs on free tiers: Vercel Hobby (app), Neon (Postgres), Upstash QStash
+(calls `/jobs/tick` every 15 minutes) and the Gemini free tier.
 
-- Linux server with Docker + Docker Compose installed
-- Domain name with an A record pointing to the server
-- SSL certificate — [Let's Encrypt](https://letsencrypt.org/) via `certbot` recommended
+## First deploy
 
-## First-time setup
-
-```bash
-git clone https://github.com/abdullayevf/scout.git
-cd scout
-cp .env.example .env
-# Fill in every value — see Environment Variables in README.md
-```
-
-Get an SSL cert:
-
-```bash
-sudo certbot certonly --nginx -d <your-domain>
-```
-
-Add a system nginx virtual host using `infra/nginx.conf` as a template. Replace `${DOMAIN}` with your domain and update the proxy ports to match `BOT_HOST_PORT` and `API_HOST_PORT` from your `.env`.
-
-Launch:
-
-```bash
-docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
-docker compose -f docker-compose.yml -f docker-compose.prod.yml exec worker alembic upgrade head
-```
-
-The bot sets its own Telegram webhook automatically on startup using `TELEGRAM_WEBHOOK_URL` from `.env`.
-
-## Port conflicts
-
-If other services already occupy the default ports on your host, override them in `.env`:
-
-```env
-BOT_HOST_PORT=127.0.0.1:8081    # default: 8080
-API_HOST_PORT=127.0.0.1:8001    # default: 8000
-POSTGRES_HOST_PORT=127.0.0.1:5439   # default: 5433
-REDIS_HOST_PORT=127.0.0.1:6382      # default: 6380
-```
-
-## Subsequent deploys
+You need a Vercel account, a bot token from [@BotFather](https://t.me/BotFather) and a
+Gemini key from [AI Studio](https://aistudio.google.com/apikey). Then run:
 
 ```bash
 ./deploy.sh
 ```
 
-`deploy.sh` runs: `git pull` → `docker compose build` → `docker compose up -d` → `alembic upgrade head`.
+It logs you in to Vercel, creates the project, adds Neon and QStash from the Vercel
+Marketplace, asks for the two keys, generates the other secrets, and deploys. If it stops
+halfway, run it again: finished steps are skipped.
+
+Every production build runs `python -m apps.release`, which migrates the database, sets the
+Telegram webhook and registers the QStash schedule.
+
+## Check that it works
+
+1. Send `/start` to the bot.
+2. Within 15 minutes, open `https://<your-project>.vercel.app/admin` and log in with the
+   password `deploy.sh` printed. The **Scrape** page should show `scrape.olx` as ok.
+
+If `scrape.olx` fails with `OlxUnavailable: ... HTTP 403`, OLX is refusing Vercel's servers.
+The app is a plain ASGI app (`apps.api.main:app`), so it can move to another host unchanged.
+
+## Later deploys
+
+```bash
+./deploy.sh
+```
+
+## Free-tier limits
+
+| Limit | Scout's use |
+|---|---|
+| Vercel: 4 CPU-hours a month | About 2.2 hours for the ticks (measured locally) plus bot traffic |
+| Vercel: Hobby is for non-commercial use | Move to a paid plan before charging users |
+| QStash: 1,000 messages a day | 96 |
+| Gemini: daily request quota, shown in AI Studio | Up to 480 text requests; tune with `ENRICH_PER_TICK` |
+| Neon: 1 GB storage, 100 compute-hours a month | Dead listings are purged daily |

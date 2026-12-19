@@ -54,6 +54,7 @@ def _listing(db_session, days_old=1, **kw):
         poster_role=PosterRole.OWNER,
         phone_hash="ph",
         posted_at=datetime.now(UTC) - timedelta(days=days_old),
+        enriched_at=datetime.now(UTC) - timedelta(days=days_old),
         embedding=[0.1] * 3072,
         risk_score=0, suppressed=False,
         is_furnished=True, has_parking=False, is_first_floor=False,
@@ -75,7 +76,7 @@ def test_welcome_skips_inactive_user(engine, db_session):
 
     with patch("apps.workers.tasks.match.session_scope") as ss:
         ss.return_value.__enter__.return_value = db_session
-        result = match_welcome_for_user.run(u.id)
+        result = match_welcome_for_user(u.id)
 
     assert result == {"ok": False, "reason": "user inactive"}
     assert db_session.query(Match).count() == 0
@@ -92,7 +93,7 @@ def test_welcome_skips_listings_older_than_7_days(engine, db_session):
          patch("apps.workers.tasks.match.send_match_message") as sm, \
          patch("apps.workers.tasks.match.send_plain_text") as st:
         ss.return_value.__enter__.return_value = db_session
-        result = match_welcome_for_user.run(u.id)
+        result = match_welcome_for_user(u.id)
 
     assert result == {"ok": True, "matches": 0}
     sm.assert_not_called()
@@ -110,7 +111,7 @@ def test_welcome_skips_suppressed_listing(engine, db_session):
          patch("apps.workers.tasks.match.send_match_message") as sm, \
          patch("apps.workers.tasks.match.send_plain_text"):
         ss.return_value.__enter__.return_value = db_session
-        result = match_welcome_for_user.run(u.id)
+        result = match_welcome_for_user(u.id)
 
     assert result == {"ok": True, "matches": 0}
     sm.assert_not_called()
@@ -129,7 +130,7 @@ def test_welcome_sends_top_5_and_closing(engine, db_session):
          patch("apps.workers.tasks.match.send_match_message") as sm, \
          patch("apps.workers.tasks.match.send_plain_text") as st:
         ss.return_value.__enter__.return_value = db_session
-        result = match_welcome_for_user.run(u.id)
+        result = match_welcome_for_user(u.id)
 
     assert result["ok"] is True
     assert result["matches"] == 5
@@ -151,7 +152,7 @@ def test_welcome_marks_delivered_via_welcome(engine, db_session):
          patch("apps.workers.tasks.match.send_match_message"), \
          patch("apps.workers.tasks.match.send_plain_text"):
         ss.return_value.__enter__.return_value = db_session
-        match_welcome_for_user.run(u.id)
+        match_welcome_for_user(u.id)
 
     matches = db_session.query(Match).filter_by(user_id=u.id).all()
     sent = [m for m in matches if m.state == MatchState.SENT]
@@ -169,7 +170,7 @@ def test_welcome_logs_events(engine, db_session):
          patch("apps.workers.tasks.match.send_match_message"), \
          patch("apps.workers.tasks.match.send_plain_text"):
         ss.return_value.__enter__.return_value = db_session
-        result = match_welcome_for_user.run(u.id)
+        result = match_welcome_for_user(u.id)
 
     events = db_session.query(Event).filter_by(kind="match_sent_welcome").all()
     assert len(events) == result["matches"]
@@ -187,8 +188,23 @@ def test_welcome_idempotent_skips_existing_matches(engine, db_session):
          patch("apps.workers.tasks.match.send_match_message") as sm, \
          patch("apps.workers.tasks.match.send_plain_text"):
         ss.return_value.__enter__.return_value = db_session
-        result = match_welcome_for_user.run(u.id)
+        result = match_welcome_for_user(u.id)
 
     assert result == {"ok": True, "matches": 0}
     sm.assert_not_called()
     assert db_session.query(Match).count() == 1  # no new rows
+
+
+def test_welcome_applies_the_same_hard_filters_as_fanout(engine, db_session):
+    from apps.workers.tasks.match import match_welcome_for_user
+    u = _user(db_session, tg=908, agent_filter="owner_only", axis_priority={"budget": "MUST"})
+    _listing(db_session, sid="agent", poster_role=PosterRole.AGENT)
+    _listing(db_session, sid="pricey", price_uzs=9_000_000)
+    _listing(db_session, sid="shared", search_type_listing=SearchType.SHARED_ROOM)
+    good = _listing(db_session, sid="good")
+    db_session.commit()
+
+    with patch("apps.workers.tasks.match.send_match_message"), \
+         patch("apps.workers.tasks.match.send_plain_text"):
+        assert match_welcome_for_user(u.id) == {"ok": True, "matches": 1}
+    assert db_session.query(Match).one().listing_id == good.id

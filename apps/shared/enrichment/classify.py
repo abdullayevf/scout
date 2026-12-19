@@ -14,9 +14,7 @@ CLASSIFY_SCHEMA = {
             "type": "string",
             "enum": ["any", "male", "female"],
         },
-        "is_furnished": {"type": "boolean", "nullable": True},
-        "has_parking": {"type": "boolean", "nullable": True},
-        "is_first_floor": {"type": "boolean", "nullable": True},
+        "has_parking": {"type": ["boolean", "null"]},
         "bathroom_type": {
             "type": "string",
             "enum": ["private", "shared", "unknown"],
@@ -25,7 +23,7 @@ CLASSIFY_SCHEMA = {
             "type": "string",
             "enum": ["owner", "agent", "unknown"],
         },
-        "agent_fee_text": {"type": "string", "nullable": True},
+        "agent_fee_text": {"type": ["string", "null"]},
         "summary_one_line": {"type": "string"},
     },
     "required": [
@@ -49,7 +47,24 @@ CLASSIFY_PROMPT = (
     "\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435:\n{description}"
 )
 
+TRANSLATE_INSTRUCTION = (
+    "\n\nAlso return description_ru: the full description translated to Russian. "
+    "Preserve numbers, addresses and proper nouns."
+)
 
-def classify_listing(*, title: str, description_ru: str, llm) -> dict:
-    prompt = CLASSIFY_PROMPT.format(title=title or "", description=description_ru or "")
-    return llm.generate_json(prompt, schema=CLASSIFY_SCHEMA)
+
+def classify_listing(*, title: str, description: str, translate: bool, llm) -> dict:
+    """Extract listing facts and, if asked, a Russian translation, in one LLM request.
+
+    One request rather than two because the free quota counts requests per day.
+    """
+    prompt = CLASSIFY_PROMPT.format(title=title, description=description)
+    schema = CLASSIFY_SCHEMA
+    if translate:
+        prompt += TRANSLATE_INSTRUCTION
+        schema = {
+            **schema,
+            "properties": {**schema["properties"], "description_ru": {"type": "string"}},
+            "required": [*schema["required"], "description_ru"],
+        }
+    return llm.generate_json(prompt, schema=schema)

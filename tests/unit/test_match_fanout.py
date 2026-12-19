@@ -66,7 +66,7 @@ def test_fanout_inserts_matches_for_eligible_users(engine, db_session):
     with patch("apps.workers.tasks.match.session_scope") as ss:
         ss.return_value.__enter__.return_value = db_session
         with patch("apps.workers.tasks.match.match_alert_instant"):
-            match_fanout_listing.run(l.id)
+            match_fanout_listing(l.id)
 
     matches = db_session.query(Match).filter_by(listing_id=l.id).all()
     user_ids = {m.user_id for m in matches}
@@ -83,7 +83,7 @@ def test_fanout_skips_suppressed_listing(engine, db_session):
 
     with patch("apps.workers.tasks.match.session_scope") as ss:
         ss.return_value.__enter__.return_value = db_session
-        result = match_fanout_listing.run(l.id)
+        result = match_fanout_listing(l.id)
     assert result["ok"] is False
     assert db_session.query(Match).count() == 0
 
@@ -99,7 +99,7 @@ def test_fanout_skips_canonical_pointer(engine, db_session):
 
     with patch("apps.workers.tasks.match.session_scope") as ss:
         ss.return_value.__enter__.return_value = db_session
-        result = match_fanout_listing.run(dup.id)
+        result = match_fanout_listing(dup.id)
     assert result["ok"] is False
 
 
@@ -117,7 +117,8 @@ def test_fanout_respects_insert_threshold(engine, db_session):
 
     with patch("apps.workers.tasks.match.session_scope") as ss:
         ss.return_value.__enter__.return_value = db_session
-        with patch("apps.workers.tasks.match.match_alert_instant"):
-            match_fanout_listing.run(l.id)
+        with patch("apps.workers.tasks.match.match_alert_instant"), \
+             patch("apps.workers.tasks.match.cfg.INSERT_THRESHOLD", 0.99):
+            match_fanout_listing(l.id)
 
     assert db_session.query(Match).filter_by(listing_id=l.id).count() == 0

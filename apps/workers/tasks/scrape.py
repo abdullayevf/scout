@@ -1,97 +1,75 @@
-import asyncio
 import logging
 from datetime import UTC, datetime
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 
 from apps.shared.db import session_scope
-from apps.shared.enums import ListingState, OlxCategory
+from apps.shared.enums import ListingState, OlxCategory, PosterRole
 from apps.shared.models import Listing, ScrapeRunHealth
-from apps.shared.scraping.health import HealthWindow
-from apps.shared.scraping.olx_client import OlxClient
-from apps.shared.scraping.olx_parser import parse_list_page
-from apps.workers.celery_app import app
+from apps.shared.scraping.olx_api import Offer, OlxUnavailable, fetch_newest_offers
 
 log = logging.getLogger(__name__)
 
-# Long-term apartment rentals are the only live category. OLX retired the
-# standalone komnaty (rooms), kratkosrochnaya (daily) and snimu (wanted) URLs —
-# all 404 now — so scraping them only produced silent zero-result runs. This is
-# rent-only (arenda-dolgosrochnaya), never sale.
-CATEGORY_URLS: dict[str, str] = {
-    OlxCategory.LONG_TERM: ("https://www.olx.uz/nedvizhimost/kvartiry/arenda-dolgosrochnaya/"),
-}
 
-# module-level windows so the rolling counter survives across task invocations within a worker
-_windows: dict[str, HealthWindow] = {}
-
-
-def _window(category: str) -> HealthWindow:
-    if category not in _windows:
-        _windows[category] = HealthWindow(window_seconds=3600, min_samples=10)
-    return _windows[category]
-
-
-async def _scrape_category_async(category: str) -> dict:
-    url = CATEGORY_URLS[category]
-    client = OlxClient()
+def scrape_olx() -> dict:
+    """Store OLX's newest Tashkent rentals as PENDING_ENRICH listings."""
     try:
-        html, ok = await client.fetch_list(url)
-        _window(category).record(success=ok)
-        if not ok:
-            return {"category": category, "ok": False, "discovered": 0, "inserted": 0}
+        offers = fetch_newest_offers()
+    except OlxUnavailable:
+        _record_health(success=False)
+        raise
 
-        cards = parse_list_page(html)
-        inserted = 0
-        with session_scope() as s:
-            for c in cards:
-                existing_id = s.execute(
-                    select(Listing.id).where(Listing.source_url == c.url)
-                ).scalar_one_or_none()
-                if existing_id:
-                    s.execute(
-                        Listing.__table__.update()
-                        .where(Listing.id == existing_id)
-                        .values(last_seen_at=datetime.now(UTC))
-                    )
-                    continue
-                s.add(
-                    Listing(
-                        source="olx",
-                        source_url=c.url,
-                        source_listing_id=c.source_listing_id,
-                        source_category=category,
-                        title=c.title,
-                        description_raw="",  # filled in detail-pass
-                        price_raw=c.price_raw,
-                        location_text=c.location_text,
-                        state=ListingState.PENDING_ENRICH,
-                        last_seen_at=datetime.now(UTC),
-                        image_urls=[],
-                        image_phashes=[],
-                    )
-                )
-                inserted += 1
+    now = datetime.now(UTC)
+    by_url = {o.url: o for o in offers}
+    with session_scope() as s:
+        known = set(
+            s.execute(select(Listing.source_url).where(Listing.source_url.in_(by_url))).scalars()
+        )
+        s.execute(update(Listing).where(Listing.source_url.in_(known)).values(last_seen_at=now))
+        new = [_listing_from_offer(o, now) for url, o in by_url.items() if url not in known]
+        s.add_all(new)
+    _record_health(success=True)
+    return {"discovered": len(by_url), "inserted": len(new)}
 
-            s.add(
-                ScrapeRunHealth(
-                    category=category,
-                    success_count=1 if ok else 0,
-                    failure_count=0 if ok else 1,
-                    used_playwright_fallback=False,
-                )
+
+def _listing_from_offer(o: Offer, now: datetime) -> Listing:
+    return Listing(
+        source="olx",
+        source_url=o.url,
+        source_listing_id=o.listing_id,
+        source_category=OlxCategory.LONG_TERM,
+        title=o.title,
+        description_raw=o.description,
+        price_raw=o.price_raw,
+        currency_raw=o.currency_raw,
+        price_uzs=o.price_uzs,
+        rooms=o.rooms,
+        floor=o.floor,
+        total_floors=o.total_floors,
+        is_first_floor=o.floor == 1 if o.floor is not None else None,
+        is_furnished=o.is_furnished,
+        # OLX marks agencies itself; for everyone else the LLM judges the text.
+        poster_role=PosterRole.AGENT if o.is_agent else None,
+        poster_id=o.poster_id,
+        area=o.area,
+        location_text=o.location_text,
+        lat=o.lat,
+        lng=o.lng,
+        image_urls=o.image_urls,
+        image_phashes=[],
+        contact_phones=[],
+        state=ListingState.PENDING_ENRICH,
+        posted_at=o.posted_at,
+        last_seen_at=now,
+    )
+
+
+def _record_health(*, success: bool) -> None:
+    with session_scope() as s:
+        s.add(
+            ScrapeRunHealth(
+                category=OlxCategory.LONG_TERM,
+                success_count=int(success),
+                failure_count=int(not success),
             )
-        return {
-            "category": category,
-            "ok": True,
-            "discovered": len(cards),
-            "inserted": inserted,
-        }
-    finally:
-        await client.aclose()
-
-
-@app.task(name="scrape.olx.category", bind=True, max_retries=3, default_retry_delay=60)
-def scrape_olx_category(self, category: str) -> dict:
-    log.info("scrape:olx:%s starting", category)
-    return asyncio.run(_scrape_category_async(category))
+        )

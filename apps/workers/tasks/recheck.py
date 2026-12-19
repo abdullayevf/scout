@@ -1,51 +1,41 @@
-import asyncio
 import logging
-from datetime import datetime
+from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import select
 
 from apps.shared.db import session_scope
 from apps.shared.enums import ListingState
 from apps.shared.models import Listing
-from apps.shared.scraping.olx_client import OlxClient
-from apps.workers.celery_app import app
+from apps.shared.scraping.olx_api import is_offer_live
 
 log = logging.getLogger(__name__)
 
-DEAD_KEYWORDS = ("объявление снято", "ad removed", "404")
 
+def recheck_active(batch_size: int = 40) -> dict:
+    """Ask OLX about the active listings not seen for a day, longest-unseen first.
 
-async def _recheck_async(batch_size: int = 200) -> dict:
-    client = OlxClient()
-    flipped = 0
-    try:
+    Only a definite "gone" kills a listing. If OLX is refusing requests,
+    OlxUnavailable propagates and the rest of the batch waits for the next run.
+    """
+    cutoff = datetime.now(UTC) - timedelta(days=1)
+    with session_scope() as s:
+        stale = s.execute(
+            select(Listing.id, Listing.source_listing_id)
+            .where(Listing.state == ListingState.ACTIVE, Listing.last_seen_at < cutoff)
+            .order_by(Listing.last_seen_at)
+            .limit(batch_size)
+        ).all()
+
+    dead = 0
+    for listing_id, olx_id in stale:
+        live = is_offer_live(olx_id)
+        now = datetime.now(UTC)
         with session_scope() as s:
-            ids_urls = s.execute(
-                select(Listing.id, Listing.source_url).where(
-                    Listing.state == ListingState.ACTIVE
-                ).limit(batch_size)
-            ).all()
-            for lid, url in ids_urls:
-                html, ok = await client.fetch_detail(url)
-                is_dead = (not ok) or any(k in html.lower() for k in DEAD_KEYWORDS)
-                if is_dead:
-                    s.execute(
-                        Listing.__table__.update()
-                        .where(Listing.id == lid)
-                        .values(state=ListingState.DEAD, dead_at=datetime.now(datetime.UTC))
-                    )
-                    flipped += 1
-                else:
-                    s.execute(
-                        Listing.__table__.update()
-                        .where(Listing.id == lid)
-                        .values(last_seen_at=datetime.now(datetime.UTC))
-                    )
-        return {"checked": len(ids_urls), "flipped_dead": flipped}
-    finally:
-        await client.aclose()
-
-
-@app.task(name="recheck.listings.active")
-def recheck_active(batch_size: int = 200) -> dict:
-    return asyncio.run(_recheck_async(batch_size=batch_size))
+            row = s.get(Listing, listing_id)
+            if live:
+                row.last_seen_at = now
+            else:
+                row.state = ListingState.DEAD
+                row.dead_at = now
+                dead += 1
+    return {"checked": len(stale), "flipped_dead": dead}

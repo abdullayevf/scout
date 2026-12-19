@@ -47,7 +47,7 @@ def test_cleanup_marks_dead_listing_matches_dead(engine, db_session):
 
     with patch("apps.workers.tasks.match.session_scope") as ss:
         ss.return_value.__enter__.return_value = db_session
-        result = match_cleanup_dead.run()
+        result = match_cleanup_dead()
 
     db_session.refresh(m_dead)
     db_session.refresh(m_alive)
@@ -66,7 +66,7 @@ def test_cleanup_skips_non_pending_matches(engine, db_session):
 
     with patch("apps.workers.tasks.match.session_scope") as ss:
         ss.return_value.__enter__.return_value = db_session
-        result = match_cleanup_dead.run()
+        result = match_cleanup_dead()
 
     db_session.refresh(m_sent)
     assert m_sent.state == MatchState.SENT  # unchanged — only PENDING matches are cleaned up

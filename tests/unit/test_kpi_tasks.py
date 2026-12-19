@@ -60,7 +60,7 @@ def test_kpi_chase_48h_sends_and_marks_done(engine, db_session):
     with patch("apps.workers.tasks.kpi.session_scope") as ss, \
          patch("apps.workers.tasks.kpi._bot_send") as mock_send:
         ss.return_value.__enter__.return_value = db_session
-        kpi_chase_48h_run.run()
+        kpi_chase_48h_run()
 
     db_session.refresh(m)
     assert m.chase_48h_done_at is not None
@@ -81,7 +81,7 @@ def test_kpi_chase_48h_skips_inactive_user(engine, db_session):
     with patch("apps.workers.tasks.kpi.session_scope") as ss, \
          patch("apps.workers.tasks.kpi._bot_send") as mock_send:
         ss.return_value.__enter__.return_value = db_session
-        kpi_chase_48h_run.run()
+        kpi_chase_48h_run()
 
     mock_send.assert_not_called()
     db_session.refresh(m)
@@ -102,7 +102,7 @@ def test_kpi_chase_48h_skips_not_yet_due(engine, db_session):
     with patch("apps.workers.tasks.kpi.session_scope") as ss, \
          patch("apps.workers.tasks.kpi._bot_send") as mock_send:
         ss.return_value.__enter__.return_value = db_session
-        result = kpi_chase_48h_run.run()
+        result = kpi_chase_48h_run()
 
     mock_send.assert_not_called()
     assert result["sent"] == 0
@@ -124,7 +124,7 @@ def test_kpi_chase_5d_sends_to_contacted_match(engine, db_session):
     with patch("apps.workers.tasks.kpi.session_scope") as ss, \
          patch("apps.workers.tasks.kpi._bot_send") as mock_send:
         ss.return_value.__enter__.return_value = db_session
-        result = kpi_chase_5d_run.run()
+        result = kpi_chase_5d_run()
 
     db_session.refresh(m)
     assert m.chase_5d_done_at is not None
@@ -145,7 +145,7 @@ def test_kpi_weekly_checkin_sends_to_active_users(engine, db_session):
     with patch("apps.workers.tasks.kpi.session_scope") as ss, \
          patch("apps.workers.tasks.kpi._bot_send") as mock_send:
         ss.return_value.__enter__.return_value = db_session
-        result = kpi_weekly_checkin_send.run()
+        result = kpi_weekly_checkin_send()
 
     assert result["sent"] == 2
     assert mock_send.call_count == 2
@@ -164,7 +164,7 @@ def test_kpi_purge_inactive_deletes_old_users(engine, db_session):
 
     with patch("apps.workers.tasks.kpi.session_scope") as ss:
         ss.return_value.__enter__.return_value = db_session
-        result = kpi_maintenance_purge_inactive.run()
+        result = kpi_maintenance_purge_inactive()
 
     db_session.refresh(stale)
     db_session.refresh(fresh)

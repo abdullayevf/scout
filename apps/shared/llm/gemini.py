@@ -1,65 +1,73 @@
+"""Gemini over plain HTTP.
+
+The official SDK adds over a second of CPU to every cold start, which matters
+on hosts that meter CPU time, and Scout needs only two endpoints.
+"""
+
 import json
 from typing import Any
 
-from google import genai
-from tenacity import retry, stop_after_attempt, wait_exponential
+import httpx
+from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
 
 from apps.shared.config import settings
 
 
-def _strip_models_prefix(name: str) -> str:
-    return name[len("models/"):] if name.startswith("models/") else name
+class LLMUnavailable(Exception):
+    """Quota, key, network or server trouble: the same input may work later."""
+
+
+_retry_unavailable = retry(
+    retry=retry_if_exception_type(LLMUnavailable),
+    stop=stop_after_attempt(3),
+    wait=wait_exponential(min=1, max=8),
+    reraise=True,
+)
 
 
 class GeminiClient:
     def __init__(self) -> None:
-        if settings.gcp_project_id:
-            self._client = genai.Client(
-                vertexai=True,
-                project=settings.gcp_project_id,
-                location=settings.gcp_location,
-            )
-            self._model = _strip_models_prefix(settings.gemini_model)
-            self._embed_model = _strip_models_prefix(settings.gemini_embed_model)
-        else:
-            self._client = genai.Client(api_key=settings.google_api_key)
-            self._model = settings.gemini_model
-            self._embed_model = settings.gemini_embed_model
+        self._http = httpx.Client(
+            base_url="https://generativelanguage.googleapis.com/v1beta/",
+            headers={"x-goog-api-key": settings.google_api_key},
+            timeout=60.0,
+        )
 
-    @retry(stop=stop_after_attempt(4), wait=wait_exponential(min=1, max=10), reraise=True)
+    @_retry_unavailable
     def generate_json(self, prompt: str, schema: dict[str, Any]) -> dict[str, Any]:
-        """Call Gemini with structured-output mode and parse the JSON response."""
-        resp = self._client.models.generate_content(
-            model=self._model,
-            contents=prompt,
-            config={
-                "response_mime_type": "application/json",
-                "response_schema": schema,
-                "temperature": 0.1,
+        """Generate an object matching `schema`, a standard JSON Schema."""
+        body = self._post(
+            settings.gemini_model,
+            "generateContent",
+            {
+                "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                "generationConfig": {
+                    "responseMimeType": "application/json",
+                    "responseJsonSchema": schema,
+                    "temperature": 0.1,
+                },
             },
         )
-        return json.loads(resp.text)
+        candidates = body.get("candidates") or []
+        if not candidates:
+            raise ValueError(f"Gemini returned no answer: {body.get('promptFeedback')}")
+        parts = candidates[0].get("content", {}).get("parts", [])
+        return json.loads("".join(p.get("text", "") for p in parts if not p.get("thought")))
 
-    @retry(stop=stop_after_attempt(4), wait=wait_exponential(min=1, max=10), reraise=True)
-    def translate_to_ru(self, text: str) -> str:
-        prompt = (
-            "Translate the following apartment listing text to Russian. "
-            "Preserve numbers, addresses, and proper nouns. Output ONLY the translation, no commentary.\n\n"
-            f"---\n{text}\n---"
-        )
-        resp = self._client.models.generate_content(
-            model=self._model,
-            contents=prompt,
-            config={"temperature": 0.0},
-        )
-        return resp.text.strip()
-
-    @retry(stop=stop_after_attempt(4), wait=wait_exponential(min=1, max=10), reraise=True)
+    @_retry_unavailable
     def embed(self, text: str) -> list[float]:
-        resp = self._client.models.embed_content(
-            model=self._embed_model,
-            contents=text,
+        body = self._post(
+            settings.gemini_embed_model, "embedContent", {"content": {"parts": [{"text": text}]}}
         )
-        # google-genai returns either single or list of embeddings depending on input shape
-        emb = resp.embeddings[0]
-        return list(emb.values)
+        return body["embedding"]["values"]
+
+    def _post(self, model: str, method: str, payload: dict[str, Any]) -> dict[str, Any]:
+        try:
+            r = self._http.post(f"models/{model}:{method}", json=payload)
+        except httpx.TransportError as e:
+            raise LLMUnavailable(str(e)) from e
+        if r.status_code in (401, 403, 429) or r.status_code >= 500:
+            raise LLMUnavailable(f"HTTP {r.status_code}: {r.text[:300]}")
+        if r.is_error:
+            raise ValueError(f"Gemini rejected the request: HTTP {r.status_code}: {r.text[:300]}")
+        return r.json()

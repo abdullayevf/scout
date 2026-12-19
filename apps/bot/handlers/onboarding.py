@@ -18,7 +18,6 @@ from apps.bot.keyboards import AXIS_LABELS
 from apps.bot.states import Onboarding
 from apps.shared.db import session_scope
 from apps.shared.enums import UserState
-from apps.shared.geo.yandex import GeocodeResult, geocode
 from apps.shared.models import Event, User
 from apps.workers.tasks.match import match_welcome_for_user
 
@@ -39,11 +38,6 @@ async def _flush(bot, chat_id: int, state: FSMContext) -> None:
         with suppress(Exception):
             await bot.delete_message(chat_id, mid)
     await state.update_data(_del_ids=[])
-
-
-async def _geocode_async(query: str) -> GeocodeResult:
-    loop = asyncio.get_running_loop()
-    return await loop.run_in_executor(None, geocode, query)
 
 
 # ---------------------------------------------------------------------------
@@ -347,12 +341,14 @@ async def cb_free_text_wall(callback: CallbackQuery, state: FSMContext) -> None:
     choice = callback.data.split(":")[1]
     await callback.message.delete()
     if choice == "skip":
+        # Answered first: building the profile outlasts Telegram's callback timeout.
+        await callback.answer()
         await _trigger_done(callback.message, callback.from_user, state)
     else:
         await state.set_state(Onboarding.free_text_1)
         sent = await callback.message.answer(msg.FREE_TEXT_1, reply_markup=kb.free_text_skip_kb())
         await _track(state, sent.message_id)
-    await callback.answer()
+        await callback.answer()
 
 
 # ---------------------------------------------------------------------------
@@ -400,7 +396,9 @@ async def cb_free_text_skip(callback: CallbackQuery, state: FSMContext) -> None:
         sent = await callback.message.answer(msg.FREE_TEXT_3, reply_markup=kb.free_text_skip_kb())
         await _track(state, sent.message_id)
     else:
+        await callback.answer()
         await _trigger_done(callback.message, callback.from_user, state)
+        return
     await callback.answer()
 
 
@@ -437,7 +435,6 @@ def _run_upsert(u_data: dict, keywords: list[str], emb: list[float]) -> int:
         s.add(Event(kind="onboarding_completed", user_id=row.tg_user_id))
         s.flush()
         user_db_id = row.id
-    match_welcome_for_user.delay(user_db_id)
     return user_db_id
 
 
@@ -449,7 +446,9 @@ async def _trigger_done(message: Message, from_user, state: FSMContext) -> None:
     data = await state.get_data()
     await state.clear()
     await message.answer(msg.BUILDING_PROFILE)
-    asyncio.create_task(_build_profile_async(message, from_user, data))  # noqa: RUF006
+    # Awaited, not a background task: serverless hosts freeze the process as soon
+    # as the webhook response is sent.
+    await _build_profile_async(message, from_user, data)
 
 
 async def _build_profile_async(message: Message, from_user, data: dict) -> None:
@@ -510,8 +509,8 @@ async def _build_profile_async(message: Message, from_user, data: dict) -> None:
         log.error("Embedding build failed twice; storing zero vector for tg_user=%s", tg_user_id)
         embedding = [0.0] * settings.embedding_dim
 
-    # 3. Upsert User row and trigger welcome batch
-    await loop.run_in_executor(
+    # 3. Upsert User row, then send the welcome batch
+    user_db_id = await loop.run_in_executor(
         None,
         _run_upsert,
         {"tg_user_id": tg_user_id, "tg_username": tg_username, **data},
@@ -519,3 +518,4 @@ async def _build_profile_async(message: Message, from_user, data: dict) -> None:
         embedding,
     )
     await message.answer(msg.ONBOARDING_DONE)
+    await loop.run_in_executor(None, match_welcome_for_user, user_db_id)

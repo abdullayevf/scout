@@ -33,10 +33,10 @@ DEALBREAKER_MAP: dict[str, callable] = {
 }
 
 
-def sql_filter_candidates(session: Session, listing) -> list[User]:
+def sql_filter_candidates(session: Session, listing, user_id: int | None = None) -> list[User]:
     """SQL-level cheap filters. Returns active User rows that could
     plausibly match this listing — caller must still apply Python-side
-    filters (dealbreakers, keywords, etc.)."""
+    filters (dealbreakers, keywords, etc.). `user_id` limits the check to one user."""
 
     listing_st = listing.search_type_listing
     matching_user_types = [
@@ -51,6 +51,9 @@ def sql_filter_candidates(session: Session, listing) -> list[User]:
         .where(User.state == UserState.ACTIVE)
         .where(User.search_type.in_(matching_user_types))
     )
+
+    if user_id is not None:
+        stmt = stmt.where(User.id == user_id)
 
     # Budget MUST gate
     if listing.price_uzs is not None:
