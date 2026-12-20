@@ -1,0 +1,24 @@
+# One plain request, to learn whether OLX answers GitHub's runners.
+name: OLX check
+on:
+  push:
+    branches: [free-hosting]
+    paths: [.github/workflows/olx-check.yml]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          pip install --quiet httpx
+          python - <<'PY'
+          import httpx
+          r = httpx.get(
+              "https://www.olx.uz/api/v1/offers/",
+              params={"category_id": 1147, "region_id": 5, "city_id": 4, "offset": 0, "limit": 1},
+              timeout=15,
+          )
+          print(f"::notice title=OLX answer::HTTP {r.status_code}")
+          r.raise_for_status()
+          PY
